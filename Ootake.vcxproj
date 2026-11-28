@@ -134,7 +134,7 @@
     <EmbedManifest>true</EmbedManifest>
     <LibraryPath>$(LibraryPath)</LibraryPath>
     <IncludePath>$(IncludePath)</IncludePath>
-    <TargetName>ootake_libretro</TargetName>
+    <TargetName>takwara_libretro</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='libretro|x64'">
     <LinkIncremental>false</LinkIncremental>
@@ -200,7 +200,7 @@
       <Optimization>MaxSpeed</Optimization>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
-      <AdditionalIncludeDirectories>E:\VSprojects\Include;C:\Program Files %28x86%29\Microsoft DirectX SDK %28June 2010%29\Include;C:\Program Files %28x86%29\Windows Kits\8.0\Include\shared;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\VSprojects\Include;C:\Program Files %28x86%29\Microsoft DirectX SDK %28June 2010%29\Include;C:\Program Files %28x86%29\Windows Kits\8.0\Include\shared;%(AdditionalIncludeDirectories);$(ProjectDir)libchdr\include;$(ProjectDir)libchdr\deps\lzma-25.02\include;$(ProjectDir)libchdr\deps\miniz-3.1.1;$(ProjectDir)libchdr\deps\zstd-1.5.7\lib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <FunctionLevelLinking>true</FunctionLevelLinking>
