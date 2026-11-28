@@ -1,0 +1,41 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+Win32/
+libretro/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+
+# Compiled Object & Binary files
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.dll
+*.exe
+*.pch
+*.idb
+*.res
+*.tlog
+*.lastbuildstate
+
+# Emulator runtime files (BIOS, saves, configs)
+*.ini
+*.brm
+*.sav
+*.st*
+syscard*.pce
+SYSCARD*.pce
