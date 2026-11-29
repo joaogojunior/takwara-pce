@@ -143,7 +143,7 @@ void retro_get_system_info(struct retro_system_info* info)
 {
 	memset(info, 0, sizeof(*info));
 	info->library_name = "Takwara-PCE";
-	info->library_version = "1.0.0 (based on Ootake 3.06)";
+	info->library_version = "1.0.1 (based on Ootake 3.07)";
 	info->need_fullpath = true;
 	info->valid_extensions = "pce|cue|sgx|chd";
 }

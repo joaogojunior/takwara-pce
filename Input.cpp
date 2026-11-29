@@ -15,7 +15,7 @@ Ootake
   処理がめちゃめちゃ重いので、XInput用パッドがつながっている本数ぶんだけ状態を
   参照するようにした。v2.89
 
-Copyright(C)2006-2024 Kitao Nakamura.
+Copyright(C)2006-2026 Kitao Nakamura.
 	改造版・後継版を公開なさるときは必ずソースコードを添付してください。
 	その際に事後でかまいませんので、ひとことお知らせいただけると幸いです。
 	商的な利用は禁じます。
@@ -485,6 +485,10 @@ INPUT_CheckButtonState(
 					return (_JoystickX[winJoyID].buttonState & INPUT_JOYSTICK_BUTTON9) != 0;
 				case 9:
 					return (_JoystickX[winJoyID].buttonState & INPUT_JOYSTICK_BUTTON10) != 0;
+				case 16:
+					return (_JoystickX[winJoyID].buttonState & INPUT_JOYSTICK_L2ZTRIGGER) != 0;
+				case 17:
+					return (_JoystickX[winJoyID].buttonState & INPUT_JOYSTICK_R2ZTRIGGER) != 0;
 			}
 		}
 	}
@@ -640,6 +644,10 @@ INPUT_CheckPceButtonState(
 					return (_PceJoystickX[winJoyID].buttonState & INPUT_JOYSTICK_BUTTON9) != 0;
 				case 9:
 					return (_PceJoystickX[winJoyID].buttonState & INPUT_JOYSTICK_BUTTON10) != 0;
+				case 16:
+					return (_PceJoystickX[winJoyID].buttonState & INPUT_JOYSTICK_L2ZTRIGGER) != 0;
+				case 17:
+					return (_PceJoystickX[winJoyID].buttonState & INPUT_JOYSTICK_R2ZTRIGGER) != 0;
 			}
 		}
 	}
@@ -832,6 +840,12 @@ set_button_state(
 				case 9:
 					_JoystickX[winJoyID].buttonState |= INPUT_JOYSTICK_BUTTON10;
 					return;
+				case 16:
+					_JoystickX[winJoyID].buttonState |= INPUT_JOYSTICK_L2ZTRIGGER;
+					return;
+				case 17:
+					_JoystickX[winJoyID].buttonState |= INPUT_JOYSTICK_R2ZTRIGGER;
+					return;
 			}
 		}
 	}
@@ -1014,6 +1028,12 @@ reset_button_state(
 				case 9:
 					_JoystickX[winJoyID].buttonState &= ~INPUT_JOYSTICK_BUTTON10;
 					return;
+				case 16:
+					_JoystickX[winJoyID].buttonState &= ~INPUT_JOYSTICK_L2ZTRIGGER;
+					return;
+				case 17:
+					_JoystickX[winJoyID].buttonState &= ~INPUT_JOYSTICK_R2ZTRIGGER;
+					return;
 			}
 		}
 	}
@@ -1072,6 +1092,8 @@ INPUT_UpdateState() //ここはショートカット入力用。v2.95更新
 			if(state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_RIGHT)		_JoystickX[i].buttonState |= INPUT_JOYSTICK_RIGHT;
 			if(state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_DOWN)		_JoystickX[i].buttonState |= INPUT_JOYSTICK_DOWN;
 			if(state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_LEFT)		_JoystickX[i].buttonState |= INPUT_JOYSTICK_LEFT;
+			if(state.Gamepad.bLeftTrigger > 0)							_JoystickX[i].buttonState |= INPUT_JOYSTICK_L2ZTRIGGER;//左トリガー。v3.07
+			if(state.Gamepad.bRightTrigger > 0)							_JoystickX[i].buttonState |= INPUT_JOYSTICK_R2ZTRIGGER;//右トリガー。v3.07
 			//PRINTF("%d, %d, %d, %d, %d  test", _nJoySticksX, i, n, _XJoyNumber[n], _JoystickX[i].buttonState);
 		}
 	}
@@ -1146,8 +1168,8 @@ INPUT_UpdateState() //ここはショートカット入力用。v2.95更新
 			_Joystick[i].buttonState |= INPUT_JOYSTICK_POVUP;
 		}
 		//Kitao更新。Ｚ軸トリガ（アナログ対応コントローラのL2,R2ボタンでよく使われる）にも対応。v2.81
-		if (_Joystick[i].joyState.lZ > +25)	_Joystick[i].buttonState |= INPUT_JOYSTICK_L2ZTRIGGER;
-		if (_Joystick[i].joyState.lZ < -25)	_Joystick[i].buttonState |= INPUT_JOYSTICK_R2ZTRIGGER;
+		if (_Joystick[i].joyState.lZ > +0)	_Joystick[i].buttonState |= INPUT_JOYSTICK_L2ZTRIGGER; //v3.07更新。浅く押しても反応するようにした
+		if (_Joystick[i].joyState.lZ < -0)	_Joystick[i].buttonState |= INPUT_JOYSTICK_R2ZTRIGGER; //
 		//PRINTF("%d, %d, %d, %d  lZ! test",_Joystick[i].buttonState, _Joystick[i].joyState.lZ, _PcePad[1].buttonL, _PcePad[1].buttonR);
 	}
 }
@@ -1330,6 +1352,12 @@ set_pce_button_state(
 				case 9:
 					_PceJoystickX[winJoyID].buttonState |= INPUT_JOYSTICK_BUTTON10;
 					return;
+				case 16:
+					_PceJoystickX[winJoyID].buttonState |= INPUT_JOYSTICK_L2ZTRIGGER;
+					return;
+				case 17:
+					_PceJoystickX[winJoyID].buttonState |= INPUT_JOYSTICK_R2ZTRIGGER;
+					return;
 			}
 		}
 	}
@@ -1511,7 +1539,10 @@ reset_pce_button_state(
 					return;
 				case 9:
 					_PceJoystickX[winJoyID].buttonState &= ~INPUT_JOYSTICK_BUTTON10;
-					return;
+				case 16:
+					_PceJoystickX[winJoyID].buttonState &= ~INPUT_JOYSTICK_L2ZTRIGGER;
+				case 17:
+					_PceJoystickX[winJoyID].buttonState &= ~INPUT_JOYSTICK_R2ZTRIGGER;
 			}
 		}
 	}
@@ -1658,6 +1689,8 @@ INPUT_UpdatePceState()
 				if(state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_RIGHT)		_PceJoystickX[i].buttonState |= INPUT_JOYSTICK_RIGHT;
 				if(state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_DOWN)		_PceJoystickX[i].buttonState |= INPUT_JOYSTICK_DOWN;
 				if(state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_LEFT)		_PceJoystickX[i].buttonState |= INPUT_JOYSTICK_LEFT;
+				if(state.Gamepad.bLeftTrigger > 0)							_PceJoystickX[i].buttonState |= INPUT_JOYSTICK_L2ZTRIGGER;//左トリガー。v3.07
+				if(state.Gamepad.bRightTrigger > 0)							_PceJoystickX[i].buttonState |= INPUT_JOYSTICK_R2ZTRIGGER;//右トリガー。v3.07
 				//PRINTF("%d, %d", i, _PceJoystickX[i].buttonState);//test
 			}
 		}
@@ -1732,8 +1765,8 @@ INPUT_UpdatePceState()
 				_PceJoystick[i].buttonState |= INPUT_JOYSTICK_POVUP;
 			}
 			//Kitao更新。Ｚ軸トリガ（アナログ対応コントローラのL2,R2ボタンでよく使われる）にも対応。v2.81
-			if (_PceJoystick[i].joyState.lZ > +25) _PceJoystick[i].buttonState |= INPUT_JOYSTICK_L2ZTRIGGER;
-			if (_PceJoystick[i].joyState.lZ < -25) _PceJoystick[i].buttonState |= INPUT_JOYSTICK_R2ZTRIGGER;
+			if (_PceJoystick[i].joyState.lZ > +0) _PceJoystick[i].buttonState |= INPUT_JOYSTICK_L2ZTRIGGER; //v3.07更新。浅く押しても反応するようにした
+			if (_PceJoystick[i].joyState.lZ < -0) _PceJoystick[i].buttonState |= INPUT_JOYSTICK_R2ZTRIGGER; //
 			//PRINTF("%d, %d, %d, %d  lZ! test",_PceJoystick[i].buttonState, _PceJoystick[i].joyState.lZ, _PcePad[1].buttonL, _PcePad[1].buttonR);
 		}
 

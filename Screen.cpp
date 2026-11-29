@@ -54,6 +54,7 @@ static Sint32	_Width;
 static Sint32	_Height;
 static Sint32	_Magnification;	//※ここ(Screen.cpp)での_Magnificationはスクリーンショット用表示処理のときは、それと一致しないことがあるので注意。v2.28記
 static Uint32	_Flags;
+static Sint32	_VsyncTestTotal; //v3.07追加
 
 //Kitao追加。v2.70
 static Uint32	_SBSwapBuf[40*16]; //40(横ドット)*16(縦ドット)*sizeof(Uint32)
@@ -343,23 +344,9 @@ SCREEN_Fill(
 	switch (APP_GetDrawMethod())
 	{
 		case 1: //Direct3D
-			//120Hz以上の場合必要数ぶんのVBlank待ち処理を行う。v2.98
-			if (MAINBOARD_GetVSyncHz() >= 120)
-				SCREEN_WaitVBlank(FALSE); //垂直帰線期間を待つ。描画は行わない。
-			if (MAINBOARD_GetVSyncHz() >= 180)
-				SCREEN_WaitVBlank(FALSE); //垂直帰線期間を待つ。描画は行わない。180Hzの場合これで計2回待つことになる。
-			if (MAINBOARD_GetVSyncHz() >= 240)
-				SCREEN_WaitVBlank(FALSE); //垂直帰線期間を待つ。描画は行わない。240Hzの場合これで計3回待つことになる。
 			SCREEND3D_Fill(color);
 			break;
 		case 2: //DirectDraw
-			//120Hz以上の場合必要数ぶんのVBlank待ち処理を行う。v2.98
-			if (MAINBOARD_GetVSyncHz() >= 120)
-				SCREEN_WaitVBlank(FALSE); //垂直帰線期間を待つ。描画は行わない。
-			if (MAINBOARD_GetVSyncHz() >= 180)
-				SCREEN_WaitVBlank(FALSE); //垂直帰線期間を待つ。描画は行わない。180Hzの場合これで計2回待つことになる。
-			if (MAINBOARD_GetVSyncHz() >= 240)
-				SCREEN_WaitVBlank(FALSE); //垂直帰線期間を待つ。描画は行わない。240Hzの場合これで計3回待つことになる。
 			SCREENDD_Fill(color, TRUE);
 			break;
 	}
@@ -484,46 +471,46 @@ SCREEN_Blt(
 		if (VDC_GetEikanKimi())
 		{
 			if ((srcY <= 16+9)&&(srcY+srcH >= 16+17+8)&&
-				(memcmp(_SBEikanKimi1, pSrc+(16+10)*512+287, 4*5) == 0)) //ストライクが表示されていたら。自チーム対戦のスコアボード表示時。横350モードなのでovは0。
+				(memcmp(_SBEikanKimi1, pSrc+(16+10)*512+294, 4*5) == 0)) //ストライクが表示されていたら。自チーム対戦のスコアボード表示時。横350モードなのでovは0。
 			{
 				for (i = 0; i < 8; i++)
-					memcpy(_SBSwapBuf+i*40, pSrc+(16+9+i)*512+286, 4*32);
+					memcpy(_SBSwapBuf+i*40, pSrc+(16+9+i)*512+293, 4*32);
 				for (i = 0; i < 8; i++)
-					memcpy(pSrc+(16+9+i)*512+286, pSrc+(16+17+i)*512+286, 4*32);
+					memcpy(pSrc+(16+9+i)*512+293, pSrc+(16+17+i)*512+293, 4*32);
 				for (i = 0; i < 8; i++)
-					memcpy(pSrc+(16+17+i)*512+286, _SBSwapBuf+i*40, 4*32);
+					memcpy(pSrc+(16+17+i)*512+293, _SBSwapBuf+i*40, 4*32);
 			}
 			else if ((srcY <= 16+9)&&(srcY+srcH >= 16+17+7)&&
 					 ((memcmp(_SBEikanKimi8, pSrc+(16+21)*512+313, 4*5) == 0)||
-					  (memcmp(_SBEikanKimi2, pSrc+(16+10)*512+287, 4*5) == 0)||
-					  (memcmp(_SBEikanKimi3, pSrc+(16+10)*512+287, 4*5) == 0)||
-					  (memcmp(_SBEikanKimi4, pSrc+(16+10)*512+287, 4*5) == 0)||
-					  (memcmp(_SBEikanKimi5, pSrc+(16+10)*512+287, 4*5) == 0)||
-					  (memcmp(_SBEikanKimi6, pSrc+(16+10)*512+287, 4*5) == 0)||
-					  (memcmp(_SBEikanKimi7, pSrc+(16+10)*512+287, 4*5) == 0))) //ストライクが表示されていたら。試合終了後
+					  (memcmp(_SBEikanKimi2, pSrc+(16+10)*512+294, 4*5) == 0)||
+					  (memcmp(_SBEikanKimi3, pSrc+(16+10)*512+294, 4*5) == 0)||
+					  (memcmp(_SBEikanKimi4, pSrc+(16+10)*512+294, 4*5) == 0)||
+					  (memcmp(_SBEikanKimi5, pSrc+(16+10)*512+294, 4*5) == 0)||
+					  (memcmp(_SBEikanKimi6, pSrc+(16+10)*512+294, 4*5) == 0)||
+					  (memcmp(_SBEikanKimi7, pSrc+(16+10)*512+294, 4*5) == 0))) //ストライクが表示されていたら。試合終了後
 			{
 				for (i = 0; i < 8; i++)
-					memcpy(_SBSwapBuf+i*40, pSrc+(16+9+i)*512+286, 4*32);
+					memcpy(_SBSwapBuf+i*40, pSrc+(16+9+i)*512+293, 4*32);
 				for (i = 0; i < 8; i++)
-					memcpy(pSrc+(16+9+i)*512+286, pSrc+(16+17+i)*512+286, 4*32);
+					memcpy(pSrc+(16+9+i)*512+293, pSrc+(16+17+i)*512+293, 4*32);
 				for (i = 0; i < 8; i++)
-					memcpy(pSrc+(16+17+i)*512+286, _SBSwapBuf+i*40, 4*32);
+					memcpy(pSrc+(16+17+i)*512+293, _SBSwapBuf+i*40, 4*32);
 			}
 			else if ((srcY <= 16+7)&&(srcY+srcH >= 16+15+7)&&
-					 ((memcmp(_SBEikanKimi8, pSrc+(16+19)*512+313, 4*5) == 0)||
-					  (memcmp(_SBEikanKimi2, pSrc+(16+ 8)*512+287, 4*5) == 0)||
-					  (memcmp(_SBEikanKimi3, pSrc+(16+ 8)*512+287, 4*5) == 0)||
-					  (memcmp(_SBEikanKimi4, pSrc+(16+ 8)*512+287, 4*5) == 0)||
-					  (memcmp(_SBEikanKimi5, pSrc+(16+ 8)*512+287, 4*5) == 0)||
-					  (memcmp(_SBEikanKimi6, pSrc+(16+ 8)*512+287, 4*5) == 0)||
-					  (memcmp(_SBEikanKimi7, pSrc+(16+ 8)*512+287, 4*5) == 0))) //ストライクが表示されていたら。他チーム同士の対戦時
+					 ((memcmp(_SBEikanKimi8, pSrc+(16+19)*512+320, 4*5) == 0)||
+					  (memcmp(_SBEikanKimi2, pSrc+(16+ 8)*512+294, 4*5) == 0)||
+					  (memcmp(_SBEikanKimi3, pSrc+(16+ 8)*512+294, 4*5) == 0)||
+					  (memcmp(_SBEikanKimi4, pSrc+(16+ 8)*512+294, 4*5) == 0)||
+					  (memcmp(_SBEikanKimi5, pSrc+(16+ 8)*512+294, 4*5) == 0)||
+					  (memcmp(_SBEikanKimi6, pSrc+(16+ 8)*512+294, 4*5) == 0)||
+					  (memcmp(_SBEikanKimi7, pSrc+(16+ 8)*512+294, 4*5) == 0))) //ストライクが表示されていたら。他チーム同士の対戦時
 			{
 				for (i = 0; i < 8; i++)
-					memcpy(_SBSwapBuf+i*40, pSrc+(16+7+i)*512+286, 4*32);
+					memcpy(_SBSwapBuf+i*40, pSrc+(16+7+i)*512+293, 4*32);
 				for (i = 0; i < 8; i++)
-					memcpy(pSrc+(16+7+i)*512+286, pSrc+(16+15+i)*512+286, 4*32);
+					memcpy(pSrc+(16+7+i)*512+293, pSrc+(16+15+i)*512+293, 4*32);
 				for (i = 0; i < 8; i++)
-					memcpy(pSrc+(16+15+i)*512+286, _SBSwapBuf+i*40, 4*32);
+					memcpy(pSrc+(16+15+i)*512+293, _SBSwapBuf+i*40, 4*32);
 			}
 		}
 		//ナグザットスタジアム。v2.92更新
@@ -561,7 +548,7 @@ SCREEN_Blt(
 		//熱血レジェンドベースボーラー。v2.92更新
 		if (CDROM_GetBaseballer())
 		{
-			if ((srcY <= 16+64)&&(srcY+srcH >= 16+72+7)&&
+			if ((srcY <= 16+64) && (srcY + srcH >= 16+72+7) &&
 				((memcmp(_SBBaseballer1, pSrc+(16+65)*512+ov+17, 4*6) == 0)||
 				 (memcmp(_SBBaseballer2, pSrc+(16+65)*512+ov+17, 4*6) == 0)||
 				 (memcmp(_SBBaseballer3, pSrc+(16+65)*512+ov+17, 4*6) == 0))) //ストライクが表示されていた
@@ -639,7 +626,7 @@ SCREEN_Blt(
 			}
 		}
 	}
-	//Uint32* pT = pSrc+(16+136)*512+24; PRINTF("Color = %08X %08X %08X %08X %08X %08X", *pT,*(pT+1),*(pT+2),*(pT+3),*(pT+4),*(pT+5)); //Test用
+	//Uint32* pT = pSrc+(16+65)*512+ov+17; PRINTF("Color = %08X %08X %08X %08X %08X %08X", *pT,*(pT+1),*(pT+2),*(pT+3),*(pT+4),*(pT+5)); //Test用
 
 	//TATSUJINで上下のオーバースキャン領域を表示した場合に、スタート時orやられた時に画面上下端に表示されるゴミを非表示にする。v3.04
 	if (MAINBOARD_GetTatsujin())
@@ -715,18 +702,17 @@ SCREEN_Blt(
 }
 
 
-//Kitao追加。VSync(垂直帰線待ち)を行うかどうかを設定。現在のディスプレイ表示環境でVSyncが行えるかどうかのチェックも行う。
+//Kitao追加。VSync(垂直帰線待ち)を行うかどうかの設定を反映する。現在のディスプレイ表示環境でVSyncが行えるかどうかのチェックも行う。
 void
-SCREEN_SetVSyncScreen(
-	BOOL	bVSyncScreen)
+SCREEN_SetVSyncScreen()
 {
 	switch (APP_GetDrawMethod())
 	{
 		case 1: //Direct3D
-			SCREEND3D_SetVSyncScreen(bVSyncScreen); //ここで_bVSync120Hzも設定される。v2.79追加
+			SCREEND3D_SetVSyncScreen(); //ここで_bVSync120Hzも設定される。v2.79追加
 			break;
 		case 2: //DirectDraw
-			SCREENDD_SetVSyncScreen(bVSyncScreen); //ここで_bVSync120Hzも設定される。v2.79追加
+			SCREENDD_SetVSyncScreen(); //ここで_bVSync120Hzも設定される。v2.79追加
 			break;
 	}
 }
@@ -1035,19 +1021,32 @@ SCREEN_SetCenterText(
 }
 
 
+//テスト結果のトータル表示フレーム数を返す。v3.07
+Sint32
+SCREEN_GetVsyncTestTotal()
+{
+	return _VsyncTestTotal;
+}
+
 //Kitao追加。ディスプレイの垂直走査周波数を測定して返す。v2.43
 Sint32
 SCREEN_GetVerticalScanFrequency()
 {
-	Sint32	vsf = 0;
+	Sint32	vsf;
 	Sint32	a;
 	Sint64	t, t2;
 	MSG		msg;
 
+	_VsyncTestTotal = 0; //v3.07追加
+
+	MAINBOARD_PauseNoMessage(TRUE);
 	MAINBOARD_ScreenClear();
 	SCREEN_SetCenterText(" Checking Now... Please wait for 30 seconds. ");
 	MAINBOARD_ScreenUpdateClear(); //ゲーム画面はクリア。メッセージのみ表示する。ゲーム開始前でも使える関数。
 	//return 0; //Test用
+
+	//デスクトップのリフレッシュレート（垂直周波数）情報を最新の状態に更新
+	APP_SetDesktopVSyncHz();
 
 	Sleep(1000);//初動時の処理落ちを防ぐため、Windowsのウィンドウ周りの更新処理などが終わるまで１秒待つ。v2.94
 
@@ -1063,28 +1062,39 @@ SCREEN_GetVerticalScanFrequency()
 	
 	while (APP_QPCtimeGetTime() <= t2)
 	{
-		vsf++;
+		_VsyncTestTotal++;
 		SetCursor(LoadCursor(NULL, IDC_WAIT)); //カーソルを砂時計に。
 
 		//実際の描画処理をシミュレーションする。v2.79
 		MAINBOARD_AdvanceFrameSim();
 
+		//ウィンドウの応答なしの回避
 		if (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE))
 		{
 			TranslateMessage(&msg);
 			DispatchMessage(&msg);
 		}
 	}
+{//Test用
+//char s[100];
+//sprintf(s,"vsf = %d", vsf);
+//MessageBox(WINMAIN_GetHwnd(), s, "Test", MB_OK);
+}
 
-	vsf = (vsf * 20) / 6; //v3.05から30秒にしたため20倍(600秒)して計算
+	vsf = (_VsyncTestTotal * 20) / 6; //v3.05から30秒にしたため20倍(600秒)して計算
 
-	//一の位を0か5に丸める。音ズレの際、音が遅い分には目立ちにくく早いと目立つので、丸める際は遅いほう(周波数が小さい方)に丸める。v2.94
+	//一の位を偶数に丸める。音ズレの際、音が遅い分には目立ちにくく早いと目立つので、丸める際は遅いほう(周波数が小さい方)に丸める。v2.94。v3.07
 	a = vsf % 10; //一の位を退避
 	vsf /= 10; //一の位をカット
-	if (a <= 4) //0～4の場合切り捨て
-		vsf *= 10;
-	else //5～9の場合5に丸める
-		vsf = vsf * 10 + 5;
+	vsf *= 10; //
+	if ((a == 2)||(a == 3)) //2～3の場合2に丸める
+		vsf += 2;
+	else if ((a == 4)||(a == 5)) //4～5の場合4に丸める
+		vsf += 4;
+	else if ((a == 6)||(a == 7)) //6～7の場合6に丸める
+		vsf += 6;
+	else if ((a == 8)||(a == 9)) //8～9の場合8に丸める
+		vsf += 8;
 
 	SetCursor(LoadCursor(NULL, IDC_ARROW)); //カーソルを元に戻す
 	SCREEN_SetCenterText("");

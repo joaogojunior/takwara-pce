@@ -74,8 +74,7 @@ SCREENDD_Deinit();
 
 //Kitao’Ç‰Á
 void
-SCREENDD_SetVSyncScreen(
-	BOOL	bVSyncScreen);
+SCREENDD_SetVSyncScreen();
 
 //Kitao’Ç‰Á
 BOOL

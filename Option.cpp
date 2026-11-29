@@ -239,6 +239,11 @@ option_wnd_proc(
 				break;
 
 			case BUTTON_CDDATIMING: //v2.77í«â¡
+				if (!APP_GetVSyncScreen()) //V-SyncÉIÉtéûÇÕ59.82Hzå≈íËÇ∆ÇµÇΩÅBv3.07
+				{
+					APP_ShowVSyncOffMessage();
+					break;
+				}
 				MessageBox(hWnd,
 					"The timing value of the CD sound (CD-DA and ADPCM) is set    \n"
 					"automatically to match the sound to the picture.    \n"

@@ -44,6 +44,7 @@ Ootake
 ・特定の吸出し機（3Mbit未対応）で3Mが4MにオーバーダンプされてしまったROMイメー
   ジファイルを3Mに修正出力する機能を付けた。v1.35
 ・CPUの処理を1/240秒単位で区切ることで、PSG音の解像度を上げた。v1.39
+・CPUの処理を1/300秒単位で区切ることで、PSG音の解像度を上げた。v3.07
 ・バックアップRAMの読み出し時に、先頭の2KBだけを読みだすようにした。Mednafenと
 　相互互換。v2.88
 
@@ -2159,6 +2160,7 @@ MAINBOARD_AdvanceFrame() //Kitao更新。ストレッチのときも非ストレッチのときもここ
 	int			x,w; //Kitao追加
 	int 		i; //Kitao追加
 	Sint64 		t; //Kitao追加
+	Sint64 		tb; //v3.07追加
 	Sint32		ly; //Kitao追加
 	Sint32		startLine = VDC_GetTvStartLine(); //Kitao追加。様々な垂直表示開始位置にも対応。トイレキッズで確認。
 	Sint32		drawFrame; //Kitao追加
@@ -2166,7 +2168,8 @@ MAINBOARD_AdvanceFrame() //Kitao更新。ストレッチのときも非ストレッチのときもここ
 	Sint32		encodeLine; //v1.28追加。エンコードを終えたライン数を退避用。
 	Sint32		encodeLineH; //v1.39追加。エンコードするラインの高さを計算用。
 	Sint32		psgQuality; //v2.29追加
-	Sint32		thirdEncodeLine; //v2.70追加
+	Sint32		secondEncodeLine; //v3.07追加
+	Sint32		fourthEncodeLine; //v3.07追加
 	char		buf[100]; //v2.84追加
 
 #ifdef LIBRETRO
@@ -2277,9 +2280,14 @@ MAINBOARD_AdvanceFrame() //Kitao更新。ストレッチのときも非ストレッチのときもここ
 	_prevTvW = tvW;
 
 	encodeLine = 16-_ShowOverscanTop; //v1.28追加。エンコードを終えたライン数を退避用。オーバースキャン領域を除く通常の開始ラインは[16]の位置から書き込みスタート。v2.00更新
-	thirdEncodeLine = MAX_SCANLINE/2 + MAX_SCANLINE/4 + 1; //v2.70追加。PSG割り込み再現のための分割エンコード３回目の位置
+	secondEncodeLine = MAX_SCANLINE/5 * 2; //v3.07追加。PSG割り込み再現のための分割エンコード２回目の位置
+	if (CDROM_GetBaseballer()) //熱血ベースボーラーでストライクとボールをスワップ表示。スワップするために境界線の少し下までエンコード。v3.07
+		if (APP_GetStrikeBallSwap()) secondEncodeLine += 2;
+	fourthEncodeLine = MAX_SCANLINE/5 * 4; //v3.07追加。PSG割り込み再現のための分割エンコード４回目の位置
 	if (_bNaxatStadium) //ナグザットスタジアムでストライクとボールをスワップ表示。スワップするために境界線の少し下までエンコード。v2.70
-		if (APP_GetStrikeBallSwap()) thirdEncodeLine += 13;
+		if (APP_GetStrikeBallSwap()) fourthEncodeLine += 2; //v3.07更新
+	tb = APP_QPCtimeGetTime1000(); //現時点でのタイマーを保存。1フレームを最大4分割してオーディオスレッドの時間と同期時に使用
+
 	for (_Scanline=0; _Scanline<=MAX_SCANLINE-1; _Scanline++) //Kitao更新。実記並のパフォーマンスを出すには、vblank前後にもっとCPUパワーが必要なため、１フレームを263ラインぶんと仮定した。
 	{
 		//定期的に値を書き込む場合の処理。デバッグ用。v2.39
@@ -2346,7 +2354,7 @@ MAINBOARD_AdvanceFrame() //Kitao更新。ストレッチのときも非ストレッチのときもここ
 		else
 			VDC_AdvanceLine(NULL, drawFrame); //v1.11更新。表示範囲外の場合、表示処理を省いて高速化する。
 		
-		// おおよそ1/240秒単位でPSGのレジスタ更新を行い(早めに更新されてしまわないように待ち)、音色を実機に近づける。v1.39
+		// おおよそ1/300秒単位でPSGのレジスタ更新を行い(早めに更新されてしまわないように待ち)、音色を実機に近づける。v1.39
 		psgQuality = APP_GetPsgQuality();
 		if (drawFrame == 0) //倍速モード時でスキップするフレームのときは、エンコードを省略。
 			psgQuality = 0;
@@ -2354,32 +2362,13 @@ MAINBOARD_AdvanceFrame() //Kitao更新。ストレッチのときも非ストレッチのときもここ
 		{
 			if ((_bMonoColor)&&(psgQuality >= 2)) //白黒モード時は転送処理が少し重くなるのでエンコードの間隔を1段広げる。v2.29
 				psgQuality >>= 1;
-			if (_VSyncHz >= 240) //240Hz以上の時はVSync処理を必ず４回以上行うことになるので、psgQualityは4固定に。2や1だと最後（240Hzの場合４回目）のVSync時に負担が掛かって逆に重くなるため。v2.98
-				psgQuality = 4;
-			else if (_VSyncHz == 180) //180Hzの時はVSync処理を必ず３回行うことになるので、psgQuality=4と1は無効で2固定に。4だとVSyncのタイミングが合わず、1だと３回目のVSync時に負担が掛かって逆に重くなるため。v2.98
-				psgQuality = 2;
-			else if ((_VSyncHz == 120) && (psgQuality == 1)) //120Hzの時はVSync処理を必ず２回行うことになるので、psgQuality=1は無効で2以上に。1だと２回目のVSync時に負担が掛かって逆に重くなるため。v2.98
-				psgQuality = 2;
 		}
-
 		if (psgQuality == 4)
 		{
-			//300Hz,360Hzの場合途中で更に１回VBlank待ち処理を行う。v2.98
-			if (_VSyncHz >= 300)
-				if (_Scanline == MAX_SCANLINE/8)
-					SCREEN_WaitVBlank(FALSE); //垂直帰線期間を待つ。描画は行わない。
-			//360Hzの場合途中で更に１回VBlank待ち処理を行う。v2.98
-			if (_VSyncHz >= 360)
-				if (_Scanline == MAX_SCANLINE/2 + MAX_SCANLINE/8)
-					SCREEN_WaitVBlank(FALSE); //垂直帰線期間を待つ。描画は行わない。
-			//420Hzの場合途中で更に１回VBlank待ち処理を行う。v2.98
-			if (_VSyncHz >= 420)
-				if (_Scanline == MAX_SCANLINE/2 - MAX_SCANLINE/8)
-					SCREEN_WaitVBlank(FALSE); //垂直帰線期間を待つ。描画は行わない。
-
-			if ((_Scanline == MAX_SCANLINE / 4) ||
-				(_Scanline == MAX_SCANLINE / 2) ||
-				(_Scanline == thirdEncodeLine))
+			if ((_Scanline == MAX_SCANLINE/5) ||
+				(_Scanline == secondEncodeLine) ||
+				(_Scanline == MAX_SCANLINE/5 * 3) ||
+				(_Scanline == fourthEncodeLine))
 			{
 				//画面の途中までをエンコードしておく
 				if (_BigSoundCounter == 0)
@@ -2390,36 +2379,19 @@ MAINBOARD_AdvanceFrame() //Kitao更新。ストレッチのときも非ストレッチのときもここ
 					SCREEN_Blt(_ScreenBuf, 0, encodeLine, _TvW, encodeLineH, 0);
 					encodeLine += encodeLineH;
 				}
-				//PSGの分解能を上げるために、ここで約1/240秒が経過するのを待つ。コントローラ入力の分解能も上がる。
-				if (_VSyncHz >= 240) //240Hz以上の時はここで３回（300Hz以上のときはそれ以上）と最後の１回(60Hz用)で計４回のVBlank待ち。
-					SCREEN_WaitVBlank(FALSE); //垂直帰線期間を待つ。描画は行わない。
-				else if ((_VSyncHz == 120) && (_Scanline == MAX_SCANLINE / 2)) //120Hzの時はここで１回と最後の１回(60Hz用)で計２回のVBlank待ち。
-					SCREEN_WaitVBlank(FALSE); //垂直帰線期間を待つ。描画は行わない。
-				else //120Hz時の中間地点以外、または60Hzの場合
-				{
-					t = APP_QPCtimeGetTime1000() - SCREEN_GetLastTimeSyncTime(); //t=前回の計測(4分割)点からの経過時間
-					if (_Scanline == thirdEncodeLine)
-						t -= 8333; //thirdEncodeLineの位置の場合補正
-					if (t < 4167) //4.167ms以上経過していた場合は待たない。1/240s=4.167ms。VRAM転送＆描画処理を後半にやらねばならないので、ここを4.167ms未満で処理できたPCだけ処理を行う。
-					{
-						t = 4167 - t; //4167…１コマの時間約16.667msの1/4
-						t -= 300; //-300は処理落ち防止のため。引く数が少ないと120Hzで処理落ちあり。多いとウェイトが足りない
-						if (_Scanline == thirdEncodeLine)
-							t -= 200; //-200は処理落ち防止のため（最終描画転送処理があるぶん）。v2.94更新
-						if ((t >= 1) && (t <= 4167)) //タイマーカウンタのオーバーフローも考えて、この範囲のときだけSleepをおこなう。
-							APP_QPCSleep1000(t);
-					}
-				}
+
+				//PSGの分解能を上げるために、ここで約1/300秒が経過するのを待つ。コントローラ入力の分解能も上がる。
+				t = 3343 - (APP_QPCtimeGetTime1000() - tb);
+				t -= 30; //-30は各モニタの周波数による誤差と処理落ちさせないため。-30だとモトローダーが最高
+				if ((t >= 1) && (t <= 3343))
+					APP_QPCSleep1000(t);
+				tb = APP_QPCtimeGetTime1000(); //次のスリープのためにタイマーを更新
 			}
 		}
 		else if (psgQuality == 2)
 		{
-			//180Hzの場合途中で更に１回VBlank待ち処理を行う。v2.94
-			if (_VSyncHz == 180)
-				if (_Scanline == MAX_SCANLINE/4)
-					SCREEN_WaitVBlank(FALSE); //垂直帰線期間を待つ。描画は行わない。
-
-			if (_Scanline == MAX_SCANLINE/2)
+			if ((_Scanline == MAX_SCANLINE/3) ||
+				(_Scanline == MAX_SCANLINE/3 * 2))
 			{
 				//画面の途中までをエンコードしておく
 				if (_BigSoundCounter == 0)
@@ -2432,18 +2404,11 @@ MAINBOARD_AdvanceFrame() //Kitao更新。ストレッチのときも非ストレッチのときもここ
 				}
 				
 				//PSGの分解能を上げるために、ここで約1/120秒が経過するのを待つ。コントローラ入力の分解能も上がる。
-				if (_VSyncHz >= 120) //120Hz以上の時はここで１回VBlank待ち。
-					SCREEN_WaitVBlank(FALSE); //垂直帰線期間を待つ。描画は行わない。
-				else
-				{
-					t = APP_QPCtimeGetTime1000() - SCREEN_GetLastTimeSyncTime();
-					if (t < 8333) //8.333ms以上経過していた場合は待たない。
-					{
-						t = 8333 - t - 100; //8333…１コマの時間約16.667msの1/2。-100は処理落ち防止のため（最終描画転送処理があるぶん）。
-						if ((t >= 1) && (t <= 8333)) //タイマーカウンタのオーバーフローも考えて、この範囲のときだけSleepをおこなう。
-							APP_QPCSleep1000(t);
-					}
-				}
+				t = 5571 - (APP_QPCtimeGetTime1000() - tb);
+				t -= 39; //-39は各モニタの周波数による誤差と処理落ちさせないため。-39だとモトローダー良し
+				if ((t >= 1) && (t <= 5571))
+					APP_QPCSleep1000(t);
+				tb = APP_QPCtimeGetTime1000(); //次のスリープのためにタイマーを更新
 			}
 		}
 	}
@@ -2510,45 +2475,29 @@ void
 MAINBOARD_AdvanceFrameSim()
 {
 	Sint64 		t;
+	Sint64 		tb; //v3.07追加
 	Sint32		startLine = VDC_GetTvStartLine();
 	Sint32		encodeLine;
 	Sint32		encodeLineH;
 	Sint32		psgQuality;
-	Sint32		thirdEncodeLine;
+	Sint32		fourthEncodeLine; //v3.07追加
 
 	encodeLine = 16-_ShowOverscanTop;
-	thirdEncodeLine = MAX_SCANLINE/2 + MAX_SCANLINE/4 + 1; //v2.70追加。PSG割り込み再現のための分割エンコード３回目の位置
+	fourthEncodeLine = MAX_SCANLINE/5 * 4; //v3.07追加。PSG割り込み再現のための分割エンコード４回目の位置
+	tb = APP_QPCtimeGetTime1000(); //現時点でのタイマーを保存。1フレームを最大4分割してオーディオスレッドの時間と同期時に使用
 	for (_Scanline=0; _Scanline<=MAX_SCANLINE-1; _Scanline++)
 	{
-		// おおよそ1/240秒単位でPSGのレジスタ更新を行い(早めに更新されてしまわないように待ち)、音色を実機に近づける処理
+		// おおよそ1/300秒単位でPSGのレジスタ更新を行い(早めに更新されてしまわないように待ち)、音色を実機に近づける処理
 		psgQuality = APP_GetPsgQuality();
 		if ((_bMonoColor) && (psgQuality >= 2)) //白黒モード時は転送処理が少し重くなるのでエンコードの間隔を1段広げる。v2.29
 			psgQuality >>= 1;
-		if (_VSyncHz >= 240) //240Hz以上の時はVSync処理を必ず４回以上行うことになるので、psgQualityは4固定に。2や1だと最後（240Hzの場合４回目）のVSync時に負担が掛かって逆に重くなるため。v2.98
-			psgQuality = 4;
-		else if (_VSyncHz == 180) //180Hzの時はVSync処理を必ず３回行うことになるので、psgQuality=4と1は無効で2固定に。4だとVSyncのタイミングが合わず、1だと３回目のVSync時に負担が掛かって逆に重くなるため。v2.98
-			psgQuality = 2;
-		else if ((_VSyncHz == 120) && (psgQuality == 1)) //120Hzの時はVSync処理を必ず２回行うことになるので、psgQuality=1は無効で2以上に。1だと２回目のVSync時に負担が掛かって逆に重くなるため。v2.98
-			psgQuality = 2;
 
 		if (psgQuality == 4)
 		{
-			//300Hz,360Hzの場合途中で更に１回VBlank待ち処理を行う。v2.98
-			if (_VSyncHz >= 300)
-				if (_Scanline == MAX_SCANLINE / 8)
-					SCREEN_WaitVBlank(FALSE); //垂直帰線期間を待つ。描画は行わない。
-			//360Hzの場合途中で更に１回VBlank待ち処理を行う。v2.98
-			if (_VSyncHz >= 360)
-				if (_Scanline == MAX_SCANLINE / 2 + MAX_SCANLINE / 8)
-					SCREEN_WaitVBlank(FALSE); //垂直帰線期間を待つ。描画は行わない。
-			//420Hzの場合途中で更に１回VBlank待ち処理を行う。v2.98
-			if (_VSyncHz >= 420)
-				if (_Scanline == MAX_SCANLINE / 2 - MAX_SCANLINE / 8)
-					SCREEN_WaitVBlank(FALSE); //垂直帰線期間を待つ。描画は行わない。
-
-			if ((_Scanline == MAX_SCANLINE/4)||
-				(_Scanline == MAX_SCANLINE/2)||
-				(_Scanline == thirdEncodeLine))
+			if ((_Scanline == MAX_SCANLINE/5) ||
+				(_Scanline == MAX_SCANLINE/5 * 2) ||
+				(_Scanline == MAX_SCANLINE/5 * 3) ||
+				(_Scanline == fourthEncodeLine))
 			{
 				//画面の途中までをエンコードしておく
 				encodeLineH = (16+_Scanline-startLine) - encodeLine;
@@ -2556,36 +2505,19 @@ MAINBOARD_AdvanceFrameSim()
 					encodeLineH = 0;
 				SCREEN_Blt(_ScreenBuf, 0, encodeLine, _TvW, encodeLineH, 0);
 				encodeLine += encodeLineH;
-				//PSGの分解能を上げるために、ここで約1/240秒が経過するのを待つ。コントローラ入力の分解能も上がる。
-				if (_VSyncHz >= 240) //240Hz以上の時はここで３回（300Hz以上のときはそれ以上）と最後の１回(60Hz用)で計４回のVBlank待ち。
-					SCREEN_WaitVBlank(FALSE); //垂直帰線期間を待つ。描画は行わない。
-				else if ((_VSyncHz == 120) && (_Scanline == MAX_SCANLINE / 2)) //120Hzの時はここで１回と最後の１回(60Hz用)で計２回のVBlank待ち。
-					SCREEN_WaitVBlank(FALSE); //垂直帰線期間を待つ。描画は行わない。
-				else //120Hz時の中間地点以外、または60Hzの場合
-				{
-					t = APP_QPCtimeGetTime1000() - SCREEN_GetLastTimeSyncTime(); //t=前回の計測(4分割)点からの経過時間
-					if (_Scanline == thirdEncodeLine)
-						t -= 8333; //thirdEncodeLineの位置の場合補正
-					if (t < 4167) //4.167ms以上経過していた場合は待たない。1/240s=4.167ms。VRAM転送＆描画処理を後半にやらねばならないので、ここを4.167ms未満で処理できたPCだけ処理を行う。
-					{
-						t = 4167 - t; //4167…１コマの時間約16.667msの1/4
-						t -= 300; //-300は処理落ち防止のため。引く数が少ないと120Hzで処理落ちあり。多いとウェイトが足りない
-						if (_Scanline == thirdEncodeLine)
-							t -= 100; //-100は処理落ち防止のため（最終描画転送処理があるぶん）。v2.94更新
-						if ((t >= 1) && (t <= 4167)) //タイマーカウンタのオーバーフローも考えて、この範囲のときだけSleepをおこなう。
-							APP_QPCSleep1000(t);
-					}
-				}
+				
+				//PSGの分解能を上げるために、ここで約1/300秒が経過するのを待つ。コントローラ入力の分解能も上がる。
+				t = 3343 - (APP_QPCtimeGetTime1000() - tb);
+				t -= 30; //-30は各モニタの周波数による誤差と処理落ちさせないため
+				if ((t >= 1) && (t <= 3343))
+					APP_QPCSleep1000(t);
+				tb = APP_QPCtimeGetTime1000(); //次のスリープのためにタイマーを更新
 			}
 		}
 		else if (psgQuality == 2)
 		{
-			//180Hzの場合途中で更に１回VBlank待ち処理を行う。v2.94
-			if (_VSyncHz == 180)
-				if (_Scanline == MAX_SCANLINE / 4)
-					SCREEN_WaitVBlank(FALSE); //垂直帰線期間を待つ。描画は行わない。
-
-			if (_Scanline == MAX_SCANLINE/2)
+			if ((_Scanline == MAX_SCANLINE/3) ||
+				(_Scanline == MAX_SCANLINE/3 * 2))
 			{
 				//画面の途中までをエンコードしておく
 				encodeLineH = (16+_Scanline-startLine) - encodeLine;
@@ -2595,22 +2527,20 @@ MAINBOARD_AdvanceFrameSim()
 				encodeLine += encodeLineH;
 
 				//PSGの分解能を上げるために、ここで約1/120秒が経過するのを待つ。コントローラ入力の分解能も上がる。
-				if (_VSyncHz >= 120) //120Hz以上の時はここで１回VBlank待ち。
-					SCREEN_WaitVBlank(FALSE); //垂直帰線期間を待つ。描画は行わない。
-				else
-				{
-					t = APP_QPCtimeGetTime1000() - SCREEN_GetLastTimeSyncTime();
-					if (t < 8333) //8.333ms以上経過していた場合は待たない。
-					{
-						t = 8333 - t - 100; //8333…１コマの時間約16.667msの1/2。-100は処理落ち防止のため（最終描画転送処理があるぶん）。
-						if ((t >= 1) && (t <= 8333)) //タイマーカウンタのオーバーフローも考えて、この範囲のときだけSleepをおこなう。
-							APP_QPCSleep1000(t);
-					}
-				}
+				t = 5571 - (APP_QPCtimeGetTime1000() - tb);
+				t -= 39; //-39は各モニタの周波数による誤差と処理落ちさせないため。-39だとモトローダー良し
+/*
+char buf[100];
+sprintf(buf,"%d",t); //Kitao test用
+WINMAIN_SetCaption(buf, FALSE);
+*/
+				if ((t >= 1) && (t <= 5571))
+					APP_QPCSleep1000(t);
+				tb = APP_QPCtimeGetTime1000(); //次のスリープのためにタイマーを更新
 			}
 		}
 	}
-	// 最後(最下部)のエンコードを行い、画面表示を更新する。
+	// 最後(最下部)のエンコードを行い、画面表示を更新する。描画前に、余った時間ぶんのSleepも行われる
 	SCREEN_Blt(_ScreenBuf, 0, encodeLine, _TvW, 240-encodeLine+_ShowOverscanBottom, 6); //v2.29更新
 }
 

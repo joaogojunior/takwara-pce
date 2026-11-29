@@ -20,7 +20,7 @@ Ootake
 　もDirectInput用として利用（自動で両対応）できる。v2.88
 ・GUI化。v2.94
 
-Copyright(C)2006-2021 Kitao Nakamura.
+Copyright(C)2006-2026 Kitao Nakamura.
 	改造版・後継版を公開なさるときは必ずソースコードを添付してください。
 	その際に事後でかまいませんので、ひとことお知らせいただけると幸いです。
 	商的な利用は禁じます。
@@ -338,8 +338,8 @@ joypad_update_state()
 			_Joystick[i].buttonState |= INPUT_JOYSTICK_POVUP;
 		}
 		//Kitao更新。Ｚ軸トリガ（アナログ対応コントローラのL2,R2ボタンでよく使われる）にも対応。v2.81
-		if (_Joystick[i].joyState.lZ > +50) _Joystick[i].buttonState |= INPUT_JOYSTICK_L2ZTRIGGER; //設定時は安易にスティックが傾いて誤動作してしまわないように+50まで遊びを許す。
-		if (_Joystick[i].joyState.lZ < -50) _Joystick[i].buttonState |= INPUT_JOYSTICK_R2ZTRIGGER;
+		if (_Joystick[i].joyState.lZ > +250) _Joystick[i].buttonState |= INPUT_JOYSTICK_L2ZTRIGGER; //設定時は安易にスティックが傾いて誤動作してしまわないように+250まで遊びを許す。v3.07更新
+		if (_Joystick[i].joyState.lZ < -250) _Joystick[i].buttonState |= INPUT_JOYSTICK_R2ZTRIGGER;
 	}
 }
 
@@ -386,6 +386,8 @@ joypadx_update_state()
 			if(state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_RIGHT)		_JoystickX[i].buttonState |= INPUT_JOYSTICK_RIGHT;
 			if(state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_DOWN)		_JoystickX[i].buttonState |= INPUT_JOYSTICK_DOWN;
 			if(state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_LEFT)		_JoystickX[i].buttonState |= INPUT_JOYSTICK_LEFT;
+			if(state.Gamepad.bLeftTrigger > 0)							_JoystickX[i].buttonState |= INPUT_JOYSTICK_L2ZTRIGGER;//左トリガー。v3.07
+			if(state.Gamepad.bRightTrigger > 0)							_JoystickX[i].buttonState |= INPUT_JOYSTICK_R2ZTRIGGER;//右トリガー。v3.07
 		}
 	}
 }
@@ -466,7 +468,7 @@ get_button(
 					theButton = i;
 					if (theButton <= 7) //十字キー
 						*pButton = (700 + theJoystick*100) + theButton;
-					else //ボタン1～10
+					else //ボタン1～10, Lトリガ, Rトリガ
 						*pButton = (700 + theJoystick*100 +50) + (theButton -8);
 					
 					return TRUE;

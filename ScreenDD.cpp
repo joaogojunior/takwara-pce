@@ -475,50 +475,37 @@ SCREENDD_WaitVBlank(
 	//Kitao更新
 	if (_bVSyncScreen)
 	{
-		if (vSyncHz == 240) //v2.94追加。v2.98更新
-			vt = 4167;
-		else if (vSyncHz == 120)
-			vt = 8333;
-		else
-			vt = 16667;
+		vt = 16666; //V-Syncは一番多いと思われる60.0Hz（16.666ms）を基準とする。v3.07更新
 		t = APP_QPCtimeGetTime1000() - _LastTimeSyncTime;
 		if (t <= vt) //16.667ms(1/60s)以上経過していた場合は待たない
 		{
 			//他のアプリのために処理を一休み。※VBlank待ちループ中はCPU占有率が100%になるので、これをやると省電力。＆Sleepを入れない場合、連続してWaitする場合に処理されないことがあるので、これが必要。
-			if (vt == 16667)
-			{
-				t = 16667 - t - 200; //-200は処理落ちしないためのマージン。-2だとGTX1060の省電力動作(デフォルト)時に処理落ちあり。引かな過ぎるとテンポの揺らぎからわずかに音が篭る気がする。16=１コマの時間約16ms。v2.94
-								//マイナス値が大きいとCDDAタイミング測定時(IntelAtom640x480fullscreen環境で確認)にSleepが短すぎて連続のVSyncがカットされてしまうことがあった。-12NG
-				if ((t >= 1) && (t <= 1667)) //タイマーカウンタのオーバーフローも考えて、この範囲のときだけSleepをおこなう。
-					APP_QPCSleep1000(t);
-			}
-			else if (vt == 8333)
-			{
-				t = 8333 - t - 400; //-400は処理落ちしないためのマージン。8=１コマの時間約8ms。v2.94更新
-				if ((t >= 1) && (t <= 8333))
-					APP_QPCSleep1000(t);
-			}
-			else //(vt == 4167) for 240Hz
-			{
-				t = 4167 - t - 1600; //-800は処理落ちしないためのマージン。4167=１コマの時間約4.167ms。v3.05
-				if ((t >= 1) && (t <= 4167))
-					APP_QPCSleep1000(t);
-				//APP_QPCSleep1000(957); //956OK。955だとまだ速いかも。941-950-980OK。940NG。240Hzの場合時間の余裕がなく処理落ちの恐れがあるので最低限のウェイトだけ入れる
-			}
+			t = vt - t; //待ち時間
+			if (vSyncHz == 240) //v3.07から240Hzも120HzもここでのV-Sync処理は1回だけにしたので60Hz同様に待つ
+				t -= 2500; //-2500はモニタに寄る誤差も含め、処理落ちしないためのマージン。-3000以上はNG。240Hzの場合はウェイトを端折るとフレームスキップしてしまうので多めのウェイト。v3.07
+			else if (vSyncHz == 180)
+				t -= 3750; //-3750はモニタに寄る誤差も含め、処理落ちしないためのマージン。
+			else if (vSyncHz == 120)
+				t -= 5000; //-5000はモニタに寄る誤差も含め、処理落ちしないためのマージン。-0以上はNG
+			else //(vSyncHz == 60)
+				t -= 7500; //-7500はモニタに寄る誤差も含め、処理落ちしないためのマージン。60Hzの場合は古いPCのためにもウェイトを入れすぎないようにした。v3.07
+			if ((t >= 1) && (t <= vt))
+				APP_QPCSleep1000(t);
+
 			//待つ
-			_pDD->WaitForVerticalBlank(DDWAITVB_BLOCKBEGIN, NULL);
+			_pDD->WaitForVerticalBlank(DDWAITVB_BLOCKBEGIN, NULL); //v3.07記。Vista以降のPCではDirectDrawのV-Sync待ちは取りこぼしが多く完全にはテンポが安定しない感じだ。でも古いXPノートPCではDirect3Dより安定する機種も多そうなので残したい。
 		}
 		_LastTimeSyncTime = APP_QPCtimeGetTime1000(); //前回のSyncが終わったタイムとして記録しておく
 		return TRUE;
 	}
-	else //_bVSyncScreen が FALSEの場合。Kitao更新。現状60fps専用としてシンプル化した。v1.67
+	else //_bVSyncScreen が FALSEの場合。Kitao更新。現状60fps専用としてシンプル化した。v1.67。v3.07から59.8261Hz(PCE実機相当)に変更した。
 	{
 		t = APP_QPCtimeGetTime1000() - _LastTimeSyncTime;
-		if (t <= 16723) //16.723ms(16.667x60.0/59.4s)以上経過していた場合は待たない
+		if (t <= 16715) //16.716ms(PCE実機59.8261Hz)以上経過していた場合は待たない
 		{
 			//待つ
-			t = 16723 - t; //16723=１コマの時間。60.0HzでPCE実機の59.8Hz相当となるようにする。v3.05
-			if ((t >= 1) && (t <= 16723)) //タイマーカウンタのオーバーフローも考えて、この範囲のときだけSleepをおこなう。
+			t = 16715 - t; //16715=１コマの時間。60.0HzでPCE実機の59.8261Hz相当となるようにする。v3.07更新
+			if ((t >= 1) && (t <= 16715)) //タイマーカウンタのオーバーフローも考えて、この範囲のときだけSleepをおこなう。
 				APP_QPCSleep1000(t);
 		}
 		_LastTimeSyncTime = APP_QPCtimeGetTime1000(); //前回のSyncが終わったタイムとして記録しておく
@@ -1428,6 +1415,11 @@ zoom_ddTensou(
 			{
 				a += (Sint32)(3.4122 * (double)_Magnification + 0.5); //3.4122=298/524*6dot
 				c -= (Sint32)(3.4122 * (double)_Magnification + 0.5);
+			}
+			if (APP_GetVideoCaptureMode() > 0) //ビデオキャプチャモードの時は左右に11ドットぶん黒帯を付ける
+			{
+				a += (Sint32)(5.1219 * (double)_Magnification + 0.5); //5.5=298/640*11dot。v3.07更新
+				c -= (Sint32)(5.1219 * (double)_Magnification + 0.5);
 			}
 			if (APP_GetOverscanHideBlackTop()) //上側のオーバースキャン領域に黒帯を付けるなら
 				d -= (8 - MAINBOARD_GetShowOverscanTop()) * _Magnification; //転送先の縦範囲を黒帯分カット
@@ -2402,10 +2394,9 @@ SCREENDD_Blt(
 }
 
 
-//Kitao追加。VSync(垂直帰線待ち)を行うかどうかを設定
+//Kitao追加。VSync(垂直帰線待ち)を行うかどうかの設定を反映する
 void
-SCREENDD_SetVSyncScreen(
-	BOOL	bVSyncScreen)
+SCREENDD_SetVSyncScreen()
 {
 	DEVMODE		dm; //Kitao追加
 

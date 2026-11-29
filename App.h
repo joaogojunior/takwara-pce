@@ -808,11 +808,7 @@ APP_GetInactivePause();
 
 //Kitao追加
 Sint32
-APP_GetCddaAdjust();
-
-//Kitao追加
-double
-APP_GetCddaAdjustHz();
+APP_GetCddaAdjustTiming();
 
 //Kitao追加。v2.33
 Sint32
@@ -835,10 +831,6 @@ APP_ShowWriteMemoryForm(
 //Kitao追加。v2.42
 BOOL
 APP_GetHesFile();
-
-//Kitao追加。v2.43
-Sint32
-APP_GetNonVSyncTiming();
 
 //Kitao追加。v2.48
 char*
@@ -1067,6 +1059,10 @@ void
 APP_SetCPUSpeed(
 	Sint32	speed);
 
+//Kitao追加。v3.07
+void
+APP_ShowVSyncOffMessage();
+
 //Kitao追加。v2.96
 Sint32
 APP_GetStartOverscanTvShift();
@@ -1116,5 +1112,13 @@ APP_QPCSleep(
 void
 APP_QPCSleep1000(
 	Sint64	sleepTime);
+
+//Kitao追加。v3.07
+void
+APP_SetDesktopVSyncHz();
+
+//Kitao追加。v3.07
+BOOL
+APP_GetNumberOfProcessors();
 
 #endif // APP_H_INCLUDED

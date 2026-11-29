@@ -135,7 +135,7 @@ update_window(
 	x = _FontWidth*2 +1;
 	y = _FontHeight;
 
-	TextOut(hDC, x, y, "Esta versao foi modificada a partir do codigo original do ootake 3.06...", 72);	y += _FontHeight;
+	TextOut(hDC, x, y, "Esta versao foi modificada a partir do codigo original do ootake 3.07...", 72);	y += _FontHeight;
 	TextOut(hDC, x, y, "Principais modificacoes:", 24);	y += _FontHeight;
 	TextOut(hDC, x, y, "Suporte a arquivos .chd (libchdr). .cue/.bin (padrao redump) e .cue/.iso/.wav (RIPs antigos);", 93);	y += _FontHeight;
 	TextOut(hDC, x, y, "Atualizacao para x64 com SDK moderno (10.0) e DirectInput 8;", 60);	y += _FontHeight;

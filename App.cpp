@@ -147,7 +147,7 @@ static FuncDwmEnableComposition _FuncDwmEnableComposition;
 
 
 static char		_AppName[100] = MAINCAPTION; //Kitao’Ç‰ÁBWindow‚É•\¦‚·‚éƒAƒvƒŠ–¼
-static char		_SoftVersion[5] = "3.06"; //Kitao’Ç‰ÁBƒo[ƒWƒ‡ƒ“î•ñB5ƒoƒCƒg(4•¶š)ŒÅ’èB¦‚±‚±‚ğ‘‚«Š·‚¦‚½‚çƒŠƒ\[ƒXƒtƒ@ƒCƒ‹‚Ì‚Ù‚¤‚Ìƒo[ƒWƒ‡ƒ“î•ñ‚à‘‚«Š·‚¦‚é‚Ì‚ğ–Y‚ê‚¸‚ÉB
+static char		_SoftVersion[5] = "3.07"; //Kitao’Ç‰ÁBƒo[ƒWƒ‡ƒ“î•ñB5ƒoƒCƒg(4•¶š)ŒÅ’èB¦‚±‚±‚ğ‘‚«Š·‚¦‚½‚çƒŠƒ\[ƒXƒtƒ@ƒCƒ‹‚Ì‚Ù‚¤‚Ìƒo[ƒWƒ‡ƒ“î•ñ‚à‘‚«Š·‚¦‚é‚Ì‚ğ–Y‚ê‚¸‚ÉB
 
 static BOOL		_bInit = FALSE;//Kitao’Ç‰ÁB‰Šúİ’è‚ªŠ®—¹‚µ‚½‚çTRUE
 static BOOL		_bWindows9x = FALSE; //Kitao’Ç‰ÁBOS‚ª98/Me/95‚È‚çTRUEBv1.36
@@ -156,6 +156,7 @@ static BOOL		_bWindows7 = FALSE; //Kitao’Ç‰ÁBOS‚ªWin7ˆÈã‚È‚çTRUEBƒoƒbƒtƒ@—Ê‚ğ
 static BOOL		_bWindows8 = FALSE; //Kitao’Ç‰ÁBOS‚ªWin8ˆÈã‚È‚çTRUEBDWMƒfƒXƒNƒgƒbƒvƒRƒ“ƒ|ƒWƒVƒ‡ƒ“‚ğ–³Œø‚É‚·‚é‚±‚Æ‚ª‚Å‚«‚È‚­‚È‚Á‚½‚Ì‚Å‚»‚ê‚É‘Î‰‚·‚é‚½‚ß‚Ég—pBMS‚³‚ñ‚±‚Ìd—l‰½l‚¦‚Ä‚ñ‚Å‚·‚©I—Š‚İ‚Ü‚·‚æIBv2.69
 static BOOL		_bWindows10 = FALSE; //Kitao’Ç‰ÁBOS‚ªWin10ˆÈã‚È‚çTRUEBv2.76
 static BOOL		_bWindows11 = FALSE; //Kitao’Ç‰ÁBOS‚ªWin11ˆÈã‚È‚çTRUEBv3.05
+static DWORD	_NumberOfProcessors = 1; //Kitao’Ç‰ÁBCPU‚ÌƒRƒA”BƒVƒ“ƒOƒ‹ƒRƒA‚Ìê‡ŠÔŠX‚ÉSleep‚µ‚È‚¢‚ÆŒÅ‚Ü‚Á‚Ä‚µ‚Ü‚¤‚Ì‚ÅŒÂ•Êˆ—‚ª•K—vBv3.07
 static char		_VirtualStorePath[MAX_PATH + 1] = ""; //Kitao’Ç‰ÁBVista/Win7/8/10‚ÅƒZ[ƒuƒtƒ@ƒCƒ‹‚ªƒŠƒ_ƒCƒŒƒNƒg‚·‚é“®ì‚Ì‘Î‰‚É•K—vB
 static char		_DesktopPath[MAX_PATH + 1] = ""; //Kitao’Ç‰ÁBv1.29
 static int		_CXScreen = GetSystemMetrics(SM_CXSCREEN); //v2.98
@@ -317,7 +318,6 @@ static Sint32	_StartStretchMode = 1; //0=ƒmƒ“ƒXƒgƒŒƒbƒ`C1=ƒŠƒAƒ‹ƒXƒgƒŒƒbƒ`C2=ƒ
 
 static BOOL		_bVSyncScreen = TRUE;//Kitao•ÏXBƒEƒBƒ“ƒhƒEƒ‚[ƒh‚Å‚àg‚¤‚Ì‚Å_bSyncTo60HzFullScreen‚©‚ç_bSyncTo60HzScreen‚ÖBv3.05‚©‚ç–¼Ì‚ğ_bVSyncScreen‚ÉB
 static Sint32	_VSyncAdjust = 22;//22BV-Syncƒ^ƒCƒ~ƒ“ƒO•â³’lBVBlankŠúŠÔ‚ª’Z‚¢ê‡(ƒtƒ‹ƒXƒNƒŠ[ƒ“‚âƒEƒBƒ“ƒhƒEƒTƒCƒY‚ª‘å‚«‚­c•ûŒü‚ÉƒXƒy[ƒX‚ª–³‚¢ê‡)‚ÉAƒfƒBƒXƒvƒŒƒC‰ğ‘œ“x€_VSyncAdjust‚Ìƒ‰ƒCƒ“‘–¸ü‚Ô‚ñA‘‚¢ƒ^ƒCƒ~ƒ“ƒO‚ÅV-SyncŠ„‚è‚İ‚ğ”­¶‚³‚¹‚éBv2.92‚©‚çƒfƒtƒHƒ‹ƒg‚ÉB
-static Sint32	_NonVSyncTiming = 3;//3B–ñ59.80Hz‚Éo—ˆ‚é‚¾‚¯‹ß‚­B”ñV-Sync‚Ì“®ìƒ^ƒCƒ~ƒ“ƒOBPCŠÂ‹«‚É‚æ‚Á‚Ä‘¬‚³‚ª”÷–­‚ÉˆÙ‚È‚é‚Ì‚Å‚»‚Ì’²®—pB1‚ªˆê”Ô‘¬‚¢ƒ^ƒCƒ~ƒ“ƒO(ƒ^ƒCƒ~ƒ“ƒOˆ—‚ª’x‚¢PC—p),‘å‚«‚È’l‚Í’x‚¢ƒ^ƒCƒ~ƒ“ƒO(ƒ^ƒCƒ~ƒ“ƒOˆ—‚ª‘¬‚¢PC—p)Bv2.43Bv2.98XV
 //static BOOL	_bForceVSync = FALSE;//Kitao’Ç‰ÁBƒŠƒtƒŒƒbƒVƒ…ƒŒ[ƒg‚ª59`61ˆÈŠO‚Ìê‡‚Å‚àAVSync‚ğ—LŒø‚É‚·‚éê‡‚ÍTRUE‚ÉBŒÃ‚¢ŠÂ‹«‚ÅƒŠƒtƒŒƒbƒVƒ…ƒŒ[ƒg‚Ì’l‚ª0‚ğ•Ô‚·ê‡‚È‚Ç‚Å•K—vBv2.41B_WindowsAutoVSync‚ğ—˜—p‚µ‚Ä‚à‚ç‚¤‚±‚Æ‚É‚µ‚Äv2.65‚©‚ç”ñg—p‚Æ‚·‚éB
 static Sint32	_WindowsAutoVSync = 0;//1‚©2‚Ìê‡AWindows‚Ì©“®V-Sync‹@”\‚ÅV-Sync‚ğs‚¤B2‚Ìê‡ƒtƒ‹ƒXƒNƒŠ[ƒ“‚Ì‚İ(v2.94‚©‚ç”p~)B‚±‚Ì©“®V-Sync‚ğg‚¤‚Æ•\¦‚Ì’x‰„(‚¨‚»‚ç‚­1ƒtƒŒ[ƒ€)‚ª”­¶‚·‚é‚ªA’Êí‚ÌV-Sync‚ª‚¤‚Ü‚­s‚©‚È‚¢PCŠÂ‹«‚Ì‚½‚ß‚ÉÀ‘•B
 //static BOOL	_bFullScreen120Hz = FALSE;//ƒtƒ‹ƒXƒNƒŠ[ƒ“ƒ‚[ƒh‚Å120Hz‚ğg‚¤‚È‚çTRUEB60Hz‚È‚çFALSEBv2.79B_FullVSyncHz‚ğ’Ç‰Á‚µ‚½‚Ì‚Åv2.94‚©‚ç”p~B
@@ -374,8 +374,8 @@ static BOOL		_bAutoStereo = TRUE;//Kitao’Ç‰ÁBƒOƒ‰ƒfƒBƒEƒXC¹—…™ÖÖ,ƒpƒƒfƒBƒEƒ
 static char		_WavFilePathName[MAX_PATH + 1] = ""; //Kitao’Ç‰ÁBv1.29
 static BOOL		_bOutputWavNext = FALSE; //Kitao’Ç‰ÁBv1.29
 static BOOL		_bOutputWavAddNoSound = TRUE; //Kitao’Ç‰ÁBv1.29
-static Sint32	_CddaAdjust = 5980; //V-Sync‚ÉƒfƒBƒXƒvƒŒƒCƒŠƒtƒŒƒbƒVƒ…ƒŒ[ƒg‚Ìü”g”‚Ì”÷–­‚Èˆá‚¢(59.3Hz,59.4Hz,59.5Hz,59.6Hz,59.7Hz,59.8Hz,59.9Hz,60.0Hz,60.1Hz,60.2Hz“™)‚ÅA’·‚¢CD-DAÄ¶‚ÌƒrƒWƒ…ƒAƒ‹ƒV[ƒ“‚Å‰¹ƒYƒŒ‚ğ–h‚®‚½‚ß‚Ì”÷’²®’lBv2.32
-									//ƒtƒ‹HD(1920x1080)‚ÌƒƒCƒhƒfƒBƒXƒvƒŒƒC‚É‘½‚¢59.94Hz‚ğg‚Á‚½ê‡A’l‚Í5980(ƒfƒtƒHƒ‹ƒg)‚É‚È‚èAÀ‹@i–ñ59.8Hzj‚Ìƒeƒ“ƒ|‚Æˆê’v‚³‚¹‚éBv2.94XVBv2.98‚©‚çƒfƒtƒHƒ‹ƒg‚ğ5990‚ÉBv3.05‚©‚çƒfƒtƒHƒ‹ƒg‚ğ5980‚ÉB
+static Sint32	_CddaAdjust = 6000; //V-Sync‚ÉƒfƒBƒXƒvƒŒƒCƒŠƒtƒŒƒbƒVƒ…ƒŒ[ƒg‚Ìü”g”‚Ì”÷–­‚Èˆá‚¢(59.8Hz,59.9Hz,60.0Hz,60.1Hz,60.2Hz“™)‚ÅA’·‚¢CD-DAÄ¶‚ÌƒrƒWƒ…ƒAƒ‹ƒV[ƒ“‚Å‰¹ƒYƒŒ‚ğ–h‚®‚½‚ß‚Ì”÷’²®’lBv2.32
+									//V-Sync‚È‚µ(Win11‚Å‚Ì—˜—p‚ÌƒfƒtƒHƒ‹ƒg)‚Ìê‡A’l‚Í5982(ƒfƒtƒHƒ‹ƒg)‚É‚È‚èAÀ‹@i–ñ59.82Hzj‚Ìƒeƒ“ƒ|‚Æˆê’v‚³‚¹‚éBv3.05‚©‚çƒfƒtƒHƒ‹ƒg‚ğ5980‚ÉBv3.07‚©‚çV-syncƒIƒ“‚É‚µ‚½‚Ì‚½‚ß‚ÉƒfƒtƒHƒ‹ƒg‚ğ6000‚ÉB
 static Sint32	_CddaAdjustFull[10] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }; //ƒtƒ‹ƒXƒNƒŠ[ƒ“‚ÌŠe‰ğ‘œ“x‚²‚Æ‚Ì_CddaAdjustBƒEƒBƒ“ƒhƒE‚Æ‚Í•Ê‚Åİ’è‚ğ•Û‘¶B“Y‚¦š‚Í_FullMagnification(0`8B«—ˆ‚Ì—\”õ‚Æ‚µ‚Ä[10]‚Ü‚ÅŠm•Û‚µ‚Ä‚¨‚¢‚½)Bv2.32
 static Sint32	_CddaAdjustFineTune; //_CddaAdjust(_CddaAdjustFull)‚Ì”÷’²®—pBİ’è‚ğs‚¤Û‚Ì¬”“_‘æ‚QˆÊ‚Ì’lB0‚©5Bv2.32
 static Sint32	_CddaDelayFrame = 2; //ƒpƒ\ƒRƒ“‚Ì‰t»ƒfƒBƒXƒvƒŒƒC—˜—p‚É‹N‚±‚Á‚Ä‚µ‚Ü‚¤•\¦’x‰„‚ğA‰½ƒtƒŒ[ƒ€‚Ô‚ñl—¶‚·‚é‚©BƒfƒtƒHƒ‹ƒg‚Í2ƒtƒŒ[ƒ€‚Ô‚ñCD-DA‚ÌÄ¶ƒ^ƒCƒ~ƒ“ƒO‚ğ’x‚ç‚¹‚éBv2.33
@@ -720,10 +720,15 @@ SetRecordFileName(
 static Sint32
 getCddaAdjust()
 {
-	if (_bFullScreen)
-		return _CddaAdjustFull[_FullMagnification];
+	if (!_bVSyncScreen)
+		return 5982; //V-SyncƒIƒt‚Í59.82Hz‚ğí‚É•Ô‚·‚æ‚¤‚É‚µ‚½Bv3.07
 	else
-		return _CddaAdjust;
+	{
+		if (_bFullScreen)
+			return _CddaAdjustFull[_FullMagnification];
+		else
+			return _CddaAdjust;
+	}
 }
 
 //1.61’Ç‰Á
@@ -1313,11 +1318,14 @@ updateMenu()
 		MENU_CheckRadioItem(_SpeedMenu, WM_SPEED_UNLOAD, WM_SPEED_LOAD, WM_SPEED_LOAD);
 	else
 		MENU_CheckRadioItem(_SpeedMenu, WM_SPEED_UNLOAD, WM_SPEED_LOAD, WM_SPEED_UNLOAD);
-	MENU_CheckItem(_SpeedMenu, WM_SPEED_FASTCD, CDROM_GetFastCD());
-	MENU_CheckItem(_SpeedMenu, WM_SPEED_FASTSEEK, CDROM_GetFastSeek());
-	MENU_EnableItem(_SpeedMenu, WM_SPEED_FASTSEEK, CDROM_GetFastCD());
-	MENU_CheckItem(_SpeedMenu, WM_SPEED_MAXFASTCD, CDROM_GetMaxFastCD());
-	MENU_EnableItem(_SpeedMenu, WM_SPEED_MAXFASTCD, CDROM_GetFastCD() & CDROM_GetFastSeek()); //FastCD‚ÆFastSeek—¼•ûƒ`ƒFƒbƒN‚ª“ü‚Á‚Ä‚¢‚é‚Æ‚«‚Ì‚İ—LŒø
+	if ((CDROM_GetFastCD()) && (CDROM_GetFastSeek()))
+		MENU_CheckRadioItem(_SpeedMenu, WM_SPEED_FASTCD, WM_SPEED_REALCD, WM_SPEED_FASTCD);
+	else if ((CDROM_GetFastCD()) && (!CDROM_GetFastSeek()))
+		MENU_CheckRadioItem(_SpeedMenu, WM_SPEED_FASTCD, WM_SPEED_REALCD, WM_SPEED_MEDIUMCD);
+	else
+		MENU_CheckRadioItem(_SpeedMenu, WM_SPEED_FASTCD, WM_SPEED_REALCD, WM_SPEED_REALCD);
+	//MENU_CheckItem(_SpeedMenu, WM_SPEED_MAXFASTCD, CDROM_GetMaxFastCD()); Œ»İ”ñg—p
+	//MENU_EnableItem(_SpeedMenu, WM_SPEED_MAXFASTCD, CDROM_GetFastCD() & CDROM_GetFastSeek()); //FastCD‚ÆFastSeek—¼•ûƒ`ƒFƒbƒN‚ª“ü‚Á‚Ä‚¢‚é‚Æ‚«‚Ì‚İ—LŒø
 
 	if (_bStartFullScreen) //Kitao’Ç‰Á
 		MENU_CheckRadioItem(_SettingScreenMenu, WM_SCREEN_STARTWINDOW, WM_SCREEN_STARTFULL, WM_SCREEN_STARTFULL);
@@ -1817,10 +1825,16 @@ updateMenu()
 		case 602: MENU_CheckRadioItem(_AudioMenu, WM_AUDIO_CDDA593, WM_AUDIO_CDDA603, WM_AUDIO_CDDA602); break;
 		case 603: MENU_CheckRadioItem(_AudioMenu, WM_AUDIO_CDDA593, WM_AUDIO_CDDA603, WM_AUDIO_CDDA603); break;
 	}
-	if ((getCddaAdjust() % 10) == 5)
-		MENU_CheckRadioItem(_AudioMenu, WM_AUDIO_CDDAP000, WM_AUDIO_CDDAP005, WM_AUDIO_CDDAP005);
-	else
-		MENU_CheckRadioItem(_AudioMenu, WM_AUDIO_CDDAP000, WM_AUDIO_CDDAP005, WM_AUDIO_CDDAP000);
+	switch (getCddaAdjust() % 10) //v3.07‚©‚ç0.2’PˆÊ‚Å×‚©‚­İ’è‚Å‚«‚é‚æ‚¤‚É‚µ‚½B
+	{
+		case 2: MENU_CheckRadioItem(_AudioMenu, WM_AUDIO_CDDAP000, WM_AUDIO_CDDAP008, WM_AUDIO_CDDAP002); break;
+		case 4:
+		case 5: MENU_CheckRadioItem(_AudioMenu, WM_AUDIO_CDDAP000, WM_AUDIO_CDDAP008, WM_AUDIO_CDDAP004); break;
+		case 6: MENU_CheckRadioItem(_AudioMenu, WM_AUDIO_CDDAP000, WM_AUDIO_CDDAP008, WM_AUDIO_CDDAP006); break;
+		case 8: MENU_CheckRadioItem(_AudioMenu, WM_AUDIO_CDDAP000, WM_AUDIO_CDDAP008, WM_AUDIO_CDDAP008); break;
+		default: //0
+			MENU_CheckRadioItem(_AudioMenu, WM_AUDIO_CDDAP000, WM_AUDIO_CDDAP008, WM_AUDIO_CDDAP000); break;
+	}
 	MENU_CheckItem(_AudioMenu, WM_AUDIO_SYNC_VBLANK, (_bVSyncScreen & (_WindowsAutoVSync == 0))); //Setting->Screenƒƒjƒ…[‚ÌV-Syncİ’è‚Æ‹¤’Êİ’èBv2.32’Ç‰Á
 	switch (_SoundMethod) //Kitao’Ç‰Á
 	{
@@ -1972,20 +1986,17 @@ updateMenu()
 	MENU_CheckItem(_DriveMenu, WM_CD_BACKUPFULL, MAINBOARD_GetBackupFull());
 
 	//Kitao’Ç‰Á
-	switch (_StartFastCD)
+	if (_StartFastCD == 0)
+		MENU_CheckRadioItem(_CDROMMenu, WM_STARTFASTCD, WM_STARTFASTCD_PRE, WM_STARTREALCD);
+	else if (_StartFastCD == 1)
 	{
-		case 0: MENU_CheckRadioItem(_CDROMMenu, WM_STARTFASTCD_ON, WM_STARTFASTCD_PRE, WM_STARTFASTCD_OFF); break;
-		case 1: MENU_CheckRadioItem(_CDROMMenu, WM_STARTFASTCD_ON, WM_STARTFASTCD_PRE, WM_STARTFASTCD_ON); break;
-		case 2: MENU_CheckRadioItem(_CDROMMenu, WM_STARTFASTCD_ON, WM_STARTFASTCD_PRE, WM_STARTFASTCD_PRE); break;
+		if (_StartFastSeek == 0)
+			MENU_CheckRadioItem(_CDROMMenu, WM_STARTFASTCD, WM_STARTFASTCD_PRE, WM_STARTMEDIUMCD);
+		else
+			MENU_CheckRadioItem(_CDROMMenu, WM_STARTFASTCD, WM_STARTFASTCD_PRE, WM_STARTFASTCD);
 	}
-
-	//Kitao’Ç‰Á
-	switch (_StartFastSeek)
-	{
-		case 0: MENU_CheckRadioItem(_CDROMMenu, WM_STARTFASTSEEK_ON, WM_STARTFASTSEEK_PRE, WM_STARTFASTSEEK_OFF); break;
-		case 1: MENU_CheckRadioItem(_CDROMMenu, WM_STARTFASTSEEK_ON, WM_STARTFASTSEEK_PRE, WM_STARTFASTSEEK_ON); break;
-		case 2: MENU_CheckRadioItem(_CDROMMenu, WM_STARTFASTSEEK_ON, WM_STARTFASTSEEK_PRE, WM_STARTFASTSEEK_PRE); break;
-	}
+	else //(_StartFastCD == 2)
+		MENU_CheckRadioItem(_CDROMMenu, WM_STARTFASTCD, WM_STARTFASTCD_PRE, WM_STARTFASTCD_PRE);
 
 	if (_PowerOnEffectType == 1) //v2.75’Ç‰Á
 		MENU_CheckItem(_CpuMenu, WM_POWERON_EFFECT, TRUE);
@@ -2306,8 +2317,9 @@ init_menu()
 	MENU_AddItem(_SpeedMenu, NULL, "Help", WM_SPEED_HELP);
 	MENU_AddItem(_SpeedMenu, NULL, NULL, 0); //separator 
 	//MENU_AddItem(_SpeedMenu, NULL, "Max Fast CD", WM_SPEED_MAXFASTCD); //v2.83’Ç‰ÁBŒ»ó‚Í‚½‚¢‚µ‚½‘¬“xƒAƒbƒv‚Å‚Í‚È‚¢‚Ì‚ÉAƒQ[ƒ€‚É‚æ‚Á‚ÄƒtƒŠ[ƒY‚Ì‰Â”\«‚ª‚ ‚é‚Ì‚ÅŒ»ó‚Í”ñg—p‚Æ‚·‚éB
-	MENU_AddItem(_SpeedMenu, NULL, "Fast Seek (Default)", WM_SPEED_FASTSEEK);
-	MENU_AddItem(_SpeedMenu, NULL, "Fast CD (Default)", WM_SPEED_FASTCD);
+	MENU_AddItem(_SpeedMenu, NULL, "Near-Real Slow CD", WM_SPEED_REALCD); //_bFastCD=FALSE, _bFastSeek=FALSE
+	MENU_AddItem(_SpeedMenu, NULL, "Medium-Fast CD", WM_SPEED_MEDIUMCD); //_bFastCD=TRUE, _bFastSeek=FALSE
+	MENU_AddItem(_SpeedMenu, NULL, "Fast CD (Default)", WM_SPEED_FASTCD); //_bFastCD=TRUE, _bFastSeek=TRUE
 	MENU_AddItem(_SpeedMenu, NULL, NULL, 0); //separator 
 	MENU_AddItem(_SpeedMenu, NULL, "Load Speed at LoadState", WM_SPEED_LOAD);
 	MENU_AddItem(_SpeedMenu, NULL, "Unload Speed at LoadState", WM_SPEED_UNLOAD);
@@ -2405,7 +2417,7 @@ init_menu()
 	MENU_AddItem(_AudioMenu, NULL, NULL, 0); //separator 
 	MENU_AddItem(_AudioMenu, _AudioBufferMenu, "Audio Buffer Size  [1.92 Frame Buffer]", WM_AUDIO_BUFFER);//v2.92XV
 	MENU_AddItem(_AudioMenu, NULL, NULL, 0); //separator 
-	MENU_AddItem(_AudioMenu, _CddaMenu, "Adjust CD-DA (for Sync)  [59.80Hz]", WM_AUDIO_CDDAADJUST);
+	MENU_AddItem(_AudioMenu, _CddaMenu, "Adjust CD-DA (for Sync)  [59.82Hz]", WM_AUDIO_CDDAADJUST);
 
 	//Kitao’Ç‰Á
 	MENU_AddItem(_VolumeMenu, NULL, "Balance Default", WM_AUDIO_DEFAULTVOLUME);
@@ -2484,15 +2496,11 @@ init_menu()
 	MENU_AddItem(_OtherSyscardMenu, NULL, "Set \"Games Express CD Card\" image...", WM_CD_SETSYSCARD2);
 	MENU_AddItem(_OtherSyscardMenu, NULL, "Set \"Old System Card\" image...", WM_CD_SETSYSCARD1);
 
-	//Kitao’Ç‰ÁBOotake‹N“®‚Ì"Fast Seek"İ’è
-	MENU_AddItem(_CDROMMenu, NULL, "Start Previous", WM_STARTFASTSEEK_PRE);
-	MENU_AddItem(_CDROMMenu, NULL, "Start NormalSeek", WM_STARTFASTSEEK_OFF);
-	MENU_AddItem(_CDROMMenu, NULL, "Start FastSeek (Default)", WM_STARTFASTSEEK_ON);
-	MENU_AddItem(_CDROMMenu, NULL, NULL, 0); //separator 
 	//Kitao’Ç‰ÁBOotake‹N“®‚Ì"Fast CD"İ’è
 	MENU_AddItem(_CDROMMenu, NULL, "Start Previous", WM_STARTFASTCD_PRE);
-	MENU_AddItem(_CDROMMenu, NULL, "Start Real(Slow) CD", WM_STARTFASTCD_OFF);
-	MENU_AddItem(_CDROMMenu, NULL, "Start Fast CD (Default)", WM_STARTFASTCD_ON);
+	MENU_AddItem(_CDROMMenu, NULL, "Start Near-Real Slow CD", WM_STARTREALCD);
+	MENU_AddItem(_CDROMMenu, NULL, "Start Medium-Fast CD", WM_STARTMEDIUMCD);
+	MENU_AddItem(_CDROMMenu, NULL, "Start Fast CD (Default)", WM_STARTFASTCD);
 
 	/* 88200[Hz] and 96000[Hz] are not supported by the APU */
 /*	MENU_AddItem(_SampleRateMenu, NULL, "96000 [Hz]", WM_AUDIO_SR96000);
@@ -2576,7 +2584,7 @@ init_menu()
 	MENU_AddItem(_DirectDrawMenu, NULL, "Use System Memory (Sharp&&Slow)", WM_SCREEN_USE_SYSTEMMEM);
 	MENU_AddItem(_DirectDrawMenu, NULL, "Use VideoCard Memory (Default)", WM_SCREEN_USE_VIDEOMEM);
 	MENU_AddItem(_SettingScreenMenu, NULL, NULL, 0);	// separator 
-	MENU_AddItem(_SettingScreenMenu, NULL, "DirectDraw (Old)", WM_SCREEN_DIRECTDRAW);//Kitao’Ç‰Á
+	MENU_AddItem(_SettingScreenMenu, NULL, "DirectDraw (for Old PC)", WM_SCREEN_DIRECTDRAW);//Kitao’Ç‰Á
 	MENU_AddItem(_SettingScreenMenu, NULL, "Direct3D (Default)", WM_SCREEN_DIRECT3D);//Kitao’Ç‰Á
 	MENU_AddItem(_SettingScreenMenu, NULL, NULL, 0);	// separator 
 	MENU_AddItem(_SettingScreenMenu, NULL, "Window Activated Non-automatically", WM_SCREEN_NONACTIVATE);//Kitao’Ç‰Á
@@ -2717,8 +2725,11 @@ init_menu()
 	MENU_AddItem(_CddaMenu, NULL, NULL, 0); //separator 
 	MENU_AddItem(_CddaMenu, NULL, "V-Sync (for Windows10 or below)", WM_AUDIO_SYNC_VBLANK);
 	MENU_AddItem(_CddaMenu, NULL, NULL, 0); //separator 
-	MENU_AddItem(_CddaMenu, NULL, "Adjust CD-DA Plus 0.05Hz", WM_AUDIO_CDDAP005);
-	MENU_AddItem(_CddaMenu, NULL, "Adjust CD-DA Plus 0.00Hz (Default)", WM_AUDIO_CDDAP000); //v2.98‚©‚ç‚±‚¿‚ç‚ğƒfƒtƒHƒ‹ƒg‚ÉB
+	MENU_AddItem(_CddaMenu, NULL, "Adjust CD-DA Plus 0.08Hz", WM_AUDIO_CDDAP008);
+	MENU_AddItem(_CddaMenu, NULL, "Adjust CD-DA Plus 0.06Hz", WM_AUDIO_CDDAP006);
+	MENU_AddItem(_CddaMenu, NULL, "Adjust CD-DA Plus 0.04Hz", WM_AUDIO_CDDAP004);
+	MENU_AddItem(_CddaMenu, NULL, "Adjust CD-DA Plus 0.02Hz (Default)", WM_AUDIO_CDDAP002);
+	MENU_AddItem(_CddaMenu, NULL, "Adjust CD-DA Plus 0.00Hz", WM_AUDIO_CDDAP000);
 	MENU_AddItem(_CddaMenu, NULL, NULL, 0); //separator 
 	MENU_AddItem(_CddaMenu, NULL, "Adjust CD-DA V59.3Hz (Audio Slow)", WM_AUDIO_CDDA593);
 	MENU_AddItem(_CddaMenu, NULL, "Adjust CD-DA V59.4Hz", WM_AUDIO_CDDA594);
@@ -4101,7 +4112,7 @@ change_screen_mode(
 
 	updateMenu();
 
-	SCREEN_SetVSyncScreen(_bVSyncScreen); //v1.35’Ç‰ÁBMainBoard.cpp‚Ì_VSyncHz‚àXV‚³‚ê‚éBv2.94
+	SCREEN_SetVSyncScreen(); //v1.35’Ç‰ÁBMainBoard.cpp‚Ì_VSyncHz‚àXV‚³‚ê‚éBv2.94
 	MAINBOARD_ResetPrevTvW(); //©“®‰ğ‘œ“x•ÏX‚ğ‚¨‚±‚È‚¤‚½‚ß••\¦”ÍˆÍŠO‚É‚È‚Á‚½•”•ª‚ÌƒSƒ~‚ğƒNƒŠƒA‚·‚é‚½‚ß‚É•K—vBv1.35
 
 	if (_DrawMethod == 2) //DirectDraw‚Ìê‡AƒXƒNƒŠ[ƒ“ƒ‚[ƒh•ÏX‘O‚É•\¦‚³‚ê‚½•”•ª‚ªƒSƒ~‚Æ‚µ‚Äc‚Á‚Ä‚µ‚Ü‚¤‚Ì‚ÅƒXƒNƒŠ[ƒ“‚ğÄ•`‰æ‚·‚é•K—v‚ª‚ ‚éBv2.77
@@ -4372,7 +4383,7 @@ OutputWavStart(
 	if (fp != NULL)
 	{
 		fclose(fp);
-		sprintf(buf, "There is already the \"%s\".    \nOverwrite Ok?", _WavFilePathName);
+		sprintf(buf, "There is already the \"%s\".    \nOverwrite Ok?    \n‚·‚Å‚ÉƒZ[ƒuƒtƒ@ƒCƒ‹‚ª‚ ‚è‚Ü‚·Bã‘‚«‚µ‚Ä‚à‚¢‚¢‚Å‚·‚©H   ", _WavFilePathName);
 		if (MessageBox(WINMAIN_GetHwnd(), buf, "Ootake", MB_YESNO) != IDYES)
 		{
 			strcpy(_WavFilePathName, "");
@@ -4809,7 +4820,7 @@ OutputScreenshot()
 	if (fp != NULL)
 	{
 		fclose(fp);
-		sprintf(buf, "There is already the \"%s\".    \nOverwrite Ok?", _ScreenshotFilePathName);
+		sprintf(buf, "There is already the \"%s\".    \nOverwrite Ok?    \n‚·‚Å‚ÉƒZ[ƒuƒtƒ@ƒCƒ‹‚ª‚ ‚è‚Ü‚·Bã‘‚«‚µ‚Ä‚à‚¢‚¢‚Å‚·‚©H   ", _ScreenshotFilePathName);
 		if (MessageBox(WINMAIN_GetHwnd(), buf, "Ootake", MB_YESNO) != IDYES)
 			bOk = FALSE;
 	}
@@ -5224,7 +5235,7 @@ save_state(
 		{
 			MAINBOARD_LoadScreenBuf(number, fp); //ƒXƒe[ƒg‚ÌƒXƒNƒŠ[ƒ“ƒVƒ‡ƒbƒg‚ğ•\¦‚·‚é
 			fclose(fp);
-			sprintf(ms, "There is already the \"State #%d File\".    \nOverwrite Ok?", (int)number);
+			sprintf(ms, "There is already the \"State #%d File\".    \nOverwrite Ok?    \n‚·‚Å‚ÉƒZ[ƒuƒtƒ@ƒCƒ‹‚ª‚ ‚è‚Ü‚·Bã‘‚«‚µ‚Ä‚à‚¢‚¢‚Å‚·‚©H   ", (int)number);
 			if (MessageBox(WINMAIN_GetHwnd(), ms, "Ootake", MB_YESNO) != IDYES)
 			{
 				SCREEN_SetMessageText(""); //"Former File"ƒƒbƒZ[ƒW‚ğÁ‚·BHideMessageƒ‚[ƒh‚Ì‚Æ‚«‚Ì‚½‚ß‚É•K—v
@@ -5382,9 +5393,9 @@ recording_gameplay(
 			MAINBOARD_LoadScreenBuf(0, fp); //ƒXƒe[ƒg‚ÌƒXƒNƒŠ[ƒ“ƒVƒ‡ƒbƒg‚ğ•\¦‚·‚é
 			fclose(fp);
 			if (number > 0)
-				sprintf(ms, "There is already the \"Record #%d File\".    \nOverwrite Ok?", (int)number);
+				sprintf(ms, "There is already the \"Record #%d File\".    \nOverwrite Ok?    \n‚·‚Å‚ÉƒZ[ƒuƒtƒ@ƒCƒ‹‚ª‚ ‚è‚Ü‚·Bã‘‚«‚µ‚Ä‚à‚¢‚¢‚Å‚·‚©H   ", (int)number);
 			else
-				sprintf(ms, "There is already the \"Record File\".    \nOverwrite Ok?");
+				sprintf(ms, "There is already the \"Record File\".    \nOverwrite Ok?    \n‚·‚Å‚ÉƒZ[ƒuƒtƒ@ƒCƒ‹‚ª‚ ‚è‚Ü‚·Bã‘‚«‚µ‚Ä‚à‚¢‚¢‚Å‚·‚©H   ");
 			if (MessageBox(WINMAIN_GetHwnd(), ms, "Ootake", MB_YESNO) != IDYES)
 			{
 				SCREEN_SetMessageText(""); //"Former File"ƒƒbƒZ[ƒW‚ğÁ‚·BHideMessageƒ‚[ƒh‚Ì‚Æ‚«‚Ì‚½‚ß‚É•K—v
@@ -5512,7 +5523,7 @@ moverecord_gameplay(
 	{
 		MAINBOARD_LoadScreenBuf(0, fp); //ƒXƒe[ƒg‚ÌƒXƒNƒŠ[ƒ“ƒVƒ‡ƒbƒg‚ğ•\¦‚·‚é
 		fclose(fp);
-		sprintf(ms, "There is already the \"Record #%d File\".    \nOverwrite Ok?", (int)number); //
+		sprintf(ms, "There is already the \"Record #%d File\".    \nOverwrite Ok?    \n‚·‚Å‚ÉƒZ[ƒuƒtƒ@ƒCƒ‹‚ª‚ ‚è‚Ü‚·Bã‘‚«‚µ‚Ä‚à‚¢‚¢‚Å‚·‚©H   ", (int)number); //
 		if (MessageBox(WINMAIN_GetHwnd(), ms, "Ootake", MB_YESNO) != IDYES)
 		{
 			SCREEN_SetMessageText(""); //"Former File"ƒƒbƒZ[ƒW‚ğÁ‚·BHideMessageƒ‚[ƒh‚Ì‚Æ‚«‚Ì‚½‚ß‚É•K—v
@@ -6245,6 +6256,19 @@ initShowOverscan(
 	_OverscanTvShift = _StartOverscanTvShift; //ƒI[ƒo[ƒXƒLƒƒƒ“TV•\¦ƒ‚[ƒh‚Ì‚Éã‘¤‚ğƒJƒbƒg‚·‚éƒhƒbƒg”‚à‹N“®İ’è‚É–ß‚·Bv2.96
 }
 
+//ƒfƒXƒNƒgƒbƒv‚ÌƒŠƒtƒŒƒbƒVƒ…ƒŒ[ƒgi‚’¼ü”g”j‚ğ•Û‘¶‚µ‚Ä‚¨‚­Bv3.07XV
+void
+APP_SetDesktopVSyncHz()
+{
+	DEVMODE	dm;
+
+	memset(&dm, 0, sizeof(DEVMODE));
+	dm.dmSize = sizeof(DEVMODE);
+	EnumDisplaySettings(NULL, ENUM_CURRENT_SETTINGS, &dm);
+	_DesktopVSyncHz = dm.dmDisplayFrequency;
+	SCREEN_SetVSyncScreen();
+}
+
 /*-----------------------------------------------------------------------------
 	[Init]
 		ƒAƒvƒŠƒP[ƒVƒ‡ƒ“‚ğ‰Šú‰»‚µ‚Ü‚·B
@@ -6266,6 +6290,7 @@ APP_Init(
 	int 				kidouY; //Kitao’Ç‰Á
 	char				srcFilePathName[MAX_PATH + 1] = ""; //Kitao’Ç‰Á
 	char				fileName[MAX_PATH + 2]; //+2‚Ízipƒtƒ@ƒCƒ‹–¼‚Ì‚ ‚Æ‚Éhes”»’è‚Ìh‚ª•t‚¢‚Ä‚¢‚éê‡‚ª‚ ‚é‚½‚ßBv2.73
+	SYSTEM_INFO			si; //v3.07’Ç‰Á
 	OSVERSIONINFO		osInfo; //Kitao’Ç‰Á
 	DWORD				dwMajorVersion; //v2.79’Ç‰Á
 	DWORD				dwMinorVersion; //v2.79’Ç‰Á
@@ -6283,7 +6308,6 @@ APP_Init(
 	//BOOL				bFullScreen120Hz = FALSE; //v2.94‚©‚ç”p~‚µ‚½B
 	int					cx = GetSystemMetrics(SM_CXSCREEN);
 	int					cy = GetSystemMetrics(SM_CYEDGE)*2 + GetSystemMetrics(SM_CYCAPTION) + GetSystemMetrics(SM_CYFULLSCREEN); //ƒ^ƒXƒNƒo[‚Ì—Ìˆæ‚ÉŠ|‚©‚ç‚È‚¢‚æ‚¤‚É‚·‚é‚½‚ßSM_CYSCREEN‚Å‚Í‚È‚­SM_CYCAPTION+SM_CYFULLSCREEN‚ğg‚¤Bv2.98XV
-	DEVMODE		dm;
 
 #if defined(__GNUC__)
 	puts("          Compiled with GCC version " __VERSION__);
@@ -6307,6 +6331,10 @@ APP_Init(
 	strcat(_ZipTempFilePathName, "temp");
 	CreateDirectory(_ZipTempFilePathName, NULL);//tempƒfƒBƒŒƒNƒgƒŠ‚ª‚È‚¢ê‡ì‚é
 	strcat(_ZipTempFilePathName, "\\TEMP.pce");
+
+	//Kitao’Ç‰ÁBƒVƒ“ƒOƒ‹ƒRƒA‚ÌŒÃ‚¢PC‘ÎôBv3.07
+	GetSystemInfo(&si);
+	_NumberOfProcessors = si.dwNumberOfProcessors;
 
 	//Kitao’Ç‰ÁBWin8,Vista,Win9x‘Îô
 	osInfo.dwOSVersionInfoSize = sizeof(OSVERSIONINFO);
@@ -6371,10 +6399,7 @@ APP_Init(
 	QueryPerformanceFrequency(&_QPCfreq);
 
 	//ƒfƒXƒNƒgƒbƒv‚ÌƒŠƒtƒŒƒbƒVƒ…ƒŒ[ƒgi‚’¼ü”g”j‚ğ•Û‘¶‚µ‚Ä‚¨‚­Bv3.05
-	memset(&dm, 0, sizeof(DEVMODE));
-	dm.dmSize = sizeof(DEVMODE);
-	EnumDisplaySettings(NULL, ENUM_CURRENT_SETTINGS, &dm);
-	_DesktopVSyncHz = dm.dmDisplayFrequency;
+	APP_SetDesktopVSyncHz();
 
 	//ƒXƒ^ƒ“ƒoƒC‚ğˆê“I–³Œø‚ÉBŠÂ‹«‚É‚æ‚Á‚ÄƒWƒ‡ƒCƒpƒbƒh‘€ì‚ÅƒXƒ^ƒ“ƒoƒC—}~‚ªo—ˆ‚È‚¢ê‡‚É•K—vBv2.22
 	SetThreadExecutionState(ES_SYSTEM_REQUIRED | ES_CONTINUOUS);
@@ -6861,6 +6886,22 @@ APP_Init(
 					_CddaAdjustFull[i] = 5980;  //v3.05‚æ‚è‘O‚Ìƒo[ƒWƒ‡ƒ“‚Å“®‚©‚µ‚Ä‚¢‚½ê‡AV‚µ‚¢ƒfƒtƒHƒ‹ƒg’l(5980)‚Éİ’èB
 			CONFIG_Set("[APP SOUND] CDDA Adjust FullScreen", _CddaAdjustFull, sizeof(_CddaAdjustFull));
 		}
+		else if (strcmp(softVersion, "3.07") < 0)
+		{
+			if (_CddaAdjust == 5980) //ŒÃ‚¢ƒfƒtƒHƒ‹ƒg’l‚¾‚Á‚½ê‡
+				_CddaAdjust = 6000; //v3.07‚æ‚è‘O‚Ìƒo[ƒWƒ‡ƒ“‚Å“®‚©‚µ‚Ä‚¢‚½ê‡AV‚µ‚¢ƒfƒtƒHƒ‹ƒg’l(6000)‚Éİ’èBv3.07‚©‚çA‚±‚Ì•Ï”‚ÍV-SyncƒIƒ“ê—p‚Æ‚µ‚½‚½‚ßƒfƒtƒHƒ‹ƒg‚à60.0Hz‚ÉB
+			if (_CddaAdjust % 10 == 5)
+				_CddaAdjust -= 1; //100•ª‚Ì1‚ÌˆÊ‚ª5‚¾‚Á‚½ê‡A4‚Ö•ÏX‚·‚é
+			CONFIG_Set("[APP SOUND] CDDA Adjust Window", &_CddaAdjust, sizeof(_CddaAdjust));
+			for (i = 0; i < 10; i++)
+			{
+				if (_CddaAdjustFull[i] == 5980) //ŒÃ‚¢ƒfƒtƒHƒ‹ƒg’l‚¾‚Á‚½ê‡
+					_CddaAdjustFull[i] = 6000;  //v3.07‚æ‚è‘O‚Ìƒo[ƒWƒ‡ƒ“‚Å“®‚©‚µ‚Ä‚¢‚½ê‡AV‚µ‚¢ƒfƒtƒHƒ‹ƒg’l(6000)‚Éİ’èB
+				if (_CddaAdjustFull[i] % 10 == 5)
+					_CddaAdjustFull[i] -= 1; //100•ª‚Ì1‚ÌˆÊ‚ª5‚¾‚Á‚½ê‡A4‚Ö•ÏX‚·‚é
+			}
+			CONFIG_Set("[APP SOUND] CDDA Adjust FullScreen", _CddaAdjustFull, sizeof(_CddaAdjustFull));
+		}
 		CONFIG_Get("[APP SOUND] CDDA Delay Frame", &_CddaDelayFrame, sizeof(_CddaDelayFrame));//Kitao’Ç‰ÁBv2.33
 		CONFIG_Get("[APP SOUND] Show Audio Graph", &_bShowAudioGraph, sizeof(_bShowAudioGraph));//v2.92’Ç‰Á
 		CONFIG_Get("[APP SOUND] Audio Graph Position", &_AudioGraphPos, sizeof(_AudioGraphPos));//v2.92’Ç‰Á
@@ -6935,11 +6976,6 @@ APP_Init(
 		//Kitao’Ç‰ÁBƒfƒoƒCƒXŠÖ˜A
 		CONFIG_Get("[APP DEVICE] Current CD Drive", &_CurrentCdDrive, sizeof(_CurrentCdDrive));
 		CONFIG_Get("[APP DEVICE] Start FastCD", &_StartFastCD, sizeof(_StartFastCD));
-		CONFIG_Get("[APP DEVICE] FastCD", &_bFastCD, sizeof(_bFastCD));
-		if (_StartFastCD == 0)
-			_bFastCD = FALSE;
-		else if (_StartFastCD == 1)
-			_bFastCD = TRUE;
 		CONFIG_Get("[APP DEVICE] Start FastSeek", &_StartFastSeek, sizeof(_StartFastSeek)); //v0.82’Ç‰Á
 		if (strcmp(softVersion, "1.08") < 0)
 			if (_StartFastSeek == 0)
@@ -6947,11 +6983,21 @@ APP_Init(
 				_StartFastSeek = 1; //v1.08‚©‚çƒfƒtƒHƒ‹ƒg‚ÅON‚ÉB
 				CONFIG_Set("[APP DEVICE] Start FastSeek", &_StartFastSeek, sizeof(_StartFastSeek)); //Ÿ‚É‹N“®‚µ‚½‚Æ‚«‚Ì‚½‚ß‚É‚·‚®XV‚ª•K—v
 			}
+		CONFIG_Get("[APP DEVICE] FastCD", &_bFastCD, sizeof(_bFastCD));
 		CONFIG_Get("[APP DEVICE] FastSeek", &_bFastSeek, sizeof(_bFastSeek)); //v0.82’Ç‰Á
-		if (_StartFastSeek == 0)
+		if (_StartFastCD == 0)
+		{
+			_bFastCD = FALSE;
 			_bFastSeek = FALSE;
-		else if (_StartFastSeek == 1)
-			_bFastSeek = TRUE;
+		}
+		else if (_StartFastCD == 1)
+		{
+			_bFastCD = TRUE;
+			if (_StartFastSeek == 1)
+				_bFastSeek = TRUE;
+			else
+				_bFastSeek = FALSE;
+		}
 		CONFIG_Get("[APP DEVICE] View CD Access", &_bViewCDAccess, sizeof(_bViewCDAccess)); //v2.84’Ç‰Á
 		CONFIG_Get("[APP DEVICE] MySet OverClock Type", &_MySetOverClockType, sizeof(_MySetOverClockType)); //v1.61’Ç‰Á
 		if (strcmp(softVersion, "2.92") < 0)
@@ -7123,7 +7169,7 @@ APP_Init(
 
 	//ƒtƒ‹ƒXƒNƒŠ[ƒ“‚ÆVSync‚Ìİ’èBStartupƒtƒH[ƒ€•\¦‘O‚Ì‚±‚±‚Åİ’è‚µ‚Ä‚¨‚­B[CDDA Play Timing]‚Ìİ’è‚É•K—vBv2.77
 	_bFullScreen = _bStartFullScreen;
-	SCREEN_SetVSyncScreen(_bVSyncScreen);
+	SCREEN_SetVSyncScreen();
 
 	if (argc > 2)
 	{
@@ -7317,7 +7363,7 @@ APP_Init(
 	//Kitao’Ç‰ÁB_CddaAdjust(CD-DAƒeƒ“ƒ|”÷’²®)ŠÖ˜A‚ğİ’è
 	for (i = 0; i < 10; i++)
 		if (_CddaAdjustFull[i] == 0)
-			_CddaAdjustFull[i] = 5980; //59.80Hz‚ğƒfƒtƒHƒ‹ƒg‚Æ‚·‚éBv3.05XViƒtƒ‹HDƒTƒCƒY‚ÌƒƒCƒhƒfƒBƒXƒvƒŒƒC‚Å59.94Hz‚ª‘½‚­A‚»‚Ìê‡‚ğ5980‚Éİ’è‚·‚éj
+			_CddaAdjustFull[i] = 6000; //60.0Hz‚ğƒfƒtƒHƒ‹ƒg‚Æ‚·‚éBv3.07XViƒtƒ‹ƒXƒNƒŠ[ƒ“‚Ì•W€“I‚Èü”g”j
 	if ((getCddaAdjust() % 10) == 5)
 		_CddaAdjustFineTune = 5;
 	else
@@ -8783,6 +8829,12 @@ setCddaAdjust(
 	char	buf[16];
 	char	buf2[16];
 
+	if (!_bVSyncScreen) //V-SyncƒIƒt‚Í59.82HzŒÅ’è‚Æ‚µ‚½Bv3.07
+	{
+		APP_ShowVSyncOffMessage();
+		return;
+	}
+
 	cddaAdjust = cddaAdjust * 10 + _CddaAdjustFineTune;
 
 	CDROM_ClearCDDAAjustCount(); //Äİ’è‚É‚Í•K‚¸ƒJƒEƒ“ƒ^‚ğƒNƒŠƒA
@@ -9040,9 +9092,12 @@ setCddaTimingAutoSub()
 	char		buf2[2048]; //
 	char		buf3[2048]; //
 	char		fn[MAX_PATH + 1]; //ƒtƒ@ƒCƒ‹ƒl[ƒ€Ši”[—p
-	Sint32		vsf;
+	Sint32		vsf; //ƒŠƒtƒŒƒbƒVƒ…ƒŒ[ƒgü”g”
+	Sint32		vsyncTestTotal; //ƒeƒXƒg‚É•\¦‚Å‚«‚½‘ƒtƒŒ[ƒ€”Bv3.07
 
-	vsf = SCREEN_GetVerticalScanFrequency();
+	vsf = SCREEN_GetVerticalScanFrequency(); //VsyncTestTotal‚àİ’è‚³‚ê‚é
+	vsyncTestTotal = SCREEN_GetVsyncTestTotal();
+
 	if (_bFullScreen)
 		sprintf(fn, "%dx%d", _ScreenWidth, _ScreenHeight);
 	else
@@ -9054,21 +9109,25 @@ setCddaTimingAutoSub()
 		screenUpdate();
 		if (SCREEN_GetVSyncScreen()) //V-Sync‚ªs‚í‚ê‚Ä‚¢‚éê‡
 		{
-			sprintf(buf2, "The setting was completed. The frequency in \"%s\" mode of    \n"
+			sprintf(buf2, "Total %d frames , [%d.%02dHz]    \n"
+				"\n"
+				"The setting was completed. The frequency in \"%s\" mode of    \n"
 				"your display is [%d.%02dHz]. If you newly buy a display and a video    \n"
-				"card of your PC, execute this menu again.\n", fn, vsf / 100, vsf % 100);
+				"card of your PC, execute this menu again.\n", vsyncTestTotal, vsf/100, vsf%100, fn, vsf/100, vsf%100);
 			sprintf(buf3, "İ’è‚ªŠ®—¹‚µ‚Ü‚µ‚½B‚¨g‚¢‚ÌƒfƒBƒXƒvƒŒƒC‚Ì\"%sƒ‚[ƒh\"‚Å‚Ìü”g   \n"
 				"”‚Íy%d.%02dHzz‚Å‚·Bƒpƒ\ƒRƒ“‚ÌƒfƒBƒXƒvƒŒƒC‚âƒrƒfƒIƒJ[ƒh‚ğ”ƒ‚¢Š·‚¦   \n"
-				"‚½ê‡‚ÍAÄ“x‚±‚Ìƒƒjƒ…[‚ğÀs‚µAÄİ’è‚µ‚Ä‚­‚¾‚³‚¢B   \n", fn, vsf / 100, vsf % 100);
+				"‚½ê‡‚ÍAÄ“x‚±‚Ìƒƒjƒ…[‚ğÀs‚µAÄİ’è‚µ‚Ä‚­‚¾‚³‚¢B   \n",fn , vsf/100, vsf%100);
 		}
 		else
 		{
-			sprintf(buf2, "The setting was completed. The frequency with Non-V-Sync mode    \n"
+			sprintf(buf2, "Total %d frames , [%d.%02dHz]    \n"
+				"\n"
+				"The setting was completed. The frequency with Non-V-Sync mode    \n"
 				"is [%d.%02dHz corresponding]. If you newly buy a display of your PC,    \n"
-				"execute this menu again.\n", vsf / 100, vsf % 100);
+				"execute this menu again.\n", vsyncTestTotal, vsf/100, vsf%100, vsf/100, vsf%100);
 			sprintf(buf3, "İ’è‚ªŠ®—¹‚µ‚Ü‚µ‚½B”ñV-Sync“®ì‚ÅAü”g”‚Íy%d.%02dHz‘Š“–z‚Å‚·B   \n"
 				"ƒpƒ\ƒRƒ“‚ÌƒfƒBƒXƒvƒŒƒC‚ğ”ƒ‚¢Š·‚¦‚½ê‡‚ÍAÄ“x‚±‚Ìƒƒjƒ…[‚ğÀs‚µA   \n"
-				"Äİ’è‚µ‚Ä‚­‚¾‚³‚¢B\n", vsf / 100, vsf % 100);
+				"Äİ’è‚µ‚Ä‚­‚¾‚³‚¢B\n", vsf/100, vsf%100);
 		}
 		sprintf(buf, "%s"
 			"+ Set it respectively in the window mode and the full-screen mode.    \n"
@@ -9118,16 +9177,16 @@ APP_SetCddaTimingAuto(
 				"Your display cannot do V-Sync at Ootake. (It might be possible in    \n"
 				"the full-screen mode. Please try.)\n"
 				"Or, it was not possible to measure it correctly. Please try again. If    \n"
-				"this message is displayed again, remove the check on    \n"
-				"\"Audio->V-Sync (59-61Hz,119-121Hz)\" menu. And try again.    \n"
+				"this message is displayed again, turn off V-Sync in the \"Screen->V-Sync\"    \n"
+				"menu. And try again.    \n"
 				"\n"
 				"In Japanese language\n"
 				"‚¨g‚¢‚ÌƒfƒBƒXƒvƒŒƒC‚Ì\"%sƒ‚[ƒh\"‚Å‚Ìü”g”‚Íy%d.%02dHzz‚Å‚·B\n"
 				"‚±‚ÌƒfƒBƒXƒvƒŒƒC‚ÍAOotake‚ÌV-Sync‚É‘Î‰‚µ‚Ä‚¢‚Ü‚¹‚ñBiƒtƒ‹ƒXƒNƒŠ[   \n"
 				"ƒ“ƒ‚[ƒh‚Å‚Í‘Î‰‚µ‚Ä‚¢‚é‰Â”\«‚ª‚ ‚è‚Ü‚·‚Ì‚Å‚µ‚Ä‚İ‚Ä‚­‚¾‚³‚¢j\n"
 				"‚à‚µ‚­‚ÍA³‚µ‚­Œv‘ª‚ª‚Å‚«‚È‚©‚Á‚½‰Â”\«‚ª‚ ‚è‚Ü‚·B‚à‚¤ˆê“xŒv‘ª‚µ‚Ä   \n"
-				"‚àA‚±‚ÌƒƒbƒZ[ƒW‚ªo‚½ê‡A\"Audio->V-Sync (59-61Hz,119-121Hz)\"   \n"
-				"ƒƒjƒ…[‚Ìƒ`ƒFƒbƒN‚ğŠO‚µ‚Ä‚©‚çŒv‘ª‚µ‚Ä‚İ‚Ä‚­‚¾‚³‚¢B", fn, vsf / 100, vsf % 100, fn, vsf / 100, vsf % 100);
+				"‚àA‚±‚ÌƒƒbƒZ[ƒW‚ªo‚½ê‡A\"Screen->V-Sync\"ƒƒjƒ…[‚ÅV-Sync‚ğ   \n"
+				"ƒIƒt‚É‚µ‚Ä‚©‚çŒv‘ª‚µ‚Ä‚İ‚Ä‚­‚¾‚³‚¢B", fn, vsf / 100, vsf % 100, fn, vsf / 100, vsf % 100);
 		}
 		else
 		{
@@ -9258,6 +9317,22 @@ APP_SetCPUSpeed(
 	case  -1: PRINTF("Set CpuSpeed x0.75."); break;
 	case  -2: PRINTF("Set CpuSpeed x0.50."); break;
 	}
+}
+
+//V-SyncƒIƒt‚ÉCddaAdjust‚ğ•ÏX‚µ‚æ‚¤‚Æ‚µ‚½‚É•\¦‚·‚éƒƒbƒZ[ƒWBOption.cpp‚©‚ç‚àg—pBv3.07
+void
+APP_ShowVSyncOffMessage()
+{
+	MessageBox(WINMAIN_GetHwnd(),
+		"No adjustment is necessary when V-Sync is disabled.    \n"
+		"Operates at the original PC Engine refresh rate of 59.82Hz.    \n"
+		"On Windows 11, it is recommended to use Ootake with V-Sync disabled.    \n"
+		"\n"
+		"In Japanese language\n"
+		"V-Synci‰æ–Ê‚Ì‚’¼“¯Šúj‚ªƒIƒt‚Ì‚Íİ’è‚·‚é•K—v‚Í‚ ‚è‚Ü‚¹‚ñB   \n"
+		"PCƒGƒ“ƒWƒ“À‹@‚Æ“¯‚¶ƒŠƒtƒŒƒbƒVƒ…ƒŒ[ƒg59.82Hz‚Å“®ì‚µ‚Ü‚·B   \n"
+		"Windows11‚Ìê‡AV-SyncƒIƒt‚Ì‚Ü‚Ü‚Å‚Ìg—p‚ğ„§‚µ‚Ü‚·B   ",
+		"Ootake", MB_OK);
 }
 
 
@@ -11427,7 +11502,7 @@ handle_event(
 		MENU_CheckItem(_AudioMenu, WM_AUDIO_SYNC_VBLANK, _bVSyncScreen); //v2.32’Ç‰Á
 		if (_DrawMethod == 1) //Direct3D—˜—p‚Ì‚İ
 			SCREEND3D_UpdateWindowsAutoVSync(); //V-Syncİ’è‚ğ”½‰f(Direct3D‰Šú‰»)
-		SCREEN_SetVSyncScreen(_bVSyncScreen); //KitaoXVB‰æ–Êƒ‚[ƒh‚Í•ÏX‚¹‚¸‚É‚‘¬‚ÉØ‚è‘Ö‚í‚é‚æ‚¤‚É‚µ‚½B
+		SCREEN_SetVSyncScreen(); //KitaoXVB‰æ–Êƒ‚[ƒh‚Í•ÏX‚¹‚¸‚É‚‘¬‚ÉØ‚è‘Ö‚í‚é‚æ‚¤‚É‚µ‚½B
 		CONFIG_Set("[APP DISPLAY] Windows Auto VSync", &_WindowsAutoVSync, sizeof(_WindowsAutoVSync));//Kitao’Ç‰ÁBv2.65
 		CONFIG_Set("[APP DISPLAY] Sync To 60Hz Fullscreen", &_bVSyncScreen, sizeof(_bVSyncScreen)); //Kitao’Ç‰Á
 		sprintf(buf, "%d", getCddaAdjust());
@@ -11463,7 +11538,7 @@ handle_event(
 		MENU_CheckItem(_AudioMenu, WM_AUDIO_SYNC_VBLANK, _bVSyncScreen);
 		if (_DrawMethod == 1) //Direct3D—˜—p‚Ì‚İ
 			SCREEND3D_UpdateWindowsAutoVSync(); //V-Syncİ’è‚ğ”½‰f(Direct3D‰Šú‰»)
-		SCREEN_SetVSyncScreen(_bVSyncScreen);
+		SCREEN_SetVSyncScreen();
 		CONFIG_Set("[APP DISPLAY] Windows Auto VSync", &_WindowsAutoVSync, sizeof(_WindowsAutoVSync));//Kitao’Ç‰ÁBv2.65
 		CONFIG_Set("[APP DISPLAY] Sync To 60Hz Fullscreen", &_bVSyncScreen, sizeof(_bVSyncScreen)); //Kitao’Ç‰Á
 		sprintf(buf, "%d", getCddaAdjust());
@@ -11508,7 +11583,7 @@ handle_event(
 		MENU_CheckItem(_AudioMenu, WM_AUDIO_SYNC_VBLANK, _bVSyncScreen);
 		if (_DrawMethod == 1) //Direct3D—˜—p‚Ì‚İ
 			SCREEND3D_UpdateWindowsAutoVSync(); //V-Syncİ’è‚ğ”½‰f(Direct3D‰Šú‰»)
-		SCREEN_SetVSyncScreen(_bVSyncScreen);
+		SCREEN_SetVSyncScreen();
 		CONFIG_Set("[APP DISPLAY] Windows Auto VSync", &_WindowsAutoVSync, sizeof(_WindowsAutoVSync));
 		CONFIG_Set("[APP DISPLAY] Sync To 60Hz Fullscreen", &_bVSyncScreen, sizeof(_bVSyncScreen));
 		//PRINTF("Set Windows Auto V-Sync Mode. (Always)");
@@ -11539,7 +11614,7 @@ handle_event(
 		MENU_CheckItem(_AudioMenu, WM_AUDIO_SYNC_VBLANK, _bVSyncScreen);
 		if (_DrawMethod == 1) //Direct3D—˜—p‚Ì‚İ
 			SCREEND3D_UpdateWindowsAutoVSync(); //V-Syncİ’è‚ğ”½‰f(Direct3D‰Šú‰»)
-		SCREEN_SetVSyncScreen(_bVSyncScreen);
+		SCREEN_SetVSyncScreen();
 		CONFIG_Set("[APP DISPLAY] Windows Auto VSync", &_WindowsAutoVSync, sizeof(_WindowsAutoVSync));//Kitao’Ç‰ÁBv2.65
 		CONFIG_Set("[APP DISPLAY] Sync To 60Hz Fullscreen", &_bVSyncScreen, sizeof(_bVSyncScreen)); //Kitao’Ç‰Á
 		sprintf(buf, "%d", getCddaAdjust());
@@ -12229,40 +12304,45 @@ handle_event(
 		run_emulator(bRunNormalState);
 		break;
 
-	//Kitao’Ç‰ÁBCD-DA‚ÌÄ¶ƒeƒ“ƒ|‚ğ”÷’²®(lŠÔ‚Ì¨‚Å‚ÍŒ¾‚í‚ê‚È‚¢‚Æ‹C‚ª•t‚©‚È‚¢‚®‚ç‚¢‚Ì”÷’²®(‚±‚¾‚í‚ê‚Î‰¹¿“I‚É‚Í0(59.8Hz)‚ªƒxƒXƒg)B‚ ‚ç‚ä‚éƒfƒBƒXƒvƒŒƒCŠÂ‹«‚Å‚Ì‰æ–Ê‚Æ“¯Šú‚Ì‚½‚ß‚É•K—v)Bv2.32
+	//Kitao’Ç‰ÁBCD-DA‚ÌÄ¶ƒeƒ“ƒ|‚ğ”÷’²®(lŠÔ‚Ì¨‚Å‚ÍŒ¾‚í‚ê‚È‚¢‚Æ‹C‚ª•t‚©‚È‚¢‚®‚ç‚¢‚Ì”÷’²®(‚±‚¾‚í‚ê‚Î‰¹¿“I‚É‚Í0(59.94Hz)‚ªƒxƒXƒg)B‚ ‚ç‚ä‚éƒfƒBƒXƒvƒŒƒCŠÂ‹«‚Å‚Ì‰æ–Ê‚Æ“¯Šú‚Ì‚½‚ß‚É•K—v)Bv2.32
 	case APPEVENT_AUDIO_CDDAAUTO: //AUTO‚Å’²®Bv2.43’Ç‰Á
 		screenUpdate(); //ƒƒjƒ…[‚âƒ_ƒCƒAƒƒO•\¦‚È‚Ç‚Å•‚­‚È‚Á‚½•”•ª‚ğÄ•`‰æB
-		if (MessageBox(WINMAIN_GetHwnd(),
-			"The timing value of the CD sound (CD-DA and ADPCM) is set    \n"
-			"automatically to match the sound to the picture.\n"
-			"The set completion is about 30 seconds. Please close other heavy    \n"
-			"applications for an accurate measurement now. This automatic    \n"
-			"setting starts when \"Yes\" is pushed.\n"
-			"* Some PC may not behave like a real machine because the    \n"
-			"  processing will be lost if the Windows or Video Card is set to    \n"
-			"  \"Power Save mode\". In that case, please set \"Maximum    \n"
-			"  Performance mode\" instead of \"Power Save mode\".    \n"
-			"\n"
-			"In Japanese language\n"
-			"‚¨g‚¢‚Ìƒpƒ\ƒRƒ“ŠÂ‹«‚É‚¨‚¢‚ÄAŠG‚ÆCD‰¹Œ¹iCD-DA,ADPCMj‚ÌƒYƒŒ   \n"
-			"‚ª‹N‚±‚ç‚È‚¢‚æ‚¤‚ÉAƒ^ƒCƒ~ƒ“ƒO’l‚ğ©“®İ’è‚µ‚Ü‚·B\n"
-			"İ’èŠ®—¹‚Ü‚Å–ñ30•bŠÔŠ|‚©‚è‚Ü‚·B‚»‚ÌŠÔAOotake‚ğˆ——‚¿‚³‚¹‚È‚¢   \n"
-			"‚½‚ß‚ÉA‘¼‚Ìd‚¢ƒAƒvƒŠƒP[ƒVƒ‡ƒ“‚Í•Â‚¶‚Ä‚­‚¾‚³‚¢B\"‚Í‚¢\"‚ğ‰Ÿ‚·‚ÆA   \n"
-			"©“®İ’è‚ğŠJn‚µ‚Ü‚·B   \n"
-			"¦Windows‚âƒrƒfƒIƒJ[ƒh‚Ìİ’è‚ªuÈ“d—Ív‚É‚È‚Á‚Ä‚¢‚é‚Æˆ——‚¿‚µ   \n"
-			"@‚Ä‚µ‚Ü‚¢À‹@“¯—l‚Ì“®‚«‚ªo—ˆ‚È‚¢PC‚à‚ ‚è‚Ü‚·B‚»‚ÌÛ‚ÍuÈ“d—Ív   \n"
-			"@‚Å‚Í‚È‚­uƒpƒtƒH[ƒ}ƒ“ƒXÅ‘åv‚Ìİ’è‚É‚È‚³‚Á‚Ä‚­‚¾‚³‚¢B   ",
-			"Ootake", MB_YESNO) == IDYES)
+		if ((!_bVSyncScreen)&&(GetKeyState(VK_CONTROL) >= 0)) //CtrlƒL[‚ğ‰Ÿ‚µ‚Ä‚¢‚È‚¢ê‡B‰Ÿ‚µ‚Ä‚¢‚½ê‡‚ÍV-SyncƒIƒtƒ‚[ƒh‚Å‚à‹­§“I‚ÉŒv‘ª‚·‚éBv3.07
+			APP_ShowVSyncOffMessage(); //V-SyncƒIƒt‚Í59.82HzŒÅ’è‚Æ‚µ‚½
+		else
 		{
-			//‚¢‚Á‚½‚ñƒƒjƒ…[‚ğ‰B‚·(ƒƒjƒ…[‚ğ‰B‚·İ’è‚Ìê‡)
-			if ((_bHideMenu) || (_bFullScreen))
-				if ((_DrawMethod != 2) || (!_bFullScreen)) //¦DirectDraw‚Ìƒtƒ‹ƒXƒNƒŠ[ƒ“‚ÍA‚±‚Ìƒ^ƒCƒ~ƒ“ƒO‚Åƒƒjƒ…[‚ğ‰B‚·‚ÆAŸ‚Ìƒ_ƒCƒAƒƒO•\¦‚ÉƒtƒH[ƒJƒX‚ğ¸‚Á‚Ä‚µ‚Ü‚¤‚Ì‚Å‰B‚³‚È‚¢B
-				{
-					run_emulator(TRUE);
-					MAINBOARD_Pause(TRUE);
-					WINMAIN_ShowCursor(TRUE);
-				}
-			APP_SetCddaTimingAuto(FALSE); //v2.77
+			if (MessageBox(WINMAIN_GetHwnd(),
+				"The timing value of the CD sound (CD-DA and ADPCM) is set    \n"
+				"automatically to match the sound to the picture.\n"
+				"The set completion is about 30 seconds. Please close other heavy    \n"
+				"applications for an accurate measurement now. This automatic    \n"
+				"setting starts when \"Yes\" is pushed.\n"
+				"* Some PC may not behave like a real machine because the    \n"
+				"  processing will be lost if the Windows or Video Card is set to    \n"
+				"  \"Power Save mode\". In that case, please set \"Maximum    \n"
+				"  Performance mode\" instead of \"Power Save mode\".    \n"
+				"\n"
+				"In Japanese language\n"
+				"‚¨g‚¢‚Ìƒpƒ\ƒRƒ“ŠÂ‹«‚É‚¨‚¢‚ÄAŠG‚ÆCD‰¹Œ¹iCD-DA,ADPCMj‚ÌƒYƒŒ   \n"
+				"‚ª‹N‚±‚ç‚È‚¢‚æ‚¤‚ÉAƒ^ƒCƒ~ƒ“ƒO’l‚ğ©“®İ’è‚µ‚Ü‚·B\n"
+				"İ’èŠ®—¹‚Ü‚Å–ñ30•bŠÔŠ|‚©‚è‚Ü‚·B‚»‚ÌŠÔAOotake‚ğˆ——‚¿‚³‚¹‚È‚¢   \n"
+				"‚½‚ß‚ÉA‘¼‚Ìd‚¢ƒAƒvƒŠƒP[ƒVƒ‡ƒ“‚Í•Â‚¶‚Ä‚­‚¾‚³‚¢B\"‚Í‚¢\"‚ğ‰Ÿ‚·‚ÆA   \n"
+				"©“®İ’è‚ğŠJn‚µ‚Ü‚·B   \n"
+				"¦Windows‚âƒrƒfƒIƒJ[ƒh‚Ìİ’è‚ªuÈ“d—Ív‚É‚È‚Á‚Ä‚¢‚é‚Æˆ——‚¿‚µ   \n"
+				"@‚Ä‚µ‚Ü‚¢À‹@“¯—l‚Ì“®‚«‚ªo—ˆ‚È‚¢PC‚à‚ ‚è‚Ü‚·B‚»‚ÌÛ‚ÍuÈ“d—Ív   \n"
+				"@‚Å‚Í‚È‚­uƒpƒtƒH[ƒ}ƒ“ƒXÅ‘åv‚Ìİ’è‚É‚È‚³‚Á‚Ä‚­‚¾‚³‚¢B   ",
+				"Ootake", MB_YESNO) == IDYES)
+			{
+				//‚¢‚Á‚½‚ñƒƒjƒ…[‚ğ‰B‚·(ƒƒjƒ…[‚ğ‰B‚·İ’è‚Ìê‡)
+				if ((_bHideMenu) || (_bFullScreen))
+					if ((_DrawMethod != 2) || (!_bFullScreen)) //¦DirectDraw‚Ìƒtƒ‹ƒXƒNƒŠ[ƒ“‚ÍA‚±‚Ìƒ^ƒCƒ~ƒ“ƒO‚Åƒƒjƒ…[‚ğ‰B‚·‚ÆAŸ‚Ìƒ_ƒCƒAƒƒO•\¦‚ÉƒtƒH[ƒJƒX‚ğ¸‚Á‚Ä‚µ‚Ü‚¤‚Ì‚Å‰B‚³‚È‚¢B
+					{
+						run_emulator(TRUE);
+						MAINBOARD_Pause(TRUE);
+						WINMAIN_ShowCursor(TRUE);
+					}
+				APP_SetCddaTimingAuto(FALSE); //v2.77
+			}
 		}
 		run_emulator(bRunNormalState);
 		break;
@@ -12281,13 +12361,53 @@ handle_event(
 
 	//Kitao’Ç‰ÁBv2.32
 	case APPEVENT_AUDIO_CDDAP000:
-		_CddaAdjustFineTune = 0;
-		setCddaAdjust(getCddaAdjust() / 10); //getCddaAdjust()‚ÅŒ»İ‚Ì‰æ–Êƒ‚[ƒh‚Å‚Ì_CddaAdjust‚ğ“¾‚é
+		if (!_bVSyncScreen)
+			APP_ShowVSyncOffMessage();
+		else
+		{
+			_CddaAdjustFineTune = 0;
+			setCddaAdjust(getCddaAdjust() / 10); //getCddaAdjust()‚ÅŒ»İ‚Ì‰æ–Êƒ‚[ƒh‚Å‚Ì_CddaAdjust‚ğ“¾‚é
+		}
 		run_emulator(bRunNormalState);
 		break;
-	case APPEVENT_AUDIO_CDDAP005:
-		_CddaAdjustFineTune = 5;
-		setCddaAdjust(getCddaAdjust() / 10); //getCddaAdjust()‚ÅŒ»İ‚Ì‰æ–Êƒ‚[ƒh‚Å‚Ì_CddaAdjust‚ğ“¾‚é
+	case APPEVENT_AUDIO_CDDAP002:
+		if (!_bVSyncScreen)
+			APP_ShowVSyncOffMessage();
+		else
+		{
+			_CddaAdjustFineTune = 2;
+			setCddaAdjust(getCddaAdjust() / 10); //getCddaAdjust()‚ÅŒ»İ‚Ì‰æ–Êƒ‚[ƒh‚Å‚Ì_CddaAdjust‚ğ“¾‚é
+		}
+		run_emulator(bRunNormalState);
+		break;
+	case APPEVENT_AUDIO_CDDAP004:
+		if (!_bVSyncScreen)
+			APP_ShowVSyncOffMessage();
+		else
+		{
+			_CddaAdjustFineTune = 4;
+			setCddaAdjust(getCddaAdjust() / 10); //getCddaAdjust()‚ÅŒ»İ‚Ì‰æ–Êƒ‚[ƒh‚Å‚Ì_CddaAdjust‚ğ“¾‚é
+		}
+		run_emulator(bRunNormalState);
+		break;
+	case APPEVENT_AUDIO_CDDAP006:
+		if (!_bVSyncScreen)
+			APP_ShowVSyncOffMessage();
+		else
+		{
+			_CddaAdjustFineTune = 6;
+			setCddaAdjust(getCddaAdjust() / 10); //getCddaAdjust()‚ÅŒ»İ‚Ì‰æ–Êƒ‚[ƒh‚Å‚Ì_CddaAdjust‚ğ“¾‚é
+		}
+		run_emulator(bRunNormalState);
+		break;
+	case APPEVENT_AUDIO_CDDAP008:
+		if (!_bVSyncScreen)
+			APP_ShowVSyncOffMessage();
+		else
+		{
+			_CddaAdjustFineTune = 8;
+			setCddaAdjust(getCddaAdjust() / 10); //getCddaAdjust()‚ÅŒ»İ‚Ì‰æ–Êƒ‚[ƒh‚Å‚Ì_CddaAdjust‚ğ“¾‚é
+		}
 		run_emulator(bRunNormalState);
 		break;
 
@@ -13064,66 +13184,63 @@ handle_event(
 		break;
 
 	//Kitao’Ç‰ÁB‹N“®‚Ì"Fast CD"‚ğİ’è‚·‚éB
-	case APPEVENT_STARTFASTCD_ON:
-		MENU_CheckRadioItem(_CDROMMenu, WM_STARTFASTCD_ON, WM_STARTFASTCD_PRE, WM_STARTFASTCD_ON);
+	case APPEVENT_STARTFASTCD:
+		MENU_CheckRadioItem(_CDROMMenu, WM_STARTFASTCD, WM_STARTFASTCD_PRE, WM_STARTFASTCD);
 		_StartFastCD = 1;
+		_StartFastSeek = 1;
 		CONFIG_Set("[APP DEVICE] Start FastCD", &_StartFastCD, sizeof(_StartFastCD));
-		MENU_CheckItem(_SpeedMenu, WM_SPEED_FASTCD, TRUE);
+		CONFIG_Set("[APP DEVICE] Start FastSeek", &_StartFastSeek, sizeof(_StartFastSeek));
+		MENU_CheckRadioItem(_SpeedMenu, WM_SPEED_FASTCD, WM_SPEED_REALCD, WM_SPEED_FASTCD);
 		PRINTF("Set FastCD Speed.");
 		CDROM_SetFastCD(TRUE);
 		_bFastCD = TRUE;
 		CONFIG_Set("[APP DEVICE] FastCD", &_bFastCD, sizeof(_bFastCD));
-		run_emulator(bRunNormalState);
-		break;
-	case APPEVENT_STARTFASTCD_OFF:
-		MENU_CheckRadioItem(_CDROMMenu, WM_STARTFASTCD_ON, WM_STARTFASTCD_PRE, WM_STARTFASTCD_OFF);
-		_StartFastCD = 0;
-		CONFIG_Set("[APP DEVICE] Start FastCD", &_StartFastCD, sizeof(_StartFastCD));
-		MENU_CheckItem(_SpeedMenu, WM_SPEED_FASTCD, FALSE);
-		PRINTF("Set RealCD Speed.");
-		CDROM_SetFastCD(FALSE);
-		_bFastCD = FALSE;
-		CONFIG_Set("[APP DEVICE] FastCD", &_bFastCD, sizeof(_bFastCD));
-		run_emulator(bRunNormalState);
-		break;
-	case APPEVENT_STARTFASTCD_PRE:
-		MENU_CheckRadioItem(_CDROMMenu, WM_STARTFASTCD_ON, WM_STARTFASTCD_PRE, WM_STARTFASTCD_PRE);
-		_StartFastCD = 2;
-		CONFIG_Set("[APP DEVICE] Start FastCD", &_StartFastCD, sizeof(_StartFastCD));
-		CONFIG_Set("[APP DEVICE] FastCD", &_bFastCD, sizeof(_bFastCD));
-		PRINTF("Memorize FastCD setting.");
-		run_emulator(bRunNormalState);
-		break;
-
-	//Kitao’Ç‰ÁB‹N“®‚Ì"Fast Seek"‚ğİ’è‚·‚éB
-	case APPEVENT_STARTFASTSEEK_ON:
-		MENU_CheckRadioItem(_CDROMMenu, WM_STARTFASTSEEK_ON, WM_STARTFASTSEEK_PRE, WM_STARTFASTSEEK_ON);
-		_StartFastSeek = 1;
-		CONFIG_Set("[APP DEVICE] Start FastSeek", &_StartFastSeek, sizeof(_StartFastSeek));
-		MENU_CheckItem(_SpeedMenu, WM_SPEED_FASTSEEK, TRUE);
-		PRINTF("Set FastSeek Speed.");
 		CDROM_SetFastSeek(TRUE);
 		_bFastSeek = TRUE;
 		CONFIG_Set("[APP DEVICE] FastSeek", &_bFastSeek, sizeof(_bFastSeek));
 		run_emulator(bRunNormalState);
 		break;
-	case APPEVENT_STARTFASTSEEK_OFF:
-		MENU_CheckRadioItem(_CDROMMenu, WM_STARTFASTSEEK_ON, WM_STARTFASTSEEK_PRE, WM_STARTFASTSEEK_OFF);
+	case APPEVENT_STARTMEDIUMCD:
+		MENU_CheckRadioItem(_CDROMMenu, WM_STARTFASTCD, WM_STARTFASTCD_PRE, WM_STARTMEDIUMCD);
+		_StartFastCD = 1;
 		_StartFastSeek = 0;
+		CONFIG_Set("[APP DEVICE] Start FastCD", &_StartFastCD, sizeof(_StartFastCD));
 		CONFIG_Set("[APP DEVICE] Start FastSeek", &_StartFastSeek, sizeof(_StartFastSeek));
-		MENU_CheckItem(_SpeedMenu, WM_SPEED_FASTSEEK, FALSE);
-		PRINTF("Set NormalSeek Speed.");
+		MENU_CheckRadioItem(_SpeedMenu, WM_SPEED_FASTCD, WM_SPEED_REALCD, WM_SPEED_MEDIUMCD);
+		PRINTF("Set Medium-FastCD Speed.");
+		CDROM_SetFastCD(TRUE);
+		_bFastCD = TRUE;
+		CONFIG_Set("[APP DEVICE] FastCD", &_bFastCD, sizeof(_bFastCD));
 		CDROM_SetFastSeek(FALSE);
 		_bFastSeek = FALSE;
 		CONFIG_Set("[APP DEVICE] FastSeek", &_bFastSeek, sizeof(_bFastSeek));
 		run_emulator(bRunNormalState);
 		break;
-	case APPEVENT_STARTFASTSEEK_PRE:
-		MENU_CheckRadioItem(_CDROMMenu, WM_STARTFASTSEEK_ON, WM_STARTFASTSEEK_PRE, WM_STARTFASTSEEK_PRE);
-		_StartFastSeek = 2;
+	case APPEVENT_STARTREALCD:
+		MENU_CheckRadioItem(_CDROMMenu, WM_STARTFASTCD, WM_STARTFASTCD_PRE, WM_STARTREALCD);
+		_StartFastCD = 0;
+		_StartFastSeek = 0;
+		CONFIG_Set("[APP DEVICE] Start FastCD", &_StartFastCD, sizeof(_StartFastCD));
 		CONFIG_Set("[APP DEVICE] Start FastSeek", &_StartFastSeek, sizeof(_StartFastSeek));
+		MENU_CheckRadioItem(_SpeedMenu, WM_SPEED_FASTCD, WM_SPEED_REALCD, WM_SPEED_REALCD);
+		PRINTF("Set Near-RealCD Speed.");
+		CDROM_SetFastCD(FALSE);
+		_bFastCD = FALSE;
+		CONFIG_Set("[APP DEVICE] FastCD", &_bFastCD, sizeof(_bFastCD));
+		CDROM_SetFastSeek(FALSE);
+		_bFastSeek = FALSE;
 		CONFIG_Set("[APP DEVICE] FastSeek", &_bFastSeek, sizeof(_bFastSeek));
-		PRINTF("Memorize FastSeek setting.");
+		run_emulator(bRunNormalState);
+		break;
+	case APPEVENT_STARTFASTCD_PRE:
+		MENU_CheckRadioItem(_CDROMMenu, WM_STARTFASTCD, WM_STARTFASTCD_PRE, WM_STARTFASTCD_PRE);
+		_StartFastCD = 2;
+		_StartFastSeek = 2;
+		CONFIG_Set("[APP DEVICE] Start FastCD", &_StartFastCD, sizeof(_StartFastCD));
+		CONFIG_Set("[APP DEVICE] Start FastSeek", &_StartFastSeek, sizeof(_StartFastSeek));
+		CONFIG_Set("[APP DEVICE] FastCD", &_bFastCD, sizeof(_bFastCD));
+		CONFIG_Set("[APP DEVICE] FastSeek", &_bFastSeek, sizeof(_bFastSeek));
+		PRINTF("Memorize FastCD setting.");
 		run_emulator(bRunNormalState);
 		break;
 
@@ -13624,45 +13741,45 @@ handle_event(
 
 	//Kitao’Ç‰ÁBCD-ROM‚ÌƒAƒNƒZƒX‚ÅAÀ‹L•À‚ÉƒEƒFƒCƒg‚ğ“ü‚ê‚ç‚ê‚é‹@”\‚ğ•t‚¯‚½B
 	case APPEVENT_SPEED_FASTCD:
-		if (CDROM_GetFastCD())
-		{
-			CDROM_SetFastCD(FALSE);
-			PRINTF("Set RealCD Speed.");
-			_bFastCD = FALSE;
-		}
-		else
-		{
-			CDROM_SetFastCD(TRUE);
-			PRINTF("Set FastCD Speed.");
-			_bFastCD = TRUE;
-		}
-		MENU_CheckItem(_SpeedMenu, WM_SPEED_FASTCD, _bFastCD);
-		MENU_EnableItem(_SpeedMenu, WM_SPEED_FASTSEEK, _bFastCD);
+		CDROM_SetFastCD(TRUE);
+		CDROM_SetFastSeek(TRUE);
+		PRINTF("Set FastCD Speed.");
+		_bFastCD = TRUE;
+		_bFastSeek = TRUE;
+		MENU_CheckRadioItem(_SpeedMenu, WM_SPEED_FASTCD, WM_SPEED_REALCD, WM_SPEED_FASTCD);
 		CONFIG_Set("[APP DEVICE] FastCD", &_bFastCD, sizeof(_bFastCD));
+		CONFIG_Set("[APP DEVICE] FastSeek", &_bFastSeek, sizeof(_bFastSeek));
 		run_emulator(bRunNormalState);
 		break;
 
 	//Kitao’Ç‰ÁBCD-ROM‚ÌƒV[ƒN‚Ìƒ^ƒCƒ~ƒ“ƒO‚ğ‚‘¬‰»‚·‚é‹@”\‚ğ•t‚¯‚½Bv0.82B
-	case APPEVENT_SPEED_FASTSEEK:
-		if (CDROM_GetFastSeek())
-		{
-			CDROM_SetFastSeek(FALSE);
-			PRINTF("Set NormalSeek Speed.");
-			_bFastSeek = FALSE;
-		}
-		else
-		{
-			CDROM_SetFastSeek(TRUE);
-			PRINTF("Set FastSeek Speed.");
-			_bFastSeek = TRUE;
-		}
-		MENU_CheckItem(_SpeedMenu, WM_SPEED_FASTSEEK, _bFastSeek);
+	case APPEVENT_SPEED_MEDIUMCD:
+		CDROM_SetFastCD(TRUE);
+		CDROM_SetFastSeek(FALSE);
+		PRINTF("Set Medium-FastCD Speed.");
+		_bFastCD = TRUE;
+		_bFastSeek = FALSE;
+		MENU_CheckRadioItem(_SpeedMenu, WM_SPEED_FASTCD, WM_SPEED_REALCD, WM_SPEED_MEDIUMCD);
+		CONFIG_Set("[APP DEVICE] FastCD", &_bFastCD, sizeof(_bFastCD));
+		CONFIG_Set("[APP DEVICE] FastSeek", &_bFastSeek, sizeof(_bFastSeek));
+		run_emulator(bRunNormalState);
+		break;
+
+	//Kitao’Ç‰ÁBCD-ROMƒAƒNƒZƒX‚ÉÀ‹L•À‚ÉƒEƒFƒCƒg‚ğ“ü‚ê‚éİ’èBv3.07XVBİ’è‚ğ‚í‚©‚è‚â‚·‚­‚µ‚½B
+	case APPEVENT_SPEED_REALCD:
+		CDROM_SetFastCD(FALSE);
+		CDROM_SetFastSeek(FALSE);
+		PRINTF("Set Near-RealCD Speed.");
+		_bFastCD = FALSE;
+		_bFastSeek = FALSE;
+		MENU_CheckRadioItem(_SpeedMenu, WM_SPEED_FASTCD, WM_SPEED_REALCD, WM_SPEED_REALCD);
+		CONFIG_Set("[APP DEVICE] FastCD", &_bFastCD, sizeof(_bFastCD));
 		CONFIG_Set("[APP DEVICE] FastSeek", &_bFastSeek, sizeof(_bFastSeek));
 		run_emulator(bRunNormalState);
 		break;
 
 	//Kitao’Ç‰ÁBCD-ROM‚ÌƒAƒNƒZƒX‚ğÅ‘åŒÀ‚É‚‘¬‰»Bv2.83’Ç‰ÁB‚±‚ê‚Éƒ`ƒFƒbƒN‚ğ“ü‚ê‚é‚Æv2.82ˆÈ‘O‚Æ“¯“™ˆÈã‚Ì‘¬‚³‚É‚È‚éBƒQ[ƒ€‚É‚æ‚Á‚Ä‚ÍƒtƒŠ[ƒY‚·‚é‚Ì‚Å’ˆÓBˆÉ‰ê”E“`ŠM‰¤‚âƒTƒCƒLƒbƒNƒXƒg[ƒ€‚Åƒ`ƒFƒbƒN‚ğ“ü‚ê‚é‚ÆƒtƒŠ[ƒYB
-	case APPEVENT_SPEED_MAXFASTCD:
+	case APPEVENT_SPEED_MAXFASTCD: //Œ»İ”ñg—p
 		if (CDROM_GetMaxFastCD())
 		{
 			CDROM_SetMaxFastCD(FALSE);
@@ -16910,50 +17027,69 @@ APP_GetInactivePause()
 
 //Kitao’Ç‰ÁBv2.32
 Sint32
-APP_GetCddaAdjust()
+APP_GetCddaAdjustTiming()
 {
-	Sint32	cddaAdjust;
-
-	if (_bFullScreen)
-		cddaAdjust = _CddaAdjustFull[_FullMagnification];
-	else
-		cddaAdjust = _CddaAdjust;
-	switch (cddaAdjust)
+	switch (getCddaAdjust())
 	{
 		//¦‰¹‚ª’x‚¢‚Ì‚ÍŒy“x‚È‚ç‹C‚É‚È‚è‚É‚­‚¢‚ª‰¹‚Ì‚Ù‚¤‚ª‘‚¢ê‡‚ÍŒy“x‚Å‚à–Ú—§‚Âˆá˜aŠ´‚ªo‚é‚Ì‚Å‹C‚ğ‚Â‚¯‚é‚×‚µB
-	case 5930: return  -119; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-119B‚–2.94‚©‚ç”ñg—p‚É‚µ‚½‚ªv3.05‚©‚çÄ‚Ñg—p
-	case 5935: return  -132; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-132B
-	case 5940: return  -149; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-149B
-	case 5945: return  -170; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-170B
-	case 5950: return  -199; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-199B
-	case 5955: return  -239; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-239B
-	case 5960: return  -299;
-	case 5965: return  -398; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-398B
-	case 5970: return  -598;
-	case 5975: return -1196; //5980/(5980-5975)=1196ƒtƒŒ[ƒ€‚É‚P“x‘«“¥‚İ‚µ‚Äƒeƒ“ƒ|‚ğ’x‚ç‚¹‚éB
-	case 5980: return     0; //0‚ÌŠî€‚ğ59.8(PCƒGƒ“ƒWƒ“‚ÌTVü”g”)‚Æ‚·‚éBv2.94XV
-	case 5985: return  1196; //5980/(5985-5980)=1196ƒtƒŒ[ƒ€‚É‚P“xƒXƒLƒbƒv‚µ‚Äƒeƒ“ƒ|‚ğ‘‚ß‚éB‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚Å¬”“_‚ÍØ‚èã‚°
-	case 5990: return   598;
-	case 5995: return   399; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì399B
-	case 6000: return   299;
-	case 6005: return   240; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì240B
-	case 6010: return   200; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì200B
-	case 6015: return   171; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì171B
-	case 6020: return   150; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì150B
-	case 6025: return   133; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì133B
-	case 6030: return   120; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì120Bv2.94’Ç‰Á
+	case 5930: return   -93; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-93Bv2.94‚©‚ç”ñg—p‚É‚µ‚½‚ªv3.05‚©‚çÄ‚Ñg—p
+	case 5932: return   -96; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-96Bv3.07‚©‚ç‰ºˆêŒ…‚ğ0,2,4,6,8‚Ì5í‚É•ª‚¯‚Ä‚æ‚è×‚©‚­İ’è‚Å‚«‚é‚æ‚¤‚É‚µ‚½
+	case 5934: return   -99; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-99B
+	case 5936: return  -103; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-103B
+	case 5938: return  -107; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-107B
+	case 5940: return  -111; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-111B
+	case 5942: return  -115; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-115B
+	case 5944: return  -119; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-119B
+	case 5946: return  -124; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-124B
+	case 5948: return  -130; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-130B
+	case 5950: return  -136; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-136B
+	case 5952: return  -142; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-142B
+	case 5954: return  -149; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-149B
+	case 5956: return  -157; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-157B
+	case 5958: return  -166; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-166B
+	case 5960: return  -176; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-176B
+	case 5962: return  -187; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-187B
+	case 5964: return  -199; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-199B
+	case 5966: return  -214; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-214B
+	case 5968: return  -230; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-230B
+	case 5970: return  -249; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-249B
+	case 5972: return  -272; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-272B
+	case 5974: return  -299; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-299B
+	case 5976: return  -333; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-333B
+	case 5978: return  -374; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-374B
+	case 5980: return  -428; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-428B
+	case 5982: return  -499; //DefaltB5994/(5994-5982)=499BŠî€‚ğ59.82(PCƒGƒ“ƒWƒ“‚ÌTVü”g”)‚Æ‚·‚éB59.94HzŒü‚¯‚ÌWAV‚ğ‚±‚Ì‘¬‚³‚Å–Â‚ç‚·‚Æ‹°‚ç‚­À‹@‚Æ“¯‚¶ƒeƒ“ƒ|Bv3.07XV
+	case 5984: return  -599; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-599B
+	case 5986: return  -749; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-749B
+	case 5988: return  -999; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-999B
+	case 5990: return -1498; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èÌ‚Ä‚Ì-1498B
+	case 5992: return -2997; //5994/(5994-5992)=2997ƒtƒŒ[ƒ€‚É‚P“x‘«“¥‚İ‚µ‚Äƒeƒ“ƒ|‚ğ’x‚ç‚¹‚éB
+	case 5994: return	  0; //0‚ÌŠî€‚ğNTSC‚Ì59.94Hz‚Æ‚·‚éBv3.07XV
+	case 5996: return  2998; //5994/(5996-5994)=2997ƒtƒŒ[ƒ€‚É‚P“xƒXƒLƒbƒv‚µ‚Äƒeƒ“ƒ|‚ğ‘‚ß‚éB®”ŒvZãŠ„‚èØ‚ê‚Ä2997‚¾‚ª¬”“_ˆÈ‰º‚ğ‰Á–¡‚µ‚Ä‚±‚±‚Í‚à‚µ‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚Å+1‚Ì2998B
+	case 5998: return  1499; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì1499B
+	case 6000: return  1000; //¬”“_ˆÈ‰º‚ğŒvZ‚·‚é‚Æ999.XB‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅØ‚èã‚°‚Ì1000B•—‚Ì“`àƒUƒiƒhƒD‚È‚Ç‚±‚ê‚ÅƒWƒƒƒXƒg
+	case 6002: return   750; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì750B
+	case 6004: return   600; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì600B
+	case 6006: return   500; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì500B
+	case 6008: return   429; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì429B
+	case 6010: return   375; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì375B
+	case 6012: return   334; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì334(333+1)B
+	case 6014: return   300; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì300B
+	case 6016: return   273; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì273B
+	case 6018: return   250; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì250B
+	case 6020: return   231; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì231B
+	case 6022: return   215; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì215B
+	case 6024: return   200; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì200B
+	case 6026: return   188; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì188B
+	case 6028: return   177; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì177B
+	case 6030: return   167; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì167Bv2.94’Ç‰Á
+	case 6032: return   158; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì158B
+	case 6034: return   150; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì150B
+	case 6036: return   143; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì143B
+	case 6038: return   137; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì137B
+	//case 6040: return   131; //‰¹‚ª‘‚¢‚Ì‚Í—Ç‚­‚È‚¢‚Ì‚ÅlÌŒÜ“ü‚¹‚¸Ø‚èã‚°‚Ì131B
 	}
 	return 0;
-}
-
-//Kitao’Ç‰ÁBv2.35
-double
-APP_GetCddaAdjustHz()
-{
-	if (_bFullScreen)
-		return ((double)_CddaAdjustFull[_FullMagnification] / 100);
-	else
-		return ((double)_CddaAdjust / 100);
 }
 
 //Kitao’Ç‰ÁBv2.33
@@ -17040,13 +17176,6 @@ BOOL
 APP_GetHesFile()
 {
 	return _bHesFile;
-}
-
-//Kitao’Ç‰ÁBv2.43
-Sint32
-APP_GetNonVSyncTiming()
-{
-	return _NonVSyncTiming;
 }
 
 //Kitao’Ç‰ÁBv2.48
@@ -17581,6 +17710,13 @@ APP_GetFlashGuardNecros()
 	return _bFlashGuardNecros;
 }
 
+//Kitao’Ç‰ÁBv3.07
+BOOL
+APP_GetNumberOfProcessors()
+{
+	return _NumberOfProcessors;
+}
+
 //QPC‚ğg‚Á‚ÄtimeGetTime()“¯—l‚ÌŒ»İ‚Ìƒ^ƒCƒ}ƒJƒEƒ“ƒ^‚ğæ“¾‚µms(ƒ~ƒŠ•b)‚Å•Ô‚·Bv3.05
 Sint64
 APP_QPCtimeGetTime()
@@ -17613,9 +17749,16 @@ APP_QPCSleep(
 		remain = sleepTime - APP_QPCtimeGetTime1000();
 		if (remain <= 0) return;
 
-		// c‚èŠÔ‚ª1ms‚æ‚è‘½‚­‚ ‚é‚Æ‚«‚ÍSleep(0)‚Å‘¼‚ÌƒXƒŒƒbƒh‚É÷‚é
-		if (remain > 1000)
-			Sleep(0);
+		// c‚èŠÔ‚ª17ms‚æ‚è‘½‚­‚ ‚é‚Æ‚«‚ÍSleep(1)‚Å‘¼‚ÌƒXƒŒƒbƒh‚É÷‚é
+		if (remain > 17000) //Sleep(1)‚Å‚à4msˆÈãŠ|‚©‚Á‚Ä–ß‚Á‚Ä‚­‚é‚±‚Æ‚à‚ ‚é‚İ‚½‚¢‚È‚Ì‚Å‘½‚ß‚É
+			Sleep(1); //Sleep(0)‚¾‚Æ‹t‚É2msˆÈãŠ|‚©‚Á‚Ä‚µ‚Ü‚¤ƒP[ƒX(‘¼‚ÌƒXƒŒƒbƒh‚ªd‚¢ê‡)‚ª‚ ‚é‚İ‚½‚¢‚È‚Ì‚Å1ms‘Ò‚¿‚ÅB
+		else
+		{
+			if (_NumberOfProcessors >= 4) //ƒ}ƒ‹ƒ`ƒRƒA¢‘ã‚ÌCPU‚Ìê‡Aƒ^ƒCƒ~ƒ“ƒO¸“xd‹‚Å‘Ò‚ÂBv3.07
+				_mm_pause(); //Sleep‚æ‚è×‚©‚Èƒ^ƒCƒ~ƒ“ƒO‚ÅƒEƒFƒCƒg‚ª‚Å‚«‚éB”÷–­‚Èƒ^ƒCƒ~ƒ“ƒO‚ª•K—v‚Èê‡‚Å—LŒø
+			else
+				SwitchToThread(); //4ƒRƒA–¢–‚ÌŒÃ‚¢PC‚¾‚Á‚½ê‡‚ÍA‚±‚±‚Å‰¹º‚âCD§ŒäƒXƒŒƒbƒh‚ÉŒ —˜‚ğ—^‚¦‚È‚¢‚ÆŒÅ‚Ü‚é
+		}
 	}
 }
 
@@ -17633,9 +17776,22 @@ APP_QPCSleep1000(
 		remain = sleepTime - APP_QPCtimeGetTime1000();
 		if (remain <= 0) return;
 
-		// c‚èŠÔ‚ª1ms‚æ‚è‘½‚­‚ ‚é‚Æ‚«‚ÍSleep(0)‚Å‘¼‚ÌƒXƒŒƒbƒh‚É÷‚é
-		if (remain > 1000)
-			Sleep(0);
+		// c‚èŠÔ‚ª17ms‚æ‚è‘½‚­‚ ‚é‚ÍSleep(1)‚Å‘¼‚ÌƒXƒŒƒbƒh‚É÷‚éBv3.07XV
+		if (remain > 17000) //Sleep(1)‚Å‚à4msˆÈãŠ|‚©‚Á‚Ä–ß‚Á‚Ä‚­‚é‚±‚Æ‚à‚ ‚é‚İ‚½‚¢‚È‚Ì‚Å‘½‚ß‚É
+			Sleep(1); //Sleep(0)‚¾‚Æ‹t‚É2msˆÈãŠ|‚©‚Á‚Ä‚µ‚Ü‚¤ƒP[ƒX(‘¼‚ÌƒXƒŒƒbƒh‚ªd‚¢ê‡)‚ª‚ ‚é‚İ‚½‚¢‚È‚Ì‚Å1ms‘Ò‚¿‚ÅB
+		else if (remain > 1000) //1000Å“KBc‚èŠÔ‚ª1ms‚æ‚è‘½‚­‚ ‚é‚Í_mm_pause()‚Å‘¼‚ÌƒAƒvƒŠ‚Æ‹¦’²«‚ğ•Û‚ÂB‚»‚êˆÈ‰º‚Ìê‡‚Í–³ŒÀƒ‹[ƒv‚Å‘S—Í‚Å‘Ò‚¿A“®ìƒ^ƒCƒ~ƒ“ƒO—DæB
+		{
+			if (_NumberOfProcessors >= 4) //ƒ}ƒ‹ƒ`ƒRƒA¢‘ã‚ÌCPU‚Ìê‡Aƒ^ƒCƒ~ƒ“ƒO¸“xd‹‚Å‘Ò‚ÂBv3.07
+				_mm_pause(); //Sleep‚æ‚è×‚©‚Èƒ^ƒCƒ~ƒ“ƒO‚ÅƒEƒFƒCƒg‚ª‚Å‚«‚éB”÷–­‚Èƒ^ƒCƒ~ƒ“ƒO‚ª•K—v‚Èê‡‚Å—LŒø
+			else
+				SwitchToThread(); //4ƒRƒA–¢–‚ÌŒÃ‚¢PC‚¾‚Á‚½ê‡‚ÍA‚±‚±‚Å‰¹º‚âCD§ŒäƒXƒŒƒbƒh‚ÉŒ —˜‚ğ—^‚¦‚È‚¢‚ÆŒÅ‚Ü‚é
+		}
+		else
+		{
+			if (_NumberOfProcessors < 4)
+				SwitchToThread(); //4ƒRƒA–¢–‚ÌŒÃ‚¢PC‚¾‚Á‚½ê‡‚ÍA‚±‚±‚Å‰¹º‚âCD§ŒäƒXƒŒƒbƒh‚ÉŒ —˜‚ğ—^‚¦‚È‚¢‚ÆŒÅ‚Ü‚é
+			//4ƒRƒAˆÈã‚Ìê‡‰½‚à‚¹‚¸A¸“xd‹‚Å‘S—Í‚Å‘Ò‚ÂB
+		}
 	}
 }
 

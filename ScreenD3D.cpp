@@ -443,6 +443,8 @@ SCREEND3D_WaitVBlank(
 	Sint32				top;
 	Sint32				h2;
 	Sint32				vSyncHz = MAINBOARD_GetVSyncHz();
+	Sint64				sleepTime;
+	Sint64				remain;
 
 	if (APP_GetWindowsAutoVSyncBool()) //v2.65追加。明示的にWindowsの自動V-Syncを使うモードを設置。表示遅延が起こるので非推奨だが、通常のV-Syncがうまく行かないPC環境のために実装。
 	{
@@ -452,10 +454,26 @@ SCREEND3D_WaitVBlank(
 			hr = _pD3DDev->Present(NULL, NULL, NULL, NULL); //Direct3Dは、SwapEffectをVSync待ちするものに設定すると、Present実行時に自動でVSync待ちもしてくれる。※自動VSyncだと処理が重いときがあるので現状は手動で待ち。
 			UpdateWindow(_hWnd); //遅延対策。v2.89
 		}
-		return TRUE;
+
+		//60Hzより速い周波数環境の場合、タイマーで残り時間を待つ。120Hz以上の場合ここはしっかり目一杯待たないと早送り状態になる
+		//ウィンドウを最小化している場合は、60Hzでもしっかり待たないと早送り状態になる
+		if ((vSyncHz > 60) || (IsIconic(_hWnd)))
+		{
+			vt = 16666; //V-Syncは一番多いと思われる60.0Hz（16.666ms）を基準とする
+			t = APP_QPCtimeGetTime1000() - _LastTimeSyncTime;
+			if (t <= vt) //16.667ms(1/60s)以上経過していた場合は待たない
+			{
+				t = vt - t; //待ち時間。
+				if ((t >= 1) && (t <= vt))
+					APP_QPCSleep1000(t);
+			}
+		}
+		_LastTimeSyncTime = APP_QPCtimeGetTime1000(); //前回のSyncが終わったタイムとして記録しておく
+
+		return TRUE; //完了
 	}
 
-	//Vista以降で"Aero"か"Vistaスタンダード(Home Basicにのみ存在)"，"Win8/10"のデスクトップ利用時は、Windows自体でV-Syncを自動で行うので、処理がぶつかって遅くならないようにOotake側はV-Syncに構わず、先に描画を済ませる。v2.02
+	//Vista以降で"Aero"か"Vistaスタンダード(Home Basicにのみ存在)"，"Win8/10/11"のデスクトップ利用時は、Windows自体でV-Syncを自動で行うので、処理がぶつかって遅くならないようにOotake側はV-Syncに構わず、先に描画を済ませる。v2.02
 	if (APP_DwmIsCompositionEnabled())
 	{
 		//Waitする前に描画処理を済ませる。
@@ -473,7 +491,7 @@ SCREEND3D_WaitVBlank(
 			{
 				hr = _pD3DDev->Present(NULL, NULL, NULL, NULL);
 				UpdateWindow(_hWnd); //遅延対策。v2.89
-				if (APP_GetRemoveDisplayLagFrame() >= 3) //表示ラグ削減モード3F（デフォルト）の場合
+				if (APP_GetRemoveDisplayLagFrame() >= 3) //表示ラグ削減モード3F（デフォルト）の場合。※現在設定メニューからは排除
 				{	//Aero(&Win8/10)の場合、レンダリングバッファがもう2フレームぶんあるのでそれも消化する
 					hr = _pD3DDev->Present(NULL, NULL, NULL, NULL);
 					UpdateWindow(_hWnd); //遅延対策。v2.89
@@ -481,42 +499,34 @@ SCREEND3D_WaitVBlank(
 					UpdateWindow(_hWnd); //遅延対策。v2.89
 				}
 			}
-			bDraw = FALSE; //描画処理完了
+			bDraw = FALSE; //描画処理完了済み
 		}
 	}
 
 	if (_bVSyncScreen)
 	{
-		if (vSyncHz == 240) //v2.94追加。v2.98更新
-			vt = 4167;
-		else if (vSyncHz == 120)
-			vt = 8333;
-		else
-			vt = 16667;
+		vt = 16666; //V-Syncは一番多いと思われる60.0Hz（16.666ms）を基準とする。v3.07更新
 		t = APP_QPCtimeGetTime1000() - _LastTimeSyncTime;
 		if (t <= vt) //16.667ms(1/60s)以上経過していた場合は待たない
 		{
 			//他のアプリのために処理を一休み。※VBlank待ちループ中はCPU占有率が100%になるので、これをやると省電力。＆Sleepを入れない場合、連続してWaitする場合に処理されないことがあるので、これが必要。
-			if (vt == 16667)
-			{
-				t = 16667 - t - 200; //-200は処理落ちしないためのマージン。-2だとGTX1060の省電力動作(デフォルト)時に処理落ちあり。引かな過ぎるとテンポの揺らぎからわずかに音が篭る気がする。16=１コマの時間約16ms。v2.94
-								//マイナス値が大きいとCDDAタイミング測定時(IntelAtom640x480fullscreen環境で確認)にSleepが短すぎて連続のVSyncがカットされてしまうことがあった。-12NG
-				if ((t >= 1) && (t <= 1667)) //タイマーカウンタのオーバーフローも考えて、この範囲のときだけSleepをおこなう。
-					APP_QPCSleep1000(t);
-			}
-			else if (vt == 8333)
-			{
-				t = 8333 - t - 400; //-400は処理落ちしないためのマージン。8=１コマの時間約8ms。v2.94更新
-				if ((t >= 1) && (t <= 8333))
-					APP_QPCSleep1000(t);
-			}
-			else //(vt == 4167) for 240Hz
-			{
-				t = 4167 - t - 1600; //-800は処理落ちしないためのマージン。4167=１コマの時間約4.167ms。v3.05
-				if ((t >= 1) && (t <= 4167))
-					APP_QPCSleep1000(t);
-				//APP_QPCSleep1000(957); //956OK。955だとまだ速いかも。941-950-980OK。940NG。240Hzの場合時間の余裕がなく処理落ちの恐れがあるので最低限のウェイトだけ入れる
-			}
+			t = vt - t; //待ち時間
+			if (vSyncHz == 240) //v3.07から240Hzも120HzもここでのV-Sync処理は1回だけにしたので60Hz同様に待つ
+				t -= 2500; //-2100はモニタに寄る誤差も含め、処理落ちしないためのマージン。-3000以上はNG。240Hzの場合はウェイトを端折るとフレームスキップしてしまうので多めのウェイト。v3.07
+			else if (vSyncHz == 180)
+				t -= 3750; //-3750はモニタに寄る誤差も含め、処理落ちしないためのマージン。
+			else if (vSyncHz == 120)
+				t -= 5000; //-5000はモニタに寄る誤差も含め、処理落ちしないためのマージン。-0以上はNG
+			else //(vSyncHz == 60)
+				t -= 7500; //-7500はモニタに寄る誤差も含め、処理落ちしないためのマージン。60Hzの場合は古いPCのためにもウェイトを入れすぎないようにした。v3.07
+/*
+char buf[100];
+sprintf(buf,"%d",t); //Kitao test用
+WINMAIN_SetCaption(buf, FALSE);
+*/
+			if ((t >= 1) && (t <= vt))
+				APP_QPCSleep1000(t);
+
 			//待つ。GetRasterStatusメソッドで垂直同期を取る。
 			//		ウィンドウが最小化されている時はなぜかPresentによるVSyncが効かない(環境にもよるかもしれないがDirect3D9の仕様っぽい)ので、手動でVSync処理を行う。
 			cy = (UINT)GetSystemMetrics(SM_CYSCREEN);
@@ -580,7 +590,8 @@ SCREEND3D_WaitVBlank(
 			//PRINTF("Test bt=%d bt2=%d cy=%d cy2=%d gh=%d", bt, bt2, cy, cy2, gh);//Test用
 			while (TRUE)
 			{
-				_pD3DDev->GetRasterStatus(0, &rs);
+				ZeroMemory(&rs, sizeof(D3DRASTER_STATUS));
+				hr = _pD3DDev->GetRasterStatus(0, &rs);
 				if (bt <= cy2)
 				{
 					if ((rs.ScanLine >= cy2) || (rs.ScanLine == 0) || (rs.InVBlank)) //スキャンラインの判定もしたほうがSyncを逃さずテンポ安定。v2.54
@@ -602,23 +613,16 @@ SCREEND3D_WaitVBlank(
 					}
 				}
 				t = APP_QPCtimeGetTime1000() - _LastTimeSyncTime;
-				if (vSyncHz == 240) //v2.98更新
+				if ((!SUCCEEDED(hr)) || ((t > 16863) || (t < 0))) //走査線取得失敗もしくは、16.863ms(59.3Hz時)より経過していたら。orカウンタがオーバーフロー
 				{
-					if ((t > 4167) || (t < 0)) //4.167msより経過していたら。orカウンタがオーバーフロー
-						break;
-				}
-				else if (vSyncHz == 120)
-				{
-					if ((t > 8333) || (t < 0)) //8.333msより経過していたら。orカウンタがオーバーフロー
-						break;
-				}
-				else
-				{
-					if ((t > 16667) || (t < 0)) //16.67msより経過していたら。orカウンタがオーバーフロー
-						break;
+					bDraw = FALSE; //垂直同期できなかった場合はCDDAやADPCMとの同期優先のた描画せずフレームスキップするようにした。v3.07
+					break;
 				}
 			}
 		}
+		else
+			bDraw = FALSE; //垂直同期できなかった場合はCDDAやADPCMとの同期優先のた描画せずフレームスキップするようにした。v3.07
+
 		_LastTimeSyncTime = APP_QPCtimeGetTime1000(); //前回のSyncが終わったタイムとして記録しておく
 		if (bDraw)
 		{
@@ -649,16 +653,28 @@ SCREEND3D_WaitVBlank(
 	else //_bVSyncScreen が FALSEの場合。v3.05からWindows11のデフォルトにした（Win11はテアリングを自動で抑えてくれるので）。
 	{
 		t = APP_QPCtimeGetTime1000() - _LastTimeSyncTime;
-		if (t <= 16723) //16.723ms(16.667x60.0/59.4s)以上経過していた場合は待たない
+		if (t <= 16715) //16.715ms(PCE実機59.8261Hz)より多く経過していた場合は待たない
 		{
 			//待つ
-			t = 16723 - t; //16723=１コマの時間。60.0HzでPCE実機の59.8Hz相当となるようにする。v3.05
-			if ((t >= 1) && (t <= 16723)) //タイマーカウンタのオーバーフローも考えて、この範囲のときだけSleepをおこなう。
-				APP_QPCSleep1000(t);
+			t = 16715 - t; //16715=１コマの時間。60.0HzでPCE実機の59.8261Hz相当となるようにする。v3.07更新
+			if ((t >= 1) && (t <= 16715)) //タイマーカウンタのオーバーフローも考えて、この範囲のときだけSleepをおこなう。
+			{
+				sleepTime = t + APP_QPCtimeGetTime1000();
+				while (true) //ここはほんの僅かでもタイミングを揺るがせたくないのでSleep()やmm_pause()はせず、全力無限ループで待つ
+				{
+					remain = sleepTime - APP_QPCtimeGetTime1000();
+					if (remain <= 0) break;
+
+					if (remain > 5100) //5100。残り時間が5.1msより多くある時は_mm_pause()で他のアプリと協調性を保つ。それ以下の場合は無限ループで全力で待ち、うちのPC環境で6000以上の値は必要だったのでマージンを見て8000とした。ここは完全に動作タイミング優先で。
+						_mm_pause(); //Sleepより細かなタイミングでウェイトができる。微妙なタイミングが必要な場合で有効
+				}
+			}
 		}
+		else
+			bDraw = FALSE; //間に合わず同期できなかった場合はCDDAやADPCMとの同期優先のた描画せずフレームスキップするようにした。v3.07
 		_LastTimeSyncTime = APP_QPCtimeGetTime1000(); //前回のSyncが終わったタイムとして記録しておく
 
-		if (bDraw)
+		if (bDraw) //Vista以降のAeroか10/11の場合すでに描画処理済み。それ以外（古いOS）の場合ここで描写処理
 		{
 			//描画処理
 			hr = _pD3DDev->Present(NULL, NULL, NULL, NULL); //PresentしてもVSync待ちせず描画だけする設定になっているので、待たずに描画される。
@@ -1456,6 +1472,11 @@ zoom_d3dTensou(
 			{
 				a += (Sint32)(3.4122 * (double)_Magnification + 0.5); //3.4122=298/524*6dot
 				c -= (Sint32)(3.4122 * (double)_Magnification + 0.5);
+			}
+			if (APP_GetVideoCaptureMode() > 0) //ビデオキャプチャモードの時は左右に11ドットぶん黒帯を付ける
+			{
+				a += (Sint32)(5.1219 * (double)_Magnification + 0.5); //5.5=298/640*11dot。v3.07更新
+				c -= (Sint32)(5.1219 * (double)_Magnification + 0.5);
 			}
 			if (APP_GetOverscanHideBlackTop()) //上側のオーバースキャン領域に黒帯を付けるなら
 				d -= (8 - MAINBOARD_GetShowOverscanTop()) * _Magnification; //転送先の縦範囲を黒帯分カット
@@ -2876,10 +2897,9 @@ SCREEND3D_Blt(
 }
 
 
-//VSync(垂直帰線待ち)を行うかどうかを設定。VSyncをする設定でもSyncできない環境の場合は自動で一時的にオフにする。
+//VSync(垂直帰線待ち)を行うかどうかの設定を反映する。VSyncをする設定でもSyncできない環境の場合は自動で一時的にオフにする。
 void
-SCREEND3D_SetVSyncScreen(
-	BOOL	bVSyncScreen)
+SCREEND3D_SetVSyncScreen()
 {
 	BOOL		bPrevVSyncScreen = _bVSyncScreen;
 	DEVMODE		dm;

@@ -1165,7 +1165,10 @@ wnd_proc(
 				case WM_AUDIO_CDDA602:			APPEVENT_Set(APPEVENT_AUDIO_CDDA602, NULL);			break;//Kitao追加
 				case WM_AUDIO_CDDA603:			APPEVENT_Set(APPEVENT_AUDIO_CDDA603, NULL);			break;//Kitao追加
 				case WM_AUDIO_CDDAP000:			APPEVENT_Set(APPEVENT_AUDIO_CDDAP000, NULL);		break;//Kitao追加
-				case WM_AUDIO_CDDAP005:			APPEVENT_Set(APPEVENT_AUDIO_CDDAP005, NULL);		break;//Kitao追加
+				case WM_AUDIO_CDDAP002:			APPEVENT_Set(APPEVENT_AUDIO_CDDAP002, NULL);		break;//Kitao追加
+				case WM_AUDIO_CDDAP004:			APPEVENT_Set(APPEVENT_AUDIO_CDDAP004, NULL);		break;//Kitao追加
+				case WM_AUDIO_CDDAP006:			APPEVENT_Set(APPEVENT_AUDIO_CDDAP006, NULL);		break;//Kitao追加
+				case WM_AUDIO_CDDAP008:			APPEVENT_Set(APPEVENT_AUDIO_CDDAP008, NULL);		break;//Kitao追加
 				case WM_AUDIO_SYNC_VBLANK:		APPEVENT_Set(APPEVENT_AUDIO_SYNC_VBLANK, NULL);		break;//Kitao追加。v2.65
 				case WM_AUDIO_DELAYFRAME0:		APPEVENT_Set(APPEVENT_AUDIO_DELAYFRAME0, NULL);		break;//Kitao追加
 				case WM_AUDIO_DELAYFRAME1:		APPEVENT_Set(APPEVENT_AUDIO_DELAYFRAME1, NULL);		break;//Kitao追加
@@ -1272,13 +1275,10 @@ wnd_proc(
 				case WM_CHANGE_CD_WIZARDRY:		APPEVENT_Set(APPEVENT_CHANGE_CD_WIZARDRY, NULL);	break;//Kitao追加
 				case WM_F1_NORESET:				APPEVENT_Set(APPEVENT_F1_NORESET, NULL);			break;//Kitao追加
 
-				case WM_STARTFASTCD_ON:			APPEVENT_Set(APPEVENT_STARTFASTCD_ON, NULL);		break;//Kitao追加
-				case WM_STARTFASTCD_OFF:		APPEVENT_Set(APPEVENT_STARTFASTCD_OFF, NULL);		break;//Kitao追加
+				case WM_STARTFASTCD:			APPEVENT_Set(APPEVENT_STARTFASTCD, NULL);			break;//Kitao追加
+				case WM_STARTMEDIUMCD:			APPEVENT_Set(APPEVENT_STARTMEDIUMCD, NULL);			break;//Kitao追加。v3.07
+				case WM_STARTREALCD:			APPEVENT_Set(APPEVENT_STARTREALCD, NULL);			break;//Kitao追加
 				case WM_STARTFASTCD_PRE:		APPEVENT_Set(APPEVENT_STARTFASTCD_PRE, NULL);		break;//Kitao追加
-
-				case WM_STARTFASTSEEK_ON:		APPEVENT_Set(APPEVENT_STARTFASTSEEK_ON, NULL);		break;//Kitao追加
-				case WM_STARTFASTSEEK_OFF:		APPEVENT_Set(APPEVENT_STARTFASTSEEK_OFF, NULL);		break;//Kitao追加
-				case WM_STARTFASTSEEK_PRE:		APPEVENT_Set(APPEVENT_STARTFASTSEEK_PRE, NULL);		break;//Kitao追加
 
 				case WM_IMPROVE_CUTTRACKNOISE:	APPEVENT_Set(APPEVENT_IMPROVE_CUTTRACKNOISE, NULL);	break;//Kitao追加
 				case WM_IMPROVE_NECROS:			APPEVENT_Set(APPEVENT_IMPROVE_NECROS, NULL);		break;//Kitao追加。v3.05
@@ -1341,7 +1341,8 @@ wnd_proc(
 				case WM_SPEED_UNLOAD:			APPEVENT_Set(APPEVENT_SPEED_UNLOAD, NULL);			break;//Kitao追加
 				case WM_SPEED_LOAD:				APPEVENT_Set(APPEVENT_SPEED_LOAD, NULL);			break;//Kitao追加
 				case WM_SPEED_FASTCD:			APPEVENT_Set(APPEVENT_SPEED_FASTCD, NULL);			break;//Kitao追加
-				case WM_SPEED_FASTSEEK:			APPEVENT_Set(APPEVENT_SPEED_FASTSEEK, NULL);		break;//Kitao追加
+				case WM_SPEED_MEDIUMCD:			APPEVENT_Set(APPEVENT_SPEED_MEDIUMCD, NULL);		break;//Kitao追加
+				case WM_SPEED_REALCD:			APPEVENT_Set(APPEVENT_SPEED_REALCD, NULL);			break;//Kitao追加
 				case WM_SPEED_MAXFASTCD:		APPEVENT_Set(APPEVENT_SPEED_MAXFASTCD, NULL);		break;//Kitao追加
 				case WM_SPEED_HELP:				APPEVENT_Set(APPEVENT_SPEED_HELP, NULL);			break;//Kitao追加
 
@@ -1635,18 +1636,24 @@ WinMain(
 
 
 //Kitao追加。セーフティにウェイト処理を行うための関数。v2.42追加
-//			 Sleep(0)で無限ループになってしまうとOSごと固まる危険があるので、一定の時間が経過した場合はSleep(1)に切り替えて待つ。
+//			 長く無限ループになってしまうとOSごと固まる危険があるので、一定の時間が経過した場合はSleep(1)に切り替えて待つ。
 void
 WINMAIN_SafetySleepZero(
 	DWORD	startTime,
 	DWORD	endTime)
 {
 	DWORD	t = timeGetTime();
+	DWORD	numberOfProcessors = APP_GetNumberOfProcessors(); //CPUのコア数
 
 	if ((t >= endTime) || (t < startTime)) //一定時間に達したか、もしくはタイマーカウンタがオーバーフローして0に戻った場合
-		Sleep(1); //Sleep(0)と違い、CPUを占有しないので、安全にOotakeを終了できる。
+		Sleep(1); //Sleep(0)やSwitchToThread()と違い、CPUを占有しないので、安全にOotakeを終了できる。
 	else
-		Sleep(0); //Sleep(1)より細かなタイミングでウェイトができる。微妙なタイミングが必要な場合で有効。
+	{
+		if (numberOfProcessors >= 4) //マルチコア世代のCPUの場合、タイミング精度重視で待つ。v3.07
+			_mm_pause(); //Sleepより細かなタイミングでウェイトができる。微妙なタイミングが必要な場合で有効
+		else
+			SwitchToThread(); //4コア未満の古いPCだった場合は、ここで音声やCD制御スレッドに権利を与えないと固まる
+	}
 }
 
 

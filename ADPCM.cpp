@@ -758,7 +758,7 @@ ADPCM_Mix(
 	if ((!_bPlay)&&(_FadeOut == 0)) //Kitao更新。Hu-CardなどADPCMを使わないゲームの処理を軽くするために、非再生中で_FadeOutが0ならデコード処理をおこなわずにリターン。
 		return;
 
-	cddaAdjust = APP_GetCddaAdjust();
+	cddaAdjust = APP_GetCddaAdjustTiming();
 	for (i=0; i<nSample; i++)
 	{
 		if (!_bPlay) //再生が終了していたなら

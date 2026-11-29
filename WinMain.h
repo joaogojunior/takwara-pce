@@ -526,7 +526,10 @@ enum MenuCommand
 	WM_AUDIO_CDDA602, //Kitao’Ç‰Á
 	WM_AUDIO_CDDA603, //Kitao’Ç‰Á
 	WM_AUDIO_CDDAP000, //Kitao’Ç‰Á
-	WM_AUDIO_CDDAP005, //Kitao’Ç‰Á
+	WM_AUDIO_CDDAP002, //Kitao’Ç‰Á
+	WM_AUDIO_CDDAP004, //Kitao’Ç‰Á
+	WM_AUDIO_CDDAP006, //Kitao’Ç‰Á
+	WM_AUDIO_CDDAP008, //Kitao’Ç‰Á
 	WM_AUDIO_SYNC_VBLANK, //Kitao’Ç‰Á
 	WM_AUDIO_DELAYFRAME0, //Kitao’Ç‰Á
 	WM_AUDIO_DELAYFRAME1, //Kitao’Ç‰Á
@@ -639,13 +642,10 @@ enum MenuCommand
 	WM_CHANGE_CD_WIZARDRY, //Kitao’Ç‰Á
 	WM_F1_NORESET, //Kitao’Ç‰Á
 
-	WM_STARTFASTCD_ON, //Kitao’Ç‰Á
-	WM_STARTFASTCD_OFF, //Kitao’Ç‰Á
+	WM_STARTFASTCD, //Kitao’Ç‰Á
+	WM_STARTMEDIUMCD, //Kitao’Ç‰Á
+	WM_STARTREALCD, //Kitao’Ç‰Á
 	WM_STARTFASTCD_PRE, //Kitao’Ç‰Á
-
-	WM_STARTFASTSEEK_ON, //Kitao’Ç‰Á
-	WM_STARTFASTSEEK_OFF, //Kitao’Ç‰Á
-	WM_STARTFASTSEEK_PRE, //Kitao’Ç‰Á
 
 	WM_IMPROVE_CUTTRACKNOISE, //Kitao’Ç‰Á
 	WM_IMPROVE_NECROS, //Kitao’Ç‰Á
@@ -706,7 +706,8 @@ enum MenuCommand
 	WM_SPEED_UNLOAD, //Kitao’Ç‰Á
 	WM_SPEED_LOAD, //Kitao’Ç‰Á
 	WM_SPEED_FASTCD, //Kitao’Ç‰Á
-	WM_SPEED_FASTSEEK, //Kitao’Ç‰Á
+	WM_SPEED_MEDIUMCD, //Kitao’Ç‰Á
+	WM_SPEED_REALCD, //Kitao’Ç‰Á
 	WM_SPEED_MAXFASTCD, //Kitao’Ç‰Á
 	WM_SPEED_HELP, //Kitao’Ç‰Á
 

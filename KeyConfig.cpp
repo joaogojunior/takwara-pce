@@ -4,7 +4,7 @@ Ootake
  [KeyConfig.cpp]
 	PCEゲームパッドやショートカットキーの割り当て設定を行うフォーム
 
-Copyright(C)2006-2024 Kitao Nakamura.
+Copyright(C)2006-2026 Kitao Nakamura.
 	改造版・後継版を公開なさるときは必ずソースコードを添付してください。
 	その際に事後でかまいませんので、ひとことお知らせいただけると幸いです。
 	商的な利用は禁じます。
@@ -428,6 +428,8 @@ KEYCONFIG_ToChrPcePad(
 		case 857:	sprintf(buf, "x18"); break;
 		case 858:	sprintf(buf, "x19"); break;
 		case 859:	sprintf(buf, "x1a"); break;//ボタン10
+		case 866:	sprintf(buf, "x1l"); break;//Z軸トリガL
+		case 867:	sprintf(buf, "x1r"); break;//Z軸トリガR
 		case 950:	sprintf(buf, "x21"); break;
 		case 951:	sprintf(buf, "x22"); break;
 		case 952:	sprintf(buf, "x23"); break;
@@ -438,6 +440,8 @@ KEYCONFIG_ToChrPcePad(
 		case 957:	sprintf(buf, "x28"); break;
 		case 958:	sprintf(buf, "x29"); break;
 		case 959:	sprintf(buf, "x2a"); break;
+		case 966:	sprintf(buf, "x2l"); break;
+		case 967:	sprintf(buf, "x2r"); break;
 		case 1050:	sprintf(buf, "x31"); break;
 		case 1051:	sprintf(buf, "x32"); break;
 		case 1052:	sprintf(buf, "x33"); break;
@@ -448,6 +452,8 @@ KEYCONFIG_ToChrPcePad(
 		case 1057:	sprintf(buf, "x38"); break;
 		case 1058:	sprintf(buf, "x39"); break;
 		case 1059:	sprintf(buf, "x3a"); break;
+		case 1066:	sprintf(buf, "x3l"); break;
+		case 1067:	sprintf(buf, "x3r"); break;
 		case 1150:	sprintf(buf, "x41"); break;
 		case 1151:	sprintf(buf, "x42"); break;
 		case 1152:	sprintf(buf, "x43"); break;
@@ -458,8 +464,11 @@ KEYCONFIG_ToChrPcePad(
 		case 1157:	sprintf(buf, "x48"); break;
 		case 1158:	sprintf(buf, "x49"); break;
 		case 1159:	sprintf(buf, "x4a"); break;
+		case 1166:	sprintf(buf, "x4l"); break;
+		case 1167:	sprintf(buf, "x4r"); break;
 
-		default:	sprintf(buf, "%3X", data); break;
+		//default:	sprintf(buf, "%3X", data); break;
+		//default:	sprintf(buf, "%3d", data); break;
 	}
 	strcpy(pBuf2, buf);//値を返す
 }

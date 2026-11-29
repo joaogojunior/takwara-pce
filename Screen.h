@@ -88,8 +88,7 @@ SCREEN_Blt(
 
 //Kitao’Ç‰Á
 void
-SCREEN_SetVSyncScreen(
-	BOOL	bVSyncScreen);
+SCREEN_SetVSyncScreen();
 
 //Kitao’Ç‰Á
 BOOL
@@ -129,6 +128,10 @@ void
 SCREEN_SetPixelMagnification(
 	Sint32*	wMag,
 	Sint32*	hMag);
+
+//Kitao’Ç‰Á
+Sint32
+SCREEN_GetVsyncTestTotal();
 
 //Kitao’Ç‰Á
 Sint32

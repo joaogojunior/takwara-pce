@@ -9,8 +9,10 @@ Ootake
 ・現状は再生サンプルレートは44.1KHz固定とした。(CD-DA再生時の速度アップのため)
 ・クリティカルセクションは必要ない(書き込みが同時に行われるわけではない)ような
   ので、省略し高速化した。v1.09
+・Windows11からV-Syncオフをデフォルトとしたので、フレームを59.8216Hzに合わせ
+  た。v3.07
 
-Copyright(C)2006-2021 Kitao Nakamura.
+Copyright(C)2006-2026 Kitao Nakamura.
 	改造版・後継版を公開なさるときは必ずソースコードを添付してください。
 	その際に事後でかまいませんので、ひとことお知らせいただけると幸いです。
 	商的な利用は禁じます。
@@ -290,7 +292,7 @@ APU_Init(
 	_Volume				= 65535;
 
 	_SampleRate			= sampleRate;
-	_nSamplesPerFrame	= _SampleRate / 60;
+	_nSamplesPerFrame	= (Sint32)(_SampleRate / 59.8261);
 
 	//バッファを初期化
 	if (!APU_SetBufferSize(bufSize))
@@ -372,7 +374,7 @@ APU_SetSampleRate(
 			return FALSE;	// それでもダメならあきらめる。
 	}
 	_SampleRate = sampleRate;
-	_nSamplesPerFrame = _SampleRate / 60;
+	_nSamplesPerFrame = (Sint32)(_SampleRate / 59.8261);
 
 	PSG_SetSampleRate(sampleRate);
 
@@ -449,8 +451,8 @@ APU_SetVolume(
 
 
 #define DIV				256.0
-#define DELTA_POS		44100.0 / 60.0 / DIV //Kitao追加。定数にした。
-#define DELTA_CLOCK		(Sint32)(2.0 * PSG_FRQ / 60.0 / DIV - 3.0) //Kitao追加。定数にした。音途切れのプチノイズを防ぐために-3.0（DELTA_POSの切り上げ値ぶん。大きく引きすぎると連続性は良くなるがのっぺりした音になる）。v1.09更新
+#define DELTA_POS		44100.0 / 59.8261 / DIV //Kitao追加。定数にした。
+#define DELTA_CLOCK		(Sint32)(2.0 * PSG_FRQ / 59.8261 / DIV - 1.0) //Kitao追加。定数にした。音途切れのプチノイズを防ぐために-1.0（DELTA_POSの切り上げ値ぶん。大きく引きすぎると連続性は良くなるがのっぺりした音になる）。v3.07更新
 
 //Kitao更新。v2.32
 void

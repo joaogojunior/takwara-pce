@@ -15,7 +15,7 @@ Ootake
 ・クリティカルセクションは必要ない(書き込みが同時に行われるわけではない)ような
   ので、省略し高速化した。v1.09
 
-Copyright(C)2006-2021 Kitao Nakamura.
+Copyright(C)2006-2026 Kitao Nakamura.
 	改造版・後継版を公開なさるときは必ずソースコードを添付してください。
 	その際に事後でかまいませんので、ひとことお知らせいただけると幸いです。
 	商的な利用は禁じます。
@@ -757,10 +757,9 @@ d_init(
 		return FALSE;
 	}
 
-	//スレッドの優先順位を上げる。v2.36追加。効果が無かったためカット
-	//OpenThread(THREAD_SET_INFORMATION, TRUE, _dwThreadID);
-	//if (SetThreadPriority(_hThread, THREAD_PRIORITY_HIGHEST) == NULL)
-	//	return FALSE;
+	//スレッドの優先順位を上げる。v3.07追加
+	if (APP_GetNumberOfProcessors() >= 4) //シングルコアの古いPCでは優先度を高くすると固まるので4コア以上のみで
+		SetThreadPriority(_hThread, THREAD_PRIORITY_ABOVE_NORMAL);
 		
 	return TRUE;
 }

@@ -145,10 +145,10 @@ extern Sint32	gCPU_ClockCount; //v2.00’Ç‰ÁB‚‘¬‰»‚Ì‚½‚ßƒJƒEƒ“ƒ^‚ðƒOƒ[ƒoƒ‹‰»B
 #define SIGNAL_ADPCM1	0x04
 #define SIGNAL_CDDAVOL	0x02
 
-#define DATA_READ_WAIT_FAST	 7  //7Bv2.83’Ç‰ÁBƒfƒtƒHƒ‹ƒg‚Ìƒf[ƒ^ƒŠ[ƒhŽž‚ÌƒEƒFƒCƒg—ÊBŽÀ‹@‚æ‚è‚à‘¬‚­Ý’èB6ˆÈ‰º‚¾‚ÆuˆÉ‰ê”E“`ŠM‰¤v‹N“®‚¹‚¸B7‚ÅuƒTƒCƒLƒbƒNƒXƒg[ƒ€vOK,uƒXƒvƒŠƒKƒ“vƒ^ƒCƒgƒ‹—h‚ê‚¹‚¸OKB
-#define DATA_READ_WAIT		23  //23Bv2.40’Ç‰ÁBCDƒAƒNƒZƒX‚ðŽÀ‹@•À‚ÉÝ’è‚µ‚½Û‚Ìƒf[ƒ^ƒŠ[ƒhŽž‚ÌƒEƒFƒCƒg—ÊB
-#define RESET_DELAY			 1	//1BKitaoXVBŽÀ‹@‚æ‚èCPUƒpƒ[‚ªŽæ‚ç‚ê‚Ä‚¢‚é‚æ‚¤‚È‚Ì‚ÅADELAY‚ð‚È‚é‚×‚­­‚È‚­‚µ‚ÄƒAƒNƒZƒX‚ð‚‘¬‰»B0‚¾‚ÆƒXƒvƒŠƒKƒ“mkII‚ªƒXƒ^[ƒg‚Å‚«‚È‚¢Bv1.40
-#define ADPCM_READ_WAIT		 2	//2B‘å‚«‚¢‚Æƒ\[ƒTƒŠƒAƒ“‚ÌƒI[ƒvƒjƒ“ƒO‚Å•¶Žš‚ªo‚Ä‚±‚È‚¢B¦Œ»ó‚Íˆ—‚ªd‚­‚È‚é‚¾‚¯‚È‚Ì‚ÅƒJƒbƒgB‰½‚©‚ÌƒQ[ƒ€‚Å‚±‚ê‚ª•K—v‚©‚à‚µ‚ê‚È‚¢Bv2.83
+//#define DATA_READ_WAIT_FAST	 7 //7Bv2.83’Ç‰ÁBƒfƒtƒHƒ‹ƒg‚Ìƒf[ƒ^ƒŠ[ƒhŽž‚ÌƒEƒFƒCƒg—ÊBŽÀ‹@‚æ‚è‚à‘¬‚­Ý’èB6ˆÈ‰º‚¾‚ÆuˆÉ‰ê”E“`ŠM‰¤v‹N“®‚¹‚¸B7‚ÅuƒTƒCƒLƒbƒNƒXƒg[ƒ€vOK,uƒXƒvƒŠƒKƒ“vƒ^ƒCƒgƒ‹—h‚ê‚¹‚¸OKB¦Œ»Ý”ñŽg—p
+#define DATA_READ_WAIT       23 //23Bƒuƒ‰ƒ“ƒfƒBƒbƒVƒ…OKBv2.40’Ç‰ÁBCDƒAƒNƒZƒX‚ðŽÀ‹@•À‚ÉÝ’è‚µ‚½Û‚Ìƒf[ƒ^ƒŠ[ƒhŽž‚ÌƒEƒFƒCƒg—ÊB
+#define RESET_DELAY			 1 //1BKitaoXVBŽÀ‹@‚æ‚èCPUƒpƒ[‚ªŽæ‚ç‚ê‚Ä‚¢‚é‚æ‚¤‚È‚Ì‚ÅADELAY‚ð‚È‚é‚×‚­­‚È‚­‚µ‚ÄƒAƒNƒZƒX‚ð‚‘¬‰»B0‚¾‚ÆƒXƒvƒŠƒKƒ“mkII‚ªƒXƒ^[ƒg‚Å‚«‚È‚¢Bv1.40
+#define ADPCM_READ_WAIT		 2 //2B‘å‚«‚¢‚Æƒ\[ƒTƒŠƒAƒ“‚ÌƒI[ƒvƒjƒ“ƒO‚Å•¶Žš‚ªo‚Ä‚±‚È‚¢B¦Œ»ó‚Íˆ—‚ªd‚­‚È‚é‚¾‚¯‚È‚Ì‚ÅƒJƒbƒgB‰½‚©‚ÌƒQ[ƒ€‚Å‚±‚ê‚ª•K—v‚©‚à‚µ‚ê‚È‚¢Bv2.83
 
 typedef struct
 {
@@ -237,6 +237,7 @@ static BOOL			_bSeekWait; //v0.61’Ç‰ÁBTRUE‚Ìê‡AFastCD‚ªƒIƒ“‚Å‚àAƒV[ƒNŽžŠÔ‚
 static BOOL			_bSeekWait2A; //v2.87’Ç‰ÁB_bSeekWait‚æ‚è­‚È‚­_bSeekWait2B‚æ‚èŽáŠ±‚¾‚¯‘½‚¢ƒEƒFƒCƒg‚ð“ü‚ê‚éB‚±‚ê‚ðTRUE‚É‚·‚é‚Æ‚«‚Í_bSeekWait‚àTRUE‚É‚·‚é‚±‚ÆB
 static BOOL			_bSeekWait2B; //v2.05’Ç‰ÁB_bSeekWait‚æ‚è­‚È‚­_bSeekWait2A‚æ‚èŽáŠ±‚¾‚¯­‚È‚¢ƒEƒFƒCƒg‚ð“ü‚ê‚éB‚±‚ê‚ðTRUE‚É‚·‚é‚Æ‚«‚Í_bSeekWait‚àTRUE‚É‚·‚é‚±‚ÆB
 static BOOL			_bSeekWait3; //v2.34’Ç‰ÁB_bSeekWait2‚æ‚è­‚È‚¢ƒEƒFƒCƒg‚ð“ü‚ê‚éB‚±‚ê‚ðTRUE‚É‚·‚é‚Æ‚«‚Í_bSeekWait‚àTRUE‚É‚·‚é‚±‚ÆB
+static BOOL			_bSeekWait0; //v3.07’Ç‰ÁB_bSeekWait‚æ‚è‘½‚¢ƒEƒFƒCƒg‚ð“ü‚ê‚éB‚±‚ê‚ðTRUE‚É‚·‚é‚Æ‚«‚Í_bSeekWait‚àTRUE‚É‚·‚é‚±‚ÆB
 static BOOL			_bSeekSleep; //v2.84’Ç‰ÁBTRUE‚Ìê‡AFastCD‚ªƒIƒ“‚Å‚àAADPCMÄ¶Žž‚ÌƒEƒFƒCƒg‚ð“ü‚ê‚éB
 static BOOL			_bReadWait; //v2.03’Ç‰ÁBTRUE‚Ìê‡AFastCD‚ªƒIƒ“‚Å‚àAƒf[ƒ^ƒŠ[ƒhŽžŠÔ‚Ô‚ñ‚¾‚¯‚ÍƒEƒFƒCƒg‚ð“ü‚ê‚éB
 static BOOL			_bPlaySeekWait; //v0.72’Ç‰ÁBTRUE‚Ìê‡AFastCD‚ªƒIƒ“‚Å‚àA‹ÈÄ¶Žž‚ÌƒV[ƒNŽžŠÔ•ª‚¾‚¯‚ÍƒEƒFƒCƒg‚ð“ü‚ê‚éB
@@ -282,6 +283,7 @@ static BOOL			_bRTypeCDDemoSkip = FALSE; //Kitao’Ç‰ÁBR-TYPE CD—pƒpƒbƒ`‚QB‹N“®Ž
 static BOOL			_bSnatcher = FALSE; //Kitao’Ç‰ÁBƒXƒiƒbƒ`ƒƒ[—pƒpƒbƒ`Bƒ^ƒCƒgƒ‹‰æ–Ê‚©‚ç‹N“®‚·‚é‚Æ‚«‚ÌƒAƒNƒZƒXƒ^ƒCƒ~ƒ“ƒO‚ªƒVƒrƒA(‰^‚ªˆ«‚¢‚ÆŽ~‚Ü‚é)‚Ì‚ð‰ñ”ð‚·‚é‚½‚ß•K—vB
 static BOOL			_bChikiChikiBoys = FALSE; //Kitao’Ç‰ÁBƒ`ƒLƒ`ƒLƒ{[ƒCƒY—pƒpƒbƒ`B
 static BOOL			_bSteamHearts = FALSE; //Kitao’Ç‰ÁBƒXƒ`[ƒ€ƒn[ƒc—pƒpƒbƒ`Bv3.05
+static BOOL			_bXanadu; //Kitao’Ç‰ÁB•—‚Ì“`àƒUƒiƒhƒD—pƒpƒbƒ`Bv3.07
 
 //Kitao’Ç‰ÁBCdFader.c‚ð”pŽ~‚µ‚Ä‚±‚¿‚ç‚Ö“‡‚µ‚½BiCDDAÄ¶•”‚Ì‘¬“xƒAƒbƒv{ƒtƒF[ƒhó‹µ‚ÌƒXƒe[ƒgƒZ[ƒu‚Ì‚½‚ßj
 static Sint32		_InitialCdVolume;
@@ -400,7 +402,7 @@ check_game()
 	_bGamesExpress = FALSE;
 	//‰Šú‚ÌƒQ[ƒ€‚ÍŒÃ‚¢ƒVƒXƒeƒ€ƒJ[ƒh‚ðŽg‚¤B¦ƒtƒHƒ“ƒg‚âƒTƒEƒ“ƒhƒhƒ‰ƒCƒo‚ª‘å‚«‚­ˆá‚¤Bv3.06’Ç‰Á
 	_bUseOldSysCard = FALSE;
-	//Ž©“®‚ÅCDƒAƒNƒZƒX‚ð‘¬‚­‚·‚éÝ’è‚É‚µ‚Ä‚¢‚½ê‡‚ÍAƒfƒtƒHƒ‹ƒgÝ’è‚É–ß‚·B
+	//Ž©“®‚ÅCDƒAƒNƒZƒX‚ð‘¬‚­‚·‚é‚Ü‚½‚Í’x‚­‚·‚éÝ’è‚É‚µ‚Ä‚¢‚½ê‡‚ÍAƒfƒtƒHƒ‹ƒgÝ’è‚É–ß‚·B
 	if (_AutoFastCD != 0)
 	{
 		_bFastCD = APP_GetDefaultFastCD(); //CDƒAƒNƒZƒX‘¬“x‚ðƒfƒtƒHƒ‹ƒg‚É–ß‚·B
@@ -418,6 +420,7 @@ check_game()
 	_bSeekWait2A = FALSE;
 	_bSeekWait2B = FALSE;
 	_bSeekWait3 = FALSE;
+	_bSeekWait0 = FALSE;
 	_bSeekSleep = FALSE;
 	_bReadWait = FALSE;
 	_bAccessWait = FALSE;
@@ -505,6 +508,8 @@ check_game()
 	_bChikiChikiBoys = FALSE;
 	//ƒXƒ`[ƒ€ƒn[ƒc—pƒpƒbƒ`‚ð‰ðœ
 	_bSteamHearts = FALSE;
+	//•—‚Ì“`àƒUƒiƒhƒD—pƒpƒbƒ`‚ð‰ðœ
+	_bXanadu = FALSE;
 
 	//Ž©“®‚Åƒ}ƒ‹ƒ`ƒ^ƒbƒv‚ð–³Œø‚É‚µ‚Ä‚¢‚½ê‡
 	_bAutoDisconnectMultiTap = FALSE; //MainBoard.c ‚Åƒ}ƒ‹ƒ`ƒ^ƒbƒv‚ÍŠù‚É—LŒøÏ‚Ý‚È‚Ì‚ÅA‚±‚±‚Å‚Íƒtƒ‰ƒO‚ÌƒNƒŠƒA‚¾‚¯B
@@ -718,7 +723,6 @@ check_game()
 				//ƒ}ƒ“ƒz[ƒ‹‚ÍA‚Ç‚ÌƒVƒXƒeƒ€ƒJ[ƒh‚Å‚àˆá‚¢‚í‚©‚ç‚¸B
 				//ƒ_ƒEƒ“ƒ[ƒh‚Q‚ÍAv2.0ˆÈ~‚ÌŒø‰Ê‰¹‚Ì‚Ù‚¤‚ª’f‘RBBGM‚àŒ°’˜BNECƒAƒxƒjƒ…[
 				//ƒNƒCƒY‚Ü‚é‚²‚ÆƒUEƒ[ƒ‹ƒh‚ÍAv2.0ˆÈ~‚ÌBGM‚Ì‚Ù‚¤‚ª—Ç‚¢‹¿‚«BƒAƒgƒ‰ƒX
-				//ƒNƒCƒY“a—l‚Ì–ì–](SuperCD—¼‘Î‰ž)‚ÍAv2.0ˆÈ~‚ÌƒtƒHƒ“ƒg‚Ì‚Ù‚¤‚ª“Ç‚Ý‚â‚·‚¢Bƒnƒhƒ\ƒ“
 				//ƒwƒ‹ƒtƒ@ƒCƒ„[‚r‚ÍA‚Ç‚ÌƒVƒXƒeƒ€ƒJ[ƒh‚Å‚àˆá‚¢‚í‚©‚ç‚¸BNECƒAƒxƒjƒ…[
 				//ƒ|ƒ“ƒsƒ“ƒOƒ[ƒ‹ƒh‚ÍAv2.0ˆÈ~‚ÌŒø‰Ê‰¹‚Ì‚Ù‚¤‚ª’®‚«‚â‚·‚¢Bƒnƒhƒ\ƒ“
 				//–‚“J“`àƒAƒXƒgƒ‰ƒŠƒEƒX‚ÍAv2.0ˆÈ~‚Ì‚Ù‚¤‚ª’®‚«‚â‚·‚¢BŠK’i‚Ì¸‚è~‚è‚âA˜”Õ‚ÌBGM‚ÅŒ°’˜BŒ»‘ã‚Á‚Û‚¢‚Ì‚ÅƒtƒHƒ“ƒg‚àV‚µ‚¢•û‚ª‡‚¤‚©‚àBIGS
@@ -739,7 +743,7 @@ check_game()
 				//ƒ[ƒƒEƒCƒ“ƒO‚ÍAv2.0ˆÈ~‚ÌŒø‰Ê‰¹‚Ì‚Ù‚¤‚ª’®‚«‚â‚·‚¢BƒiƒOƒUƒbƒg
 				//YAWARA‚ÍAv1.0‚¾‚ÆBGMƒeƒ“ƒ|‚ªƒXƒ[‚É‚È‚é‚±‚Æ‚ª‚ ‚éBv2.0‚Ì‚Ù‚¤‚ªˆÀ’èBƒ\ƒtƒBƒbƒNƒX
 				//‚ç‚ñ‚Ü1/2‘Å“|Œ³‘c–³·•ÊŠi“¬—¬I‚ÍA‚Ç‚ÌƒVƒXƒeƒ€ƒJ[ƒh‚Å‚àˆá‚¢‚í‚©‚ç‚¸BƒƒTƒCƒ„BƒX[ƒp[CD—¼‘Î‰ž‚È‚Ì‚Åv3.0‚ðƒfƒtƒH‚É
-				//ƒNƒCƒY“a—l‚Ì–ì–]‚ÍAv2.0ˆÈ~‚ÌBGM‚Ì‚Ù‚¤‚ª‹¿‚«‚ª—Ç‚¢BƒtƒHƒ“ƒg‚àƒNƒCƒY‚Ì–â‘è•¶‚ª“Ç‚Ý‚â‚·‚¢B
+				//ƒNƒCƒY“a—l‚Ì–ì–](SuperCD—¼‘Î‰ž)‚ÍAv2.0ˆÈ~‚ÌBGM‚Ì‚Ù‚¤‚ª‹¿‚«‚ª—Ç‚¢BƒtƒHƒ“ƒg‚àƒNƒCƒY‚Ì–â‘è•¶‚ª“Ç‚Ý‚â‚·‚¢Bƒnƒhƒ\ƒ“
 				//ƒVƒƒ[ƒƒbƒNƒz[ƒ€ƒY‚Ì’T’ãuÀII‚ÍA‚Ç‚ÌƒVƒXƒeƒ€ƒJ[ƒh‚Å‚àˆá‚¢‚í‚©‚ç‚¸BƒrƒNƒ^[BƒX[ƒp[CD—¼‘Î‰ž‚È‚Ì‚Åv3.0‚ðƒfƒtƒH‚É
 				//ƒŒƒCƒ“ƒ{[ƒAƒCƒ‰ƒ“ƒh‚ÍAv2.0ˆÈ~‚Ì‚Ù‚¤‚ªŒø‰Ê‰¹‚ª‚µ‚Á‚©‚è’®‚±‚¦‚éBNECƒAƒxƒjƒ…[
 				//ŠCŠO”ÅƒC[ƒXIEII‚à“ú–{‚ÌƒVƒXƒeƒ€ƒJ[ƒhv1.0‚ÅŽÀ‹@“®ìŠm”F‚Å‚«‚½BƒtƒHƒ“ƒg‚Í•Ï‚í‚ç‚È‚¢‚ª‰¹‚ª“ú–{”Å‚Æ“¯‚¶‹““®B–À‚Á‚½‚ªA–{—ˆ‚ÌƒfƒUƒCƒi[‚³‚ñ‚ÌˆÓ}‚µ‚½‰¹‚Ív1.0‚¾‚ÆŽv‚¤‚Ì‚ÅAUS”Å‚É‚Â‚¢‚Ä‚àv1.0‚ð„§‚Æ‚·‚éB
@@ -903,24 +907,6 @@ check_game()
 		//if ((strcmp(pGameTitle,"A. III (J)") == 0)|| //‚`—ñŽÔ‚Ås‚±‚¤III
 		//	(strcmp(pGameTitle,"Vasteel II (J)") == 0)) //ƒoƒXƒeƒB[ƒ‹‚Q
 		//		VDC_SetAutoOverClock(6);//‰õ“K‚É—V‚Ô‚½‚ß‚É‘¬“xƒAƒbƒvÝ’è‚É‚·‚éB
-		
-		//CDƒV[ƒN&ƒŠ[ƒh‚ð’á‘¬(ŽÀ‹@•À‚ÝB“®‰æ‚È‚Ç‚Ì‘å‚«‚Èƒf[ƒ^ˆÈŠO‚Í‚‘¬ƒV[ƒN‚Ì‚Ü‚ÜB)‚É‚·‚éƒQ[ƒ€
-		if ((strcmp(pGameTitle,"Uchuu Senkan Yamato (J)") == 0)|| //‰F’ˆíŠÍƒ„ƒ}ƒgBƒfƒ‚‰æ–Ê‚ª‘¬‚­i‚Ý‚·‚¬‚é‚Ì‚ð‰ðÁB
-			(strcmp(pGameTitle,"Metal Angel II (J)") == 0)|| //ƒƒ^ƒ‹ƒGƒ“ƒWƒFƒ‹‚QBƒCƒxƒ“ƒgƒV[ƒ“‚Å‰æ–Ê‰»‚¯•‰¹ƒYƒŒ‚µ‚È‚¢‚½‚ß‚É•K—vB
-			(strcmp(pGameTitle,"Shin Onryou Senki (J)") == 0)) //^‰…—ìí‹LBƒfƒ‚‰æ–Ê‚ª‘¬‚­i‚Ý‚·‚¬‚é‚Ì‚ð‰ðÁB
-		{
-	 		//ƒrƒWƒ…ƒAƒ‹ƒV[ƒ“‚Ì‰¹‚¸‚ê‚ð–h‚®‚½‚ßACDƒAƒNƒZƒX‚ð‘¬‚­‚·‚éÝ’è‚ÉB
-			_bFastCD = TRUE;
-			_AutoFastCD = -1; //ƒQ[ƒ€‹N“®’¼Œã‚©‚çFastCD‚ðƒIƒ“‚É‚µ‚½ˆó(‚ ‚Æ‚ÅŒ³‚É–ß‚·‚½‚ß‚É•K—v)
-	 		//ƒrƒWƒ…ƒAƒ‹ƒV[ƒ“‚Ì‰¹‚¸‚ê‚ð–h‚®‚½‚ßAADPCMŠÖ˜A‚ÌCDƒV[ƒNŽž‚ÉƒEƒFƒCƒg‚ð“ü‚ê‚éÝ’è‚ÉB
-			_bSeekSleep = TRUE; //FastCD=FALSE‚ÌŽž‚Ì‚æ‚¤‚ÉADPCMÄ¶Žž‚ÉƒEƒFƒCƒg‚ð“ü‚ê‚éBv2.84
-			//‚b‚cƒCƒ“ƒXƒg[ƒ‹„§‚Ìê‡AƒƒbƒZ[ƒW‚ð•\Ž¦B
-			//  ‰F’ˆíŠÍƒ„ƒ}ƒg‚ÍAƒAƒNƒZƒX‚ª’x‚¢‚Æ‹H‚É“r’†‚ÅADPCM‰¹‚ªÁ‚¦‚Ä‚µ‚Ü‚¤‚±‚Æ‚ð‰ðÁB
-			//  ƒƒ^ƒ‹ƒGƒ“ƒWƒFƒ‹‚Q‚ÍAƒCƒxƒ“ƒgƒV[ƒ“(˜”Õ‚ÌŠ½Œ}‰ïƒV[ƒ““™)‚Å‰æ–Ê‰»‚¯‚µ‚È‚¢‚½‚ß‚É•K—vB
-			//  ^‰…—ìí‹L‚ÍAƒ^ƒCƒgƒ‹‰æ–Ê(ƒXƒ^[ƒg‚µ‚Ä­‚µŒo‚Á‚Ä‚©‚ç‚Ìƒ^ƒCƒgƒ‹)‚Åƒ^ƒCƒ~ƒ“ƒO‚ð‡‚í‚¹‚é‚½‚ß•K—vB
-			if (_CDInstall == 0)
-				PRINTF("Recommend \"Install\".  %s", cdMessage); //ƒCƒ“ƒXƒg[ƒ‹„§
-		}
 
 		//HuVideo‚ð—˜—p‚µ‚Ä‚¢‚éƒ\ƒtƒg
 		if ((strcmp(pGameTitle,"Kuusou Kagaku Sekai Gulliver Boy (J)") == 0)|| //ƒKƒŠƒo[ƒ{[ƒCBHuVideo‚Å‰æ–Ê‚ª‘¬‚­i‚Ý‰ß‚¬‚é‚Ì‚ð‰ðÁBv2.83
@@ -944,6 +930,65 @@ check_game()
 				_bGulliverBoy = TRUE;
 			if (strcmp(pGameTitle,"Yuna - HuVideo CD (J)") == 0) //ƒ†ƒi‚¨‚Ü‚¯CD
 				_bYunaOmake = TRUE;
+		}
+
+		//CDƒV[ƒN&ƒŠ[ƒh‚ð’á‘¬(ŽÀ‹@•À‚ÝB“®‰æ‚È‚Ç‚Ì‘å‚«‚Èƒf[ƒ^ˆÈŠO‚Í‚‘¬ƒV[ƒN‚Ì‚Ü‚ÜB)‚É‚·‚éƒQ[ƒ€
+		if ((strcmp(pGameTitle,"Uchuu Senkan Yamato (J)") == 0)|| //‰F’ˆíŠÍƒ„ƒ}ƒgBƒfƒ‚‰æ–Ê‚ª‘¬‚­i‚Ý‚·‚¬‚é‚Ì‚ð‰ðÁB
+			(strcmp(pGameTitle,"Metal Angel II (J)") == 0)|| //ƒƒ^ƒ‹ƒGƒ“ƒWƒFƒ‹‚QBƒCƒxƒ“ƒgƒV[ƒ“‚Å‰æ–Ê‰»‚¯•‰¹ƒYƒŒ‚µ‚È‚¢‚½‚ß‚É•K—vB
+			(strcmp(pGameTitle,"Shin Onryou Senki (J)") == 0)) //^‰…—ìí‹LBƒfƒ‚‰æ–Ê‚ª‘¬‚­i‚Ý‚·‚¬‚é‚Ì‚ð‰ðÁB
+		{
+	 		//ƒrƒWƒ…ƒAƒ‹ƒV[ƒ“‚Ì‰¹‚¸‚ê‚ð–h‚®‚½‚ßACDƒAƒNƒZƒX‚ð‘¬‚­‚·‚éÝ’è‚ÉB
+			_bFastCD = TRUE;
+			_AutoFastCD = -1; //ƒQ[ƒ€‹N“®’¼Œã‚©‚çFastCD‚ðƒIƒ“‚É‚µ‚½ˆó(‚ ‚Æ‚ÅŒ³‚É–ß‚·‚½‚ß‚É•K—v)
+	 		//ƒrƒWƒ…ƒAƒ‹ƒV[ƒ“‚Ì‰¹‚¸‚ê‚ð–h‚®‚½‚ßAADPCMŠÖ˜A‚ÌCDƒV[ƒNŽž‚ÉƒEƒFƒCƒg‚ð“ü‚ê‚éÝ’è‚ÉB
+			_bSeekSleep = TRUE; //FastCD=FALSE‚ÌŽž‚Ì‚æ‚¤‚ÉADPCMÄ¶Žž‚ÉƒEƒFƒCƒg‚ð“ü‚ê‚éBv2.84
+			//‚b‚cƒCƒ“ƒXƒg[ƒ‹„§‚Ìê‡AƒƒbƒZ[ƒW‚ð•\Ž¦B
+			//  ‰F’ˆíŠÍƒ„ƒ}ƒg‚ÍAƒAƒNƒZƒX‚ª’x‚¢‚Æ‹H‚É“r’†‚ÅADPCM‰¹‚ªÁ‚¦‚Ä‚µ‚Ü‚¤‚±‚Æ‚ð‰ðÁB
+			//  ƒƒ^ƒ‹ƒGƒ“ƒWƒFƒ‹‚Q‚ÍAƒCƒxƒ“ƒgƒV[ƒ“(˜”Õ‚ÌŠ½Œ}‰ïƒV[ƒ““™)‚Å‰æ–Ê‰»‚¯‚µ‚È‚¢‚½‚ß‚É•K—vB
+			//  ^‰…—ìí‹L‚ÍAƒ^ƒCƒgƒ‹‰æ–Ê(ƒXƒ^[ƒg‚µ‚Ä­‚µŒo‚Á‚Ä‚©‚ç‚Ìƒ^ƒCƒgƒ‹)‚Åƒ^ƒCƒ~ƒ“ƒO‚ð‡‚í‚¹‚é‚½‚ß•K—vB
+			if (_CDInstall == 0)
+				PRINTF("Recommend \"Install\".  %s", cdMessage); //ƒCƒ“ƒXƒg[ƒ‹„§
+		}
+
+		//CDƒAƒNƒZƒX‚ð‚‘¬(ƒfƒtƒHƒ‹ƒg)‚É‚µACDƒCƒ“ƒXƒg[ƒ‹„§(ƒf[ƒ^ƒgƒ‰ƒbƒN‚Ö‚Ì‚‘¬ƒAƒNƒZƒX‚ª•K—v)‚ÌƒQ[ƒ€B
+		if ((strcmp(pGameTitle,"Private Eyedol (J)") == 0)|| //ƒvƒ‰ƒCƒx[ƒgƒAƒCƒhƒ‹BƒV[ƒ“‚Q‘O•Ò‚ÌƒXƒ^[ƒgƒfƒ‚‚Å•K—vB
+			(strcmp(pGameTitle,"Tenshi no Uta (J)") == 0)|| //“VŽg‚ÌŽBƒ^ƒCƒgƒ‹‰æ–Ê’¼Œã‚âAƒI[ƒvƒjƒ“ƒO’¼Œã‚ÉŽ~‚Ü‚Á‚Ä‚µ‚Ü‚í‚È‚¢‚æ‚¤‚ÉBŠX–¼‚Ì•\Ž¦ŽžŠÔ‚È‚Ç‚à‚¿‚å‚¤‚Ç‚¢‚¢Š´‚¶‚É‚È‚éBv2.56
+			(strcmp(pGameTitle,"Tenshi no Uta II (J)") == 0)|| //“VŽg‚ÌŽ‚QBƒfƒ‚‚ª‰æ–Ê‰»‚¯•ƒtƒŠ[ƒY‚µ‚È‚¢‚½‚ß‚É•K—vBv2.56
+			(strcmp(pGameTitle,"Dungeon Explorer II (J)") == 0)|| //ƒ_ƒ“ƒWƒ‡ƒ“ƒGƒNƒXƒvƒ[ƒ‰[IIBƒfƒ‚‚ª‰æ–Ê‰»‚¯•‰¹ƒYƒŒ‚µ‚È‚¢‚½‚ß‚É•K—vB
+			(strcmp(pGameTitle,"Dungeon Explorer II (U)") == 0)|| //ƒ_ƒ“ƒWƒ‡ƒ“ƒGƒNƒXƒvƒ[ƒ‰[II(US”Å)
+			(strcmp(pGameTitle, "Kaze no Densetsu Xanadu (J)") == 0) || //•—‚Ì“`àƒUƒiƒhƒDBƒXƒe[ƒWƒNƒŠƒAŒã‚È‚Ç‚ÌƒrƒWƒ…ƒAƒ‹ƒV[ƒ“‚ª‘¬‚­i‚Ý‚·‚¬‚é‚Ì‚ð‰ðÁBv3.07
+			(strcmp(pGameTitle, "Kaze no Densetsu Xanadu - Sample Disc (J)") == 0)|| //•—‚Ì“`àƒUƒiƒhƒD‘ÌŒ±”ÅBv3.07
+			(strcmp(pGameTitle,"Travellers! Densetsu wo Buttobase (J)") == 0)|| //‚Æ‚ç‚×‚ç[‚¸IBƒCƒxƒ“ƒgƒV[ƒ“‚Å‰¹ƒYƒŒ‚µ‚È‚¢‚½‚ß‚É•K—vB
+			(strcmp(pGameTitle,"Arunamu no Kiba (J)") == 0)) //ƒAƒ‹ƒiƒ€‚Ì‰åBƒXƒ^[ƒgƒfƒ‚‚ÅƒtƒŠ[ƒY‚µ‚È‚¢‚½‚ß‚É•K—vB
+		{	//CDƒCƒ“ƒXƒg[ƒ‹„§
+			_bFastCD = TRUE;
+			_AutoFastCD = -1; //ƒQ[ƒ€‹N“®’¼Œã‚©‚çFastCD‚ðƒIƒ“‚É‚µ‚½ˆó(‚ ‚Æ‚ÅŒ³‚É–ß‚·‚½‚ß‚É•K—v)
+			_bFastSeek = TRUE;
+			_AutoFastSeek = -1; //ƒQ[ƒ€‹N“®’¼Œã‚©‚çFastSeek‚ðƒIƒ“‚É‚µ‚½ˆó(‚ ‚Æ‚ÅŒ³‚É–ß‚·‚½‚ß‚É•K—v)
+			if (_CDInstall == 0)
+				PRINTF("Recommend \"Install\".  %s", cdMessage); //ƒCƒ“ƒXƒg[ƒ‹„§
+			if (strcmp(pGameTitle,"Tenshi no Uta (J)") == 0) //“VŽg‚ÌŽBƒ^ƒCƒgƒ‹‰æ–Ê’¼Œã‚âAƒI[ƒvƒjƒ“ƒO’¼Œã‚ÉŽ~‚Ü‚Á‚Ä‚µ‚Ü‚í‚È‚¢‚æ‚¤‚ÉBŠX–¼‚Ì•\Ž¦ŽžŠÔ‚È‚Ç‚à‚¿‚å‚¤‚Ç‚¢‚¢Š´‚¶‚É‚È‚éBv2.56
+			{
+				_bSeekWait = TRUE; //CDƒV[ƒN‚¾‚¯’x‚­‚·‚éÝ’è‚ÉB
+				_bSeekWait2B = TRUE; //’Z‚ß‚ÌƒEƒFƒCƒg‚ÅOKB_bSeekWait‚Ì‚Ý‚¾‚Æ’x‚¢‚Ì‚ÅB
+			}
+			if (strcmp(pGameTitle,"Tenshi no Uta II (J)") == 0) //“VŽg‚ÌŽ‚QBƒfƒ‚‚ª‰æ–Ê‰»‚¯•ƒtƒŠ[ƒY‚µ‚È‚¢‚½‚ß‚É•K—vBv2.56
+			{
+				_bSeekWait = TRUE; //CDƒV[ƒN‚¾‚¯’x‚­‚·‚éÝ’è‚ÉB
+				_bSeekWait2A = TRUE; //’Z‚ß‚ÌƒEƒFƒCƒg‚ÅOKB_bSeekWait‚Ì‚Ý‚¾‚Æ’x‚¢‚Ì‚ÅB
+			}
+			if ((strcmp(pGameTitle,"Dungeon Explorer II (J)") == 0)|| //ƒ_ƒ“ƒWƒ‡ƒ“ƒGƒNƒXƒvƒ[ƒ‰[IIBƒrƒWƒ…ƒAƒ‹ƒV[ƒ“‚Å‰æ–Ê‚ª‰»‚¯‚È‚¢‚æ‚¤‚ÉA‚²‚­’Z‚¢ƒEƒFƒCƒg(ŽÀ‹@‚æ‚è’Z‚¢)‚ð“ü‚ê‚éB
+				(strcmp(pGameTitle,"Dungeon Explorer II (U)") == 0)) //ƒ_ƒ“ƒWƒ‡ƒ“ƒGƒNƒXƒvƒ[ƒ‰[II(US”Å)
+			{
+				_bSeekWait = TRUE;
+				_bSeekWait3 = TRUE; //‚²‚­’Z‚ß‚ÌƒEƒFƒCƒgB_bSeekWait‚Ì‚Ý‚¾‚ÆƒEƒFƒCƒg‚ª‘å‚«‚·‚¬‚Ä‰¹ƒYƒŒ‚ª‚ ‚éB
+			}
+			if ((strcmp(pGameTitle, "Kaze no Densetsu Xanadu (J)") == 0) || //•—‚Ì“`àƒUƒiƒhƒDBƒXƒe[ƒWƒNƒŠƒAŒã‚È‚Ç‚ÌƒrƒWƒ…ƒAƒ‹ƒV[ƒ“‚ª‘¬‚­i‚Ý‚·‚¬‚é‚Ì‚ð‰ðÁBv3.07
+				(strcmp(pGameTitle, "Kaze no Densetsu Xanadu - Sample Disc (J)") == 0)) //•—‚Ì“`àƒUƒiƒhƒD‘ÌŒ±”ÅBv3.07
+			{
+				_bXanadu = TRUE; //CDƒV[ƒN‚¾‚¯ŽÀ‹@•À‚Ý‚É’x‚­‚·‚éÝ’è‚ÉBŽÀ‹@‚Íê–Ê‚É‚æ‚Á‚ÄƒV[ƒNƒAƒNƒZƒX‚ÉŠ|‚©‚éŽžŠÔ‚ª”÷–­‚Éˆá‚¤‚Ì‚Å‚»‚ê‚É‚µ‚Á‚©‚è‡‚í‚¹‚é
+				_bPlaySeekWait = TRUE; //CDDA‚Ö‚ÌƒV[ƒNˆ—‚ðŽÀ‹@•À‚Ì’x‚³‚É‚·‚éBƒfƒ‚‚ÌŠG‚Æ‰¹‚ð“¯Šú
+			}
 		}
 
 		//CDƒŠ[ƒhƒAƒNƒZƒX‚ð’x‚­(ŽÀ‹@•ÀBƒV[ƒN“™‚Í‘¬‚¢‚Ü‚Ü)‚·‚é•K—v‚ª‚ ‚éƒQ[ƒ€
@@ -978,10 +1023,11 @@ check_game()
 			(strcmp(pGameTitle,"Seisenshi Denshou - Jantaku no Kishi (J)") == 0)) //¹íŽm“`³|‘ì‚Ì‹RŽm|BƒƒbƒZ[ƒW•\Ž¦‚Ì‚Ù‚¤‚ªæ‚Éi‚Þ–â‘è‚ð‰ðÁBv2.83
  		{
 			_bSeekWait = TRUE;
-			_bReadWait = TRUE;
+			_bReadWait = TRUE; //¦‚±‚ê‚Ì‘ã‚í‚è‚É_bSeekSleep‚ðŽg‚¦‚éƒQ[ƒ€‚Í‚»‚Ì‚Ù‚¤‚ªƒvƒŒƒCŠ´‚ª—Ç‚¢‚Ì‚ÅA‚±‚ê‚Í‚È‚é‚×‚­Žg‚í‚È‚¢Bv3.07‹L
+							   //u‰ì˜T“`à‚Qvu¹íŽm“`³v‚Í‚ä‚Á‚­‚èŒ©‚½‚¢•”•ª‚ª‚ ‚é‚Ì‚Å_bReadWait‚ª•K—vB
 		}
 
-		//CDƒŠ[ƒhƒAƒNƒZƒX‚ðŽÀ‹@•À‚Ì’x‚³‚É‚·‚é•K—v‚ª‚ ‚éƒQ[ƒ€
+		//CDƒŠ[ƒhƒAƒNƒZƒX‚ðŽÀ‹@•À‚Ì’x‚³‚É‚·‚é•K—v‚ª‚ ‚éƒQ[ƒ€iŽÀ‹@‚æ‚è‚Í‚í‚¸‚©‚É‘¬‚¢j
 		if ((strcmp(pGameTitle,"Mirai Shonen Conan (J)") == 0)|| //–¢—ˆ­”NƒRƒiƒ“BƒXƒe[ƒWŠJŽnŽž‚ÉƒAƒNƒZƒX‚ª‘‚¢‚ÆƒtƒŠ[ƒYB
 			(strcmp(pGameTitle,"Tenchi Muyou! Ryououki (J)") == 0)) //“V’n–³—pI‚n‚o‰æ–Ê‚ª‘¬‚­i‚Ý‚·‚¬‚é‚Ì‚ð‰ðÁBv2.70
 				_bAccessWait = TRUE; //ƒXƒe[ƒWŠJŽn‚Ìƒ^ƒCƒ~ƒ“ƒO‚ÅƒXƒe[ƒgƒ[ƒh‚³‚ê‚éê‡‚à‘z’è‚µ‚ÄAƒQ[ƒ€Å‰‚©‚çÅŒã‚Ü‚ÅƒAƒNƒZƒXƒEƒFƒCƒg‚ð“ü‚ê‚Ä‚¨‚­B
@@ -1018,39 +1064,6 @@ check_game()
 					JOYPAD_SetChange3to12(TRUE); //‚Rƒ{ƒ^ƒ“ƒpƒbƒh‚ð‚Â‚È‚¢‚¾‚Æ‚«‚ÉIIIrƒ{ƒ^ƒ“‚ÉI+IIƒ{ƒ^ƒ“‚ðŠ„‚è“–‚Ä‚éB•IIIsƒ{ƒ^ƒ“‚ÍRUNƒ{ƒ^ƒ“‚É‚È‚éB
 					PRINTF("Button [IIIr]->[I+II] [IIIs]->[RUN].  %s", cdMessage);
 				}
-			}
-		}
-
-		//CDƒAƒNƒZƒX‚ð‚‘¬(ƒfƒtƒHƒ‹ƒg)‚É‚µACDƒCƒ“ƒXƒg[ƒ‹„§(ƒf[ƒ^ƒgƒ‰ƒbƒN‚Ö‚Ì‚‘¬ƒAƒNƒZƒX‚ª•K—v)‚ÌƒQ[ƒ€B
-		if ((strcmp(pGameTitle,"Private Eyedol (J)") == 0)|| //ƒvƒ‰ƒCƒx[ƒgƒAƒCƒhƒ‹BƒV[ƒ“‚Q‘O•Ò‚ÌƒXƒ^[ƒgƒfƒ‚‚Å•K—vB
-			(strcmp(pGameTitle,"Tenshi no Uta (J)") == 0)|| //“VŽg‚ÌŽBƒ^ƒCƒgƒ‹‰æ–Ê’¼Œã‚âAƒI[ƒvƒjƒ“ƒO’¼Œã‚ÉŽ~‚Ü‚Á‚Ä‚µ‚Ü‚í‚È‚¢‚æ‚¤‚ÉBŠX–¼‚Ì•\Ž¦ŽžŠÔ‚È‚Ç‚à‚¿‚å‚¤‚Ç‚¢‚¢Š´‚¶‚É‚È‚éBv2.56
-			(strcmp(pGameTitle,"Tenshi no Uta II (J)") == 0)|| //“VŽg‚ÌŽ‚QBƒfƒ‚‚ª‰æ–Ê‰»‚¯•ƒtƒŠ[ƒY‚µ‚È‚¢‚½‚ß‚É•K—vBv2.56
-			(strcmp(pGameTitle,"Dungeon Explorer II (J)") == 0)|| //ƒ_ƒ“ƒWƒ‡ƒ“ƒGƒNƒXƒvƒ[ƒ‰[IIBƒfƒ‚‚ª‰æ–Ê‰»‚¯•‰¹ƒYƒŒ‚µ‚È‚¢‚½‚ß‚É•K—vB
-			(strcmp(pGameTitle,"Dungeon Explorer II (U)") == 0)|| //ƒ_ƒ“ƒWƒ‡ƒ“ƒGƒNƒXƒvƒ[ƒ‰[II(US”Å)
-			(strcmp(pGameTitle,"Travellers! Densetsu wo Buttobase (J)") == 0)|| //‚Æ‚ç‚×‚ç[‚¸IBƒCƒxƒ“ƒgƒV[ƒ“‚Å‰¹ƒYƒŒ‚µ‚È‚¢‚½‚ß‚É•K—vB
-			(strcmp(pGameTitle,"Arunamu no Kiba (J)") == 0)) //ƒAƒ‹ƒiƒ€‚Ì‰åBƒXƒ^[ƒgƒfƒ‚‚ÅƒtƒŠ[ƒY‚µ‚È‚¢‚½‚ß‚É•K—vB
-		{	//CDƒCƒ“ƒXƒg[ƒ‹„§
-			_bFastCD = TRUE;
-			_AutoFastCD = -1; //ƒQ[ƒ€‹N“®’¼Œã‚©‚çFastCD‚ðƒIƒ“‚É‚µ‚½ˆó(‚ ‚Æ‚ÅŒ³‚É–ß‚·‚½‚ß‚É•K—v)
-			_bFastSeek = TRUE;
-			_AutoFastSeek = -1; //ƒQ[ƒ€‹N“®’¼Œã‚©‚çFastSeek‚ðƒIƒ“‚É‚µ‚½ˆó(‚ ‚Æ‚ÅŒ³‚É–ß‚·‚½‚ß‚É•K—v)
-			if (_CDInstall == 0)
-				PRINTF("Recommend \"Install\".  %s", cdMessage); //ƒCƒ“ƒXƒg[ƒ‹„§
-			if (strcmp(pGameTitle,"Tenshi no Uta (J)") == 0) //“VŽg‚ÌŽBƒ^ƒCƒgƒ‹‰æ–Ê’¼Œã‚âAƒI[ƒvƒjƒ“ƒO’¼Œã‚ÉŽ~‚Ü‚Á‚Ä‚µ‚Ü‚í‚È‚¢‚æ‚¤‚ÉBŠX–¼‚Ì•\Ž¦ŽžŠÔ‚È‚Ç‚à‚¿‚å‚¤‚Ç‚¢‚¢Š´‚¶‚É‚È‚éBv2.56
-			{
-				_bSeekWait = TRUE; //CDƒV[ƒN‚¾‚¯’x‚­‚·‚éÝ’è‚ÉB
-				_bSeekWait2B = TRUE; //’Z‚ß‚ÌƒEƒFƒCƒg‚ÅOKB_bSeekWait‚Ì‚Ý‚¾‚Æ’x‚¢‚Ì‚ÅB
-			}
-			if (strcmp(pGameTitle,"Tenshi no Uta II (J)") == 0) //“VŽg‚ÌŽ‚QBƒfƒ‚‚ª‰æ–Ê‰»‚¯•ƒtƒŠ[ƒY‚µ‚È‚¢‚½‚ß‚É•K—vBv2.56
-			{
-				_bSeekWait = TRUE; //CDƒV[ƒN‚¾‚¯’x‚­‚·‚éÝ’è‚ÉB
-				_bSeekWait2A = TRUE; //’Z‚ß‚ÌƒEƒFƒCƒg‚ÅOKB_bSeekWait‚Ì‚Ý‚¾‚Æ’x‚¢‚Ì‚ÅB
-			}
-			if ((strcmp(pGameTitle,"Dungeon Explorer II (J)") == 0)|| //ƒ_ƒ“ƒWƒ‡ƒ“ƒGƒNƒXƒvƒ[ƒ‰[IIBƒrƒWƒ…ƒAƒ‹ƒV[ƒ“‚Å‰æ–Ê‚ª‰»‚¯‚È‚¢‚æ‚¤‚ÉA‚²‚­’Z‚¢ƒEƒFƒCƒg(ŽÀ‹@‚æ‚è’Z‚¢)‚ð“ü‚ê‚éB
-				(strcmp(pGameTitle,"Dungeon Explorer II (U)") == 0)) //ƒ_ƒ“ƒWƒ‡ƒ“ƒGƒNƒXƒvƒ[ƒ‰[II(US”Å)
-			{
-				_bSeekWait = TRUE;
-				_bSeekWait3 = TRUE; //‚²‚­’Z‚ß‚ÌƒEƒFƒCƒgB_bSeekWait‚Ì‚Ý‚¾‚ÆƒEƒFƒCƒg‚ª‘å‚«‚·‚¬‚Ä‰¹ƒYƒŒ‚ª‚ ‚éB
 			}
 		}
 
@@ -1165,9 +1178,8 @@ check_game()
 		if ((strcmp(pGameTitle,"Ginga Fukei Densetsu Sapphire (J)") == 0)|| //‹â‰Í•wŒx“`àƒTƒtƒ@ƒCƒA
 			(strcmp(pGameTitle,"Ginga Fukei Densetsu Sapphire [bootleg] (J)") == 0))
 		{
-			//‰½‚©‚ÌCDDAÄ¶‚ª‚¨‚±‚È‚í‚ê‚½‚Æ“¯Žž‚ÉAˆÈ~‚Íƒm[ƒ}ƒ‹ƒV[ƒNÝ’è‚É‚·‚éB–ÊƒNƒŠƒAŒãiƒXƒe[ƒWŠJŽn‘Oj‚ÌADPCMƒ{ƒCƒX‚ð“rØ‚ê‚³‚¹‚È‚¢‚½‚ß‚É•K—vB
-			_AutoSlowSeekWait = 1000;
-			_AutoSlowSeekSleep = 1000;
+			//‰½‚©‚ÌCDDAÄ¶‚ª‚¨‚±‚È‚í‚ê‚½‚Æ“¯Žž‚ÉAˆÈ~‚ÍŽÀ‹@•À‚Ý‚ÌCDƒAƒNƒZƒXÝ’è‚É‚·‚éB–ÊƒNƒŠƒAŒãiƒXƒe[ƒWŠJŽn‘Oj‚ÌADPCMƒ{ƒCƒX‚ð“rØ‚ê‚³‚¹‚È‚¢‚½‚ß‚É•K—vB
+			_AutoSlowAccess = 1000; //v3.07XV
 		}
 
 		if (strcmp(pGameTitle,"Kaze no Densetsu Xanadu II (J)") == 0) //•—‚Ì“`àƒUƒiƒhƒDII
@@ -1576,7 +1588,9 @@ checkCDDAReadBufferIndex()
 		if (a > 0) //v1.67XV
 		{
 			while (_bReadCdda2)
-				Sleep(1); //ˆ——Ž‚¿‚ªd‚È‚Á‚ÄA‘O‰ñ‚Ì“Ç‚Ýo‚µ‚ª‚Ü‚¾I‚í‚Á‚Ä‚¢‚È‚¢ê‡AI‚í‚é‚Ü‚Å(cd_callback‚É‚Ä_bReadCdda2‚ªFALSE‚É‚È‚é‚Ü‚Å)‘Ò‚ÂBv2.17
+			{
+				_mm_pause(); //ˆ——Ž‚¿‚ªd‚È‚Á‚ÄA‘O‰ñ‚Ì“Ç‚Ýo‚µ‚ª‚Ü‚¾I‚í‚Á‚Ä‚¢‚È‚¢ê‡AI‚í‚é‚Ü‚Å(cd_callback‚É‚Ä_bReadCdda2‚ªFALSE‚É‚È‚é‚Ü‚Å)‘Ò‚ÂBv2.17Bv3.07
+			}
 			_bReadCdda2 = TRUE; //v2.17’Ç‰Á
 			if (_bWavTrackInstalled) //CDƒCƒ“ƒXƒg[ƒ‹‚³‚ê‚½wavƒtƒ@ƒCƒ‹‚ð‰‰‘t’†‚Ìê‡
 			{	//v2.33XVBƒtƒ‹ƒCƒ“ƒXƒg[ƒ‹Žž‚Å‚àAƒOƒ‰ƒfƒBƒEƒXII‚Ìƒ‚ƒAƒC–Ê‚È‚Ç•¡”ƒgƒ‰ƒbƒN‚ð‚Ü‚½‚ª‚Á‚ÄÄ¶‚·‚éê‡‚É‘Î‰ž‚µ‚½B
@@ -1605,7 +1619,9 @@ checkCDDAReadBufferIndex()
 		if (a > 0) //v1.67XV
 		{
 			while (_bReadCdda2)
-				Sleep(1); //ˆ——Ž‚¿‚ªd‚È‚Á‚ÄA‘O‰ñ‚Ì“Ç‚Ýo‚µ‚ª‚Ü‚¾I‚í‚Á‚Ä‚¢‚È‚¢ê‡AI‚í‚é‚Ü‚Å(cd_callback‚É‚Ä_bReadCdda2‚ªFALSE‚É‚È‚é‚Ü‚Å)‘Ò‚ÂBv2.17
+			{
+				_mm_pause(); //ˆ——Ž‚¿‚ªd‚È‚Á‚ÄA‘O‰ñ‚Ì“Ç‚Ýo‚µ‚ª‚Ü‚¾I‚í‚Á‚Ä‚¢‚È‚¢ê‡AI‚í‚é‚Ü‚Å(cd_callback‚É‚Ä_bReadCdda2‚ªFALSE‚É‚È‚é‚Ü‚Å)‘Ò‚ÂBv2.17Bv3.07
+			}
 			_bReadCdda2 = TRUE; //v2.17’Ç‰Á
 			if (_bWavTrackInstalled) //CDƒCƒ“ƒXƒg[ƒ‹‚³‚ê‚½wavƒtƒ@ƒCƒ‹‚ð‰‰‘t’†‚Ìê‡
 			{	//v2.33XVBƒtƒ‹ƒCƒ“ƒXƒg[ƒ‹Žž‚Å‚àAƒOƒ‰ƒfƒBƒEƒXII‚Ìƒ‚ƒAƒC–Ê‚È‚Ç•¡”ƒgƒ‰ƒbƒN‚ð‚Ü‚½‚ª‚Á‚ÄÄ¶‚·‚éê‡‚É‘Î‰ž‚µ‚½B
@@ -1678,7 +1694,7 @@ CDROM_Mix(
 
 	//PRINTF("%d", (int)_CDDAReadByteCount); //test—p
 
-	cddaAdjust = APP_GetCddaAdjust();
+	cddaAdjust = APP_GetCddaAdjustTiming();
 	for (i = 0; i < nSample; i++)	// mixing loop
 	{
 		//CD-DAÄ¶‘¬“x‚Ì”÷’²®B’x‘—‚èˆ—Bv2.32’Ç‰Á
@@ -2332,7 +2348,7 @@ callback_play_sub()
 				_bDriveBusy = TRUE;
 			//ŽÀ‹@•À‚Ý‚Ìƒ^ƒCƒ~ƒ“ƒO‚É‡‚í‚¹‚é‚½‚ßAƒoƒbƒtƒ@(ƒfƒtƒHƒ‹ƒgŽžc–ñ0.075•b)ŠÔ‚Íæ‚É‰¹‚ð”­¶‚³‚¹‚Ä‚©‚çAPCE‘¤‚Éˆ—Š®—¹‚ð•Ô‚·Bv1.63,v2.32XV
 			//  v1.30XVBƒƒCƒ“ƒXƒŒƒbƒh‚©‚çCPUƒJƒEƒ“ƒg‚Å³Šm‚ÉƒEƒFƒCƒg‚·‚é‚æ‚¤‚É‚µ‚½B‚¨‚»‚ç‚­ˆ—‚ª‘¬‚­‚È‚¢ƒpƒ\ƒRƒ“ŠÂ‹«‚Å‚àˆÀ’è‚µ‚½‚Í‚¸B
-			_CddaIntroCount = (Sint32)(7159090.0 * (((double)APP_GetSoundBufferSize()/(44100.0/2.0)) - 0.0167*APP_GetCddaDelayFrame())); //’l‚ª¬‚³‚¢‚Ù‚Ç‰æ‚ª‘‚­(‰¹‚ª’x‚­)‚È‚éB-0.0167*APP_GetCddaDelayFrame()‚Í‰t»•\Ž¦‚ðl—¶‚µ‚ÄAPP_GetCddaDelayFrame()‚Ô‚ñƒtƒŒ[ƒ€’x‰„B
+			_CddaIntroCount = (Sint32)(7159090.0 * (((double)APP_GetSoundBufferSize()/(44100.0/2.0)) - 0.016715*APP_GetCddaDelayFrame())); //’l‚ª¬‚³‚¢‚Ù‚Ç‰æ‚ª‘‚­(‰¹‚ª’x‚­)‚È‚éB-0.016715*APP_GetCddaDelayFrame()‚Í‰t»•\Ž¦‚ðl—¶‚µ‚ÄAPP_GetCddaDelayFrame()‚Ô‚ñƒtƒŒ[ƒ€’x‰„B
 			//PRINTF("PlayTrackNum = %d, CddaIntroCount = %d", _PlayTrackNum, _CddaIntroCount);
 			if (_bSnatcher) //ƒXƒiƒbƒ`ƒƒ[“Á•Êˆ—Bv2.99
 				if ((_PlayTrackNum == 21) || (_PlayTrackNum == 17))
@@ -2521,13 +2537,39 @@ seek_track() //v2.05XVB_AudioTrackê—p‚Æ‚µ‚½B
 	if ((!_bFastCD)||(_bPlaySeekWait)) //ƒŠƒAƒ‹CD‘¬“xƒ‚[ƒh‚Ìê‡Bi_bPlaySeekWait‚ÍA‹ÈÄ¶Žž‚ÌƒV[ƒNŽžŠÔ‚Ô‚ñ‚¾‚¯ƒEƒFƒCƒg‚·‚éƒ‚[ƒhj
 	{
 		_CDAccessCount = (Sint32)(7159090.0 * 1.614); //1.614•bBƒ”ƒ@ƒŠƒX‚P‚ÌOP‚Å‡‚í‚¹‚½B’´ŒZ‹M‚Ìƒ^ƒCƒgƒ‹ƒƒS—‚ê‚ª‰ðÁ(ŽÀ‹@‚Å‚à‹H‚É—‚ê‚é)Bƒwƒbƒh‚ÌˆÊ’u‚É‚æ‚Á‚Ä(ƒQ[ƒ€‚Æê–Ê‚É‚æ‚Á‚Ä)‘½­•Ï‚í‚Á‚Ä‚­‚éBv2.29,v2.36,v2.37,v2.39,v2.41
-		if (_bDarius)
+		if (_bXanadu) //•—‚Ì“`àƒUƒiƒhƒDBv3.07’Ç‰Á
+		{
+			if (_PlayTrackNum == 3) //Ž×—³ƒ_ƒ‹ƒ_ƒ“ƒfƒBƒXí
+				_CDAccessCount = (Sint32)(7159090.0 * 0.300); //0.300•bB“à‘ ‰¹Œ¹BGM‚ÌƒtƒF[ƒhƒAƒEƒg‚ÌŽžŠÔ‚Ô‚ñ
+			else if (_PlayTrackNum == 6) //Ž×—³ƒ_ƒ‹ƒ_ƒ“ƒfƒBƒXíŒã
+				_CDAccessCount = (Sint32)(7159090.0 * 1.335); //1.335•bBŒûƒpƒNÅ“K
+			else if (_PlayTrackNum == 8) //ƒvƒƒ[ƒOŠJŽnŽž
+				_CDAccessCount = (Sint32)(7159090.0 * 1.802); //1.802•bBŒ•‚ÌŽh‚³‚é‰¹Å“KB1.750•b‚¾‚Æ‘«‚è‚È‚¢
+			else if (_PlayTrackNum == 9) //ƒvƒƒ[ƒO •¨ŒêƒiƒŒ[ƒ^[
+				_CDAccessCount = (Sint32)(7159090.0 * 0.558); //0.558•bB”àŠJ‚¯‚éƒ^ƒCƒ~ƒ“ƒOÅ“KB0.545•b‚¾‚Æ‹Í‚©‚É‘«‚è‚È‚¢B0.560•b‚¾‚Æ‘½‚¢B_CDAccessCount‚Í—\–ñÁ”ïƒNƒƒbƒN”‚È‚Ì‚Å1/1000•b‚¾‚¯ˆá‚Á‚Ä‚àƒ^ƒCƒ~ƒ“ƒO‚É‚æ‚Á‚ÄˆÓŠO‚Æ·‚ª‘å‚«‚¢ê‡‚ ‚è
+			else if (_PlayTrackNum == 10) //ƒvƒƒ[ƒO ƒAƒŠƒIƒX•ƒ_ƒCƒ‚ƒX
+				_CDAccessCount = (Sint32)(7159090.0 * 1.488); //1.488•bBƒAƒŠƒIƒX‚ª•ö‚ê—Ž‚¿‚é‰¹‚àÅ“KB1.483•b‚¾‚Æ‘«‚è‚È‚¢B1.490•b‚¾‚Æ‚â‚â‘½‚¢B—h‚ç‚¬‚ª‚ ‚é‚Ì‚Å‘å‚«‚ß‚Ì‚Ù‚¤‚ªˆÀ’è‚·‚é‚Ì‚©‚à‚µ‚ê‚È‚¢
+			else if (_PlayTrackNum == 11) //˜ÍƒNƒŠƒAŒã‚ÌƒI[ƒvƒjƒ“ƒO‘O”¼
+				_CDAccessCount = (Sint32)(7159090.0 * 0.260); //0.260•bB0.255•b‚¾‚Æ‘«‚è‚È‚¢B‹È‚ÆŠG‚ÌƒVƒ“ƒNƒ
+			else if (_PlayTrackNum == 12) //˜ÍƒNƒŠƒAŒã‚ÌƒI[ƒvƒjƒ“ƒOŒã”¼
+				_CDAccessCount = (Sint32)(7159090.0 * 0.260); //0.260•bB•óÎŒõ‚éƒ^ƒCƒ~ƒ“ƒO
+			else if (_PlayTrackNum == 13) //ƒW[ƒh
+				_CDAccessCount = (Sint32)(7159090.0 * 0.020); //0.020•bBŒûƒpƒNÅ“K
+			else if (_PlayTrackNum == 14) //ƒGƒ“ƒfƒBƒ“ƒO
+				_CDAccessCount = (Sint32)(7159090.0 * 5.910); //5.910•bB5.920•b‚¾‚Æ‹Í‚©‚É‘½‚¢BŽÀ‹@‚Å‚Í5•b‚à‚©‚©‚Á‚Ä‚È‚¢‚Í‚¸‚¾‚ªOotake‚Å‚Í‘¼‚ÌCPUÁ”ï‚Æ”í‚Á‚Ä‚¢‚é‚Ì‚¾‚ë‚¤BŒûƒpƒNÅ“KBƒƒfƒBƒA‚ÌŒ¾—tÅ“K
+			else if (_PlayTrackNum == 15) //ƒXƒ^ƒbƒtƒ[ƒ‹
+				_CDAccessCount = (Sint32)(7159090.0 * 0.150); //0.150•bBŠJŽnŽž‚ÌƒƒS‚ªo‚é•”wŒiƒtƒF[ƒhƒCƒ“‚Ìƒ^ƒCƒ~ƒ“ƒO
+			else //ã‹Lê–ÊˆÈŠOi4,5=Ž×—³ƒ_ƒ‹ƒ_ƒ“ƒfƒBƒXBGMC7=ÅIíBGM 16=‹ŒƒJ[ƒh‚Å‹N“®‚ÌŒx‰æ–Ê © ƒmƒ“ƒEƒFƒCƒg‚ªÅ“Kj
+				_CDAccessCount = 0;
+		}
+		if (_bDarius) //ƒX[ƒp[ƒ_ƒ‰ƒCƒAƒX
 		{
 			if (APP_GetDariusOldCDROM2()) //‰‘ãCD-ROM2€‹’‚È‚ç
 				_CDAccessCount = (Sint32)(7159090.0 * 1.160); //1.160•bB‚P–ÊƒXƒ^[ƒgŽž‚É‡‚í‚¹‚½BŽÀ‹@“¯—l‚ÌƒEƒFƒCƒg‚ð“ü‚ê‚éBv2.86
 			else //DUOˆÈ~‚ÌƒAƒNƒZƒX‘¬“x€‹’‚È‚ç
 				_CDAccessCount = (Sint32)(7159090.0 * 1.080); //1.080•bB‚P–ÊƒXƒ^[ƒgŽž‚É‡‚í‚¹‚½BƒŠƒYƒ€‚Ò‚Á‚½‚èBŽÀ‹@“¯—l‚ÌƒEƒFƒCƒg‚ð“ü‚ê‚éBv2.85,2.86
 		}
+
 		if (_PrevPlayTrackNum != 0) //‘O‰ñ‚ÌCDƒAƒNƒZƒX‚ªƒf[ƒ^‚Å‚Í‚È‚­CDDAƒgƒ‰ƒbƒN‚¾‚Á‚½ê‡AƒAƒNƒZƒX‘¬“x‚ð‘¬‚­‚·‚éBƒ_ƒ‰ƒCƒAƒX‚Åƒ{ƒX‚ð“|‚µ‚½‚Æ‚«‚âAƒXƒ`[ƒ€ƒn[ƒc‚ÌƒLƒƒƒ‰‘I‘ð‰æ–Ê‚È‚ÇBv2.85
 			_CDAccessCount = (Sint32)(7159090.0 * 0.124); //0.124•bBƒX[ƒp[ƒ_ƒ‰ƒCƒAƒX‚Ì–ÊƒNƒŠƒA‰¹Šy‚Ì—¬‚êo‚µÅ“Ki‚ ‚ÆAƒ{ƒX‚ð‰æ–Ê‚Ìã’[‚Ì‚Ù‚¤‚Å“|‚·‚Æ‹È‚ª—¬‚ê‚é’·‚³‚à’·‚­‚È‚é‚æ‚¤‚¾B‚È‚Ì‚ÅŒŸØ‚µ‚Ã‚ç‚©‚Á‚½jBƒXƒ`[ƒ€ƒn[ƒc‚ÌƒLƒƒƒ‰‘I‘ð‚àOKBv2.85
 		if (_PlayTrackNum == _PrevPlayTrackNum) //‘O‰ñƒV[ƒN‚µ‚½ƒgƒ‰ƒbƒN‚Æ“¯‚¶‚¾‚Á‚½ê‡AƒV[ƒN‚à‚‘¬‚É‚·‚éBƒXƒ`[ƒ€ƒn[ƒc‚ÅPAUSE‚µ‚½Žž‚É•K—vBv2.85
@@ -2535,6 +2577,7 @@ seek_track() //v2.05XVB_AudioTrackê—p‚Æ‚µ‚½B
 	}
 	else //’ÊíiƒV[ƒN‚àƒm[ƒEƒFƒCƒgj‚Ìê‡
 		_CDAccessCount = 0; //‚±‚±‚ÅƒEƒFƒCƒg‚ð“ü‚ê‚é‚ÆAƒhƒ‰‚¦‚à‚ñ“™‚Å‰æ–Ê—‚êBƒTƒCƒLƒbƒNƒXƒg[ƒ€‚Ìƒ^ƒCƒgƒ‹‰æ–Ê‚Ì‰¹‚à—‚ê‚éBplay_track()‚ÅƒEƒFƒCƒg‚ª“ü‚é‚Ì‚Å‚±‚±‚Å‚Íƒm[ƒEƒFƒCƒg‚Æ‚·‚éBv2.28XV
+	//PRINTF("Seek TrackNo = %d ,  CDAccessCount = %d", (int)_PlayTrackNum, (Sint32)(_CDAccessCount*1000.0/7159090.0 + 0.999)); //Kitao Test
 
 	//ƒV[ƒNˆ—B‰‰ñƒoƒbƒtƒ@‚Ô‚ñ‚ðæ“Ç‚ÝREAD‚·‚éB
 	_AudioTrack.bSeekDone = FALSE;
@@ -2848,7 +2891,9 @@ read_1801()
 			{
 				_bResetCDAccessCount = TRUE; //CDIF‚ÌƒXƒŒƒbƒh‚ªƒ‹[ƒv‚ÉŠ×‚Á‚Ä‚µ‚Ü‚í‚È‚¢‚½‚ß‚É•K—vB
 				while (!_bReadBuffer2Full)
-					Sleep(1);
+				{
+					_mm_pause(); //v3.07XVBSleep‚ð‚â‚ß‚Ä¸“xŒüã
+				}
 				_bResetCDAccessCount = FALSE;
 			}
 			memcpy(_ReadBuffer, _ReadBuffer2, 2048*32);
@@ -2931,7 +2976,9 @@ read_1808()
 			{
 				_bResetCDAccessCount = TRUE; //CDIF‚ÌƒXƒŒƒbƒh‚ªƒ‹[ƒv‚ÉŠ×‚Á‚Ä‚µ‚Ü‚í‚È‚¢‚½‚ß‚É•K—vB
 				while (!_bReadBuffer2Full)
-					Sleep(1);
+				{
+					_mm_pause(); //v3.07XVBSleep‚ð‚â‚ß‚Ä¸“xŒüã
+				}
 				_bResetCDAccessCount = FALSE;
 			}
 			memcpy(_ReadBuffer, _ReadBuffer2, 2048*32);
@@ -3200,7 +3247,7 @@ static void
 execute_seek_sector()
 {
 	int		n;
-	Sint32	t1, t2;
+	Sint64	t1, t2;
 	char	fileName[MAX_PATH+1];
 	FILE*	fp;
 	int		track;
@@ -3255,6 +3302,8 @@ execute_seek_sector()
 				_CDAccessCount = (Sint32)(7159090.0 * 0.0360); //0.0360•b‚ÅƒoƒXƒeƒB[ƒ‹‚ÌƒrƒWƒ…ƒAƒ‹ƒV[ƒ“‚ªÅ“K(‘å‚«‚¢‚Æ‰¹ƒYƒŒ•‹H‚É‰æ–Ê—‚êB¬‚³‚¢‚Æ‰¹º“rØ‚ê•‰¹ƒYƒŒ)B“VŽg‚ÌŽ‚ÌƒI[ƒvƒjƒ“ƒOƒrƒWƒ…ƒAƒ‹ƒV[ƒ“OKB’Z‚ß‚ÌƒV[ƒNƒEƒFƒCƒg—pBv2.87XV
 			else if (_bSeekWait2A) //v2.87’Ç‰Á
 				_CDAccessCount = (Sint32)(7159090.0 * 0.0380); //0.0380•b‚Å“VŽg‚ÌŽ‚Q‚ÌI”Õ••–‚Ì“ƒOK(0.0370NG)B
+			else if (_bSeekWait0) //v3.07’Ç‰Á
+				_CDAccessCount = (Sint32)(7159090.0 * 0.2500); //0.2500•b(–ñ10ƒtƒŒ[ƒ€‹­‚Ô‚ñ)BŒ»Ý–¢Žg—p
 			else //’Êí
 				_CDAccessCount = (Sint32)(7159090.0 * 0.1667); //0.1667•b(–ñ10ƒtƒŒ[ƒ€‚Ô‚ñ)‚Åƒtƒ@ƒCƒeƒBƒ“ƒOƒXƒgƒŠ[ƒg‚ÅŸ•‰‚ªŒˆ‚µ‚½‚Æ‚«‚É(ƒ^ƒCƒ€ƒAƒbƒvŽž‚Å—¼ŽÒ’…’nŽž‚ª“Á‚É)ADPCM‚ª”­¶‚³‚ê‚È‚¢‚±‚Æ‚ª‚ ‚é–â‘è‚ð‰ðÁB
 		}
@@ -3510,8 +3559,111 @@ execute_seek_sector()
 				VDC_SetMaskScreen(TRUE); //‰æ–Ê‚ð”ñ•\Ž¦i^‚Á•j‚É‚·‚é
 		}
 	}
+	//•—‚Ì“`àƒUƒiƒhƒDBÍƒNƒŠƒAŒã‚ÌƒrƒWƒ…ƒAƒ‹ƒV[ƒ“‚ÅŽÀ‹@•À‚Ý‚ÌƒAƒNƒZƒXƒXƒs[ƒh‚É‡‚í‚¹‚éBƒXƒe[ƒW‚É‚æ‚Á‚ÄƒV[ƒN‚Ì‘¬“x‚ª”÷–­‚Éˆá‚¤‚Ì‚Å‚µ‚Á‚©‚è‡‚í‚¹‚½Bv3.07
+	if (_bXanadu)
+	{
+		if (_ReadSectorAddr == 0x002116) //˜Íi“‡‚Ì‘ˆ‚¢j‚ðƒNƒŠƒA‚µ‚½ê–Ê
+			_CDAccessCount = (Sint32)(7159090.0 * 0.1950); //0.1900•bB‰æ–ÊƒtƒF[ƒhƒAƒEƒgOKBÅŒã‚ÌŽq‚Ç‚à‚ÌŒûƒpƒNOK
+		else if (_ReadSectorAddr == 0x002176) //˜Íi“‡‚Ì‘ˆ‚¢j‚ðƒNƒŠƒA‚µ‚½ê–Ê
+			_CDAccessCount = (Sint32)(7159090.0 * 0.1950); //0.1950•bBŒûƒpƒNÅ“K
+		else if (_ReadSectorAddr == 0x002266) //˜Íi“‡‚Ì‘ˆ‚¢j‚ðƒNƒŠƒA‚µ‚½ê–Ê
+			_CDAccessCount = (Sint32)(7159090.0 * 1.4400); //1.4400•bB˜ÍƒNƒŠƒAŒã‹³‰ïŽè‘OB‚±‚±‚ÉƒEƒFƒCƒg‚ð“ü‚ê‚é‚Ì‚ªŠÌ
+
+		else if (_ReadSectorAddr == 0x00240A) //‚PÍ‚ðƒNƒŠƒA‚µ‚½ê–Êi—[“ú‚Å‘D‚Ìã‚Å‚Ì‰ï˜bj
+			_CDAccessCount = (Sint32)(7159090.0 * 0.1900); //0.1900•bBŒûƒpƒNÅ“K
+		else if (_ReadSectorAddr == 0x00247A) //‚PÍ‚ðƒNƒŠƒA‚µ‚½ê–Êi—[“ú‚Å‘D‚Ìã‚Å‚Ì‰ï˜bj
+			_CDAccessCount = (Sint32)(7159090.0 * 0.1950); //0.1950•bBŒûƒpƒNÅ“K
+		else if (_ReadSectorAddr == 0x0024CA) //‚PÍ‚ðƒNƒŠƒA‚µ‚½ê–Êi—[“ú‚Å‘D‚Ìã‚Å‚Ì‰ï˜bj
+			_CDAccessCount = (Sint32)(7159090.0 * 1.7900); //1.7900•bB‘«‰¹‚àÅ“KBƒAƒŠƒIƒX‚ÌŒûƒpƒNÅŒã‚Ü‚Å(–Ú‚ª‚µ‚Á‚©‚èŠJ‚­‚Ü‚Å)OK
+
+		else if (_ReadSectorAddr == 0x00267E) //‚QÍƒNƒŠƒA‚µ‚½ê–ÊiCDDA‚ÌOP‚àŠÜ‚Þ’·‚¢‚â‚Âj‘O”¼
+			_CDAccessCount = (Sint32)(7159090.0 * 0.2100); //0.2100•bBŒûƒpƒNÅ“K
+		else if (_ReadSectorAddr == 0x00273E) //‚QÍƒNƒŠƒA‚µ‚½ê–ÊiCDDA‚ÌOP‚àŠÜ‚Þ’·‚¢‚â‚Âj‘O”¼
+			_CDAccessCount = (Sint32)(7159090.0 * 0.1800); //0.1800•bBŒûƒpƒNÅ“K
+		else if (_ReadSectorAddr == 0x00276E) //‚QÍƒNƒŠƒA‚µ‚½ê–ÊiCDDA‚ÌOP‚àŠÜ‚Þ’·‚¢‚â‚Âj‘O”¼
+			_CDAccessCount = (Sint32)(7159090.0 * 1.4489); //1.4489•bBƒAƒŠƒIƒX‚ÌÅŒã‚ÌŠ|‚¯º‚ª‘‚­I‚í‚ç‚È‚¢‚½‚ß‚É•K—vBº‚ªÁ‚¦‚é‚Æ“¯Žž‚ÉƒLƒƒƒ‰‚àÁ‚¦‚é‚Ì‚ª—‘z
+
+		else if (_ReadSectorAddr == 0x0027FE) //‚QÍƒNƒŠƒA‚µ‚½ê–ÊiCDDA‚ÌOP‚àŠÜ‚Þ’·‚¢‚â‚ÂjŒã”¼
+			_CDAccessCount = (Sint32)(7159090.0 * 0.1955); //0.1955•bBŒûƒpƒNÅ“K
+		else if (_ReadSectorAddr == 0x00290E) //‚QÍƒNƒŠƒA‚µ‚½ê–ÊiCDDA‚ÌOP‚àŠÜ‚Þ’·‚¢‚â‚ÂjŒã”¼
+			_CDAccessCount = (Sint32)(7159090.0 * 1.4000); //1.4000•bB‘å‚«‚¢‚Æ‹H‚É‘å‚«‚­ƒYƒŒ‚éê‡‚ ‚é‚Ì‚Å‚È‚é‚×‚­Å¬ŒÀ‚ÅB‹³‰ïŽè‘O‚©‚çB‘«‰¹OK
+
+		else if (_ReadSectorAddr == 0x002B1A) //‚RÍ‚ðƒNƒŠƒA‚µ‚½ê–ÊiƒAƒ‹ƒSƒX‚Ì’¬j
+			_CDAccessCount = (Sint32)(7159090.0 * 0.2100); //0.2100•bBŒûƒpƒNÅ“K
+		else if (_ReadSectorAddr == 0x002C4A) //‚RÍ‚ðƒNƒŠƒA‚µ‚½ê–ÊiƒAƒ‹ƒSƒX‚Ì’¬j
+			_CDAccessCount = (Sint32)(7159090.0 * 0.2000); //0.2000•bBŒûƒpƒNÅ“K
+		else if (_ReadSectorAddr == 0x002CCA) //‚RÍ‚ðƒNƒŠƒA‚µ‚½ê–ÊiƒAƒ‹ƒSƒX‚Ì’¬j
+			_CDAccessCount = (Sint32)(7159090.0 * 1.3600); //1.3600•bB1.3610•b‚¾‚Æ‹Í‚©‚É‘½‚¢B1.3705‚¾‚Æ‘å‚«‚­’x‚ê‚éê‡‚ ‚Á‚½BƒAƒŠƒIƒX‚ÌÅŒã‚ÌƒZƒŠƒt‚ÌŒûƒpƒN‘¬‚·‚¬‚¸OK
+		else if (_ReadSectorAddr == 0x002D8A) //‚RÍ‚ðƒNƒŠƒA‚µ‚½ê–ÊiƒAƒ‹ƒSƒX‚Ì’¬j
+			_CDAccessCount = (Sint32)(7159090.0 * 2.5000); //2.5000•bBƒAƒŠƒIƒX‚ÌƒZƒŠƒtÅŒã‚Ü‚ÅB2.4200•b‚¾‚ÆƒŠƒ…ƒRƒX‚ÌŒûƒpƒN—‚ê‚é
+		else if (_ReadSectorAddr == 0x002DEA) //‚RÍ‚ðƒNƒŠƒA‚µ‚½ê–ÊiƒAƒ‹ƒSƒX‚Ì’¬j
+			_CDAccessCount = (Sint32)(7159090.0 * 1.1100); //1.1100•bB‹³‰ïŽè‘O‚ÅƒEƒFƒCƒgB‘«‰¹OK
+
+		else if (_ReadSectorAddr == 0x002F0E) //‚SÍ‚ðƒNƒŠƒA‚µ‚½ê–ÊiŒÎ‚Ì_“aj
+			_CDAccessCount = (Sint32)(7159090.0 * 0.1920); //0.1920•bBŒûƒpƒNÅ“K
+		else if (_ReadSectorAddr == 0x002FBE) //‚SÍ‚ðƒNƒŠƒA‚µ‚½ê–ÊiŒÎ‚Ì_“aj
+			_CDAccessCount = (Sint32)(7159090.0 * 1.1000); //1.1000•bB1.2500•b‚¾‚Æ’x‚ê‚éê‡‚ ‚èBƒAƒ‹ƒSƒX‚ÌŒã‚Ìƒsƒ…ƒ‰[‚ÌƒZƒŠƒt‚ªÅŒã‚Ü‚Å‚µ‚Á‚©‚è
+		else if (_ReadSectorAddr == 0x002FFE) //‚SÍ‚ðƒNƒŠƒA‚µ‚½ê–ÊiŒÎ‚Ì_“aj
+			_CDAccessCount = (Sint32)(7159090.0 * 0.3740); //0.3740•bB0.3780•b‚¾‚Æ’x‚ê‚éê‡‚ ‚èBƒAƒ‹ƒSƒX‚ÌÎ‚¢º‚ª“ü‚éƒ^ƒCƒ~ƒ“ƒOÅ“KBƒAƒ‹ƒSƒX“oê’¼Œã‚ÉƒEƒFƒCƒgBƒsƒ…ƒ‰[‚ªÅŒã‚Ü‚Å‚µ‚Á‚©‚èŒûƒpƒN
+		else if (_ReadSectorAddr == 0x00300E) //‚SÍ‚ðƒNƒŠƒA‚µ‚½ê–ÊiŒÎ‚Ì_“aj
+			_CDAccessCount = (Sint32)(7159090.0 * 0.8140); //0.8140•bB0.8150•b‚¾‚Æƒ_ƒCƒ‚ƒX‚É‰e‹¿‚ ‚èB0.8100•b‚¾‚Æ‹Í‚©‚É‘«‚è‚È‚¢Bƒsƒ…ƒ‰[‚ÌƒZƒŠƒtÅŒã‚Ü‚Å‚µ‚Á‚©‚è
+		else if (_ReadSectorAddr == 0x00301E) //‚SÍ‚ðƒNƒŠƒA‚µ‚½ê–ÊiŒÎ‚Ì_“aj
+			_CDAccessCount = (Sint32)(7159090.0 * 0.1710); //0.1710•bBŒûƒpƒNÅ“K
+		else if (_ReadSectorAddr == 0x00305E) //‚SÍ‚ðƒNƒŠƒA‚µ‚½ê–ÊiŒÎ‚Ì_“aj
+			_CDAccessCount = (Sint32)(7159090.0 * 1.1800); //1.1800•bBƒ_ƒCƒ‚ƒX‚ÌƒZƒŠƒtI‚í‚é’¼‘O‚ÉƒEƒFƒCƒgB‚±‚±‚ÉƒEƒFƒCƒg‚ð“ü‚ê‚é‚Ì‚ªŠÌB‘«‰¹OK
+
+		else if (_ReadSectorAddr == 0x003202) //‚TÍƒNƒŠƒA‚µ‚½ê–Êiƒpƒ‹ƒeƒBƒA_“a‚ÖŒü‚©‚¤j
+			_CDAccessCount = (Sint32)(7159090.0 * 0.4700); //0.4700•bB0.4710•b‚¾‚Æ‚â‚â’x‚¢BƒŠƒ…ƒRƒX‚ÌŒûƒpƒNÅ“K
+		else if (_ReadSectorAddr == 0x003382) //‚TÍƒNƒŠƒA‚µ‚½ê–Êiƒpƒ‹ƒeƒBƒA_“a‚ÖŒü‚©‚¤j
+			_CDAccessCount = (Sint32)(7159090.0 * 1.2400); //1.2400•bBŒûƒpƒNÅ“KB‘«‰¹OK
+
+		else if (_ReadSectorAddr == 0x003576) //‚UÍ‚ðƒNƒŠƒA‚µ‚½ê–Êiƒpƒ‹ƒeƒBƒA_“aj
+			_CDAccessCount = (Sint32)(7159090.0 * 0.2200); //0.2200•bBŒûƒpƒNÅ“K
+		else if (_ReadSectorAddr == 0x0036C6) //‚UÍ‚ðƒNƒŠƒA‚µ‚½ê–Êiƒpƒ‹ƒeƒBƒA_“aj
+			_CDAccessCount = (Sint32)(7159090.0 * 0.8000); //0.8000•bBƒAƒ‹ƒSƒX“oê‚ª’Z‚·‚¬‚é‚Ì‚ª‰ü‘P
+		else if (_ReadSectorAddr == 0x0036E6) //‚UÍ‚ðƒNƒŠƒA‚µ‚½ê–Êiƒpƒ‹ƒeƒBƒA_“aj
+			_CDAccessCount = (Sint32)(7159090.0 * 0.3970); //0.3970•bBI”Õ‚ÌƒŠƒ…ƒRƒXEƒ\ƒtƒBƒAEƒƒfƒBƒA‚ÌŒûƒpƒNÅ“K
+		else if (_ReadSectorAddr == 0x003786) //‚UÍ‚ðƒNƒŠƒA‚µ‚½ê–Êiƒpƒ‹ƒeƒBƒA_“aj
+			_CDAccessCount = (Sint32)(7159090.0 * 1.0900); //1.0900•bB‚±‚±‚É‘å‚«‚ÈƒEƒFƒCƒg‚ª“ü‚é‚Æ‹³‰ïƒV[ƒ“‚Ì‰¹ƒYƒŒ‚ª‰ðÁ
+
+		else if (_ReadSectorAddr == 0x00387A) //‚VÍ‚ðƒNƒŠƒA‚µ‚½ê–Êiƒhƒ‰ƒSƒ“ƒXƒŒƒCƒ„[j
+			_CDAccessCount = (Sint32)(7159090.0 * 0.2330); //0.2330•bBŒ•‚ðˆø‚«”²‚­‰¹Å“K
+		else if (_ReadSectorAddr == 0x003A6A) //‚VÍ‚ðƒNƒŠƒA‚µ‚½ê–Êiƒhƒ‰ƒSƒ“ƒXƒŒƒCƒ„[j
+			_CDAccessCount = (Sint32)(7159090.0 * 0.5000); //0.5000•bBŒûƒpƒNÅ“K
+		else if (_ReadSectorAddr == 0x003B1A) //‚VÍ‚ðƒNƒŠƒA‚µ‚½ê–Êiƒhƒ‰ƒSƒ“ƒXƒŒƒCƒ„[j
+			_CDAccessCount = (Sint32)(7159090.0 * 0.4900); //0.4900•bB0.4950•b‚¾‚Æ’x‚ê‚éê‡‚ ‚èBƒsƒ…ƒ‰[‚ÌŒûƒpƒNÅ“K‚PBƒƒfƒBƒA‚ÌŒûƒpƒN‚¾‚¢‚ÔˆÀ’èB¦‚Ü‚¾Š®‘S‚Å‚Í‚È‚¢‚Ì‚Å—v’²®Bv3.07
+		else if (_ReadSectorAddr == 0x003B3A) //‚VÍ‚ðƒNƒŠƒA‚µ‚½ê–Êiƒhƒ‰ƒSƒ“ƒXƒŒƒCƒ„[j
+			_CDAccessCount = (Sint32)(7159090.0 * 1.0130); //1.0130•bB1.0130•bB1.0110•b‚¾‚Æ‘«‚è‚È‚¢B1.0150•b‚¾‚Æ‹Í‚©‚É‘½‚¢BƒAƒŠƒIƒXAƒsƒ…ƒ‰[‚ÌŒûƒpƒNÅ“K‚Q
+		else if (_ReadSectorAddr == 0x003DAA) //‚VÍ‚ðƒNƒŠƒA‚µ‚½ê–Êiƒhƒ‰ƒSƒ“ƒXƒŒƒCƒ„[j
+			_CDAccessCount = (Sint32)(7159090.0 * 0.7200); //0.7200•bB‘«‰¹OK
+
+		else if (_ReadSectorAddr == 0x003EDE) //‚WÍ‚ðƒNƒŠƒA‚µ‚½ê–Êi•X‚Ì“ƒj
+			_CDAccessCount = (Sint32)(7159090.0 * 0.2400); //0.2400•bBŒûƒpƒNÅ“KBƒƒfƒBƒA“oê‚ª“K³‚É
+		else if (_ReadSectorAddr == 0x003FEE) //‚WÍ‚ðƒNƒŠƒA‚µ‚½ê–Êi•X‚Ì“ƒj
+			_CDAccessCount = (Sint32)(7159090.0 * 0.2150); //0.2150•bBŒûƒpƒNÅ“K
+		else if (_ReadSectorAddr == 0x0040CE) //‚WÍ‚ðƒNƒŠƒA‚µ‚½ê–Êi•X‚Ì“ƒj
+			_CDAccessCount = (Sint32)(7159090.0 * 0.5400); //0.5400•bB‹³‰ïŽè‘O‚©‚çB‘«‰¹OK
+
+		else if (_ReadSectorAddr == 0x0041D2) //‚XÍƒNƒŠƒA‚µ‚½ê–Êi‚©‚°‚ë‚¤‚Ì’¬‚Öj
+			_CDAccessCount = (Sint32)(7159090.0 * 0.2410); //0.2410•bBBG‰¹ƒtƒF[ƒhƒAƒEƒgÅ“K
+		else if (_ReadSectorAddr == 0x004202) //‚XÍƒNƒŠƒA‚µ‚½ê–Êi‚©‚°‚ë‚¤‚Ì’¬‚Öj
+			_CDAccessCount = (Sint32)(7159090.0 * 0.2395); //0.2395•bBŒûƒpƒNÅ“K
+		else if (_ReadSectorAddr == 0x004282) //‚XÍƒNƒŠƒA‚µ‚½ê–Êi‚©‚°‚ë‚¤‚Ì’¬‚Öj
+			_CDAccessCount = (Sint32)(7159090.0 * 2.2200); //2.2200•bBƒsƒ…ƒ‰[‚ÆƒŠƒAƒ‰‚Æƒk[ƒX‚ÌƒZƒŠƒtÅŒã‚Ü‚Å
+
+		//Kitao‹LBƒZƒŠƒt‚ªÅŒã‚Ü‚Å”­º‚³‚ê‚é‘O‚ÉƒLƒƒƒ‰‚ªÁ‚¦‚Ä‚µ‚Ü‚¤‰ÓŠ‚ÍA‚»‚Ì’¼‘O(‚í‚©‚è‚â‚·‚¢)‚à‚µ‚­‚Í­‚µ‘O(’¼‘O‚æ‚èŒø‰Ê‚ ‚éê‡‚ª‘½‚¢)‚ÌƒLƒƒƒ‰‚ª’‚èI‚í‚éŠ‚É“KØ‚ÈƒEƒFƒCƒg‚ð“ü‚ê‚é‚ÆOK
+		//         ŽÀ‹@‚É‹É‹ß‚¢“®ì‚ð‚·‚é‚½‚ß‚É‚ÍAŒ»ó‚Å‚ÍŽè“®’²®‚ª•K—viŽÀ‹@‚ÌƒV[ƒNƒAƒNƒZƒXŽžŠÔ‚ÍƒAƒiƒƒO‚ÅA“Ç‚ÞêŠ‚â‘OƒV[ƒNêŠ‚É‚æ‚èA­‚È‚­‚È‚¢‘¬“x•Ï‰»‚ª‚ ‚é‚½‚ßjB
+		//         ‚È‚Ì‚ÅAŽÀ‹@‘Š“–‚Ì•½‹Ï“I‚ÈƒV[ƒNƒEƒFƒCƒg‚Í‚¢‚Á‚½‚ñƒJƒbƒg‚·‚é‚±‚Æ‚ÅƒEƒFƒCƒgƒI[ƒo[‚ð‰ñ”ð‚µA“KØ‚ÈêŠ‚É“KØ‚ÈƒEƒFƒCƒg‚¾‚¯‚ð“ü‚ê‚é‚±‚Æ‚ªŒ»ó‚ÌƒxƒXƒgB
+		//         ‚±‚Ì•Ó‚è‚ÌŽè“®ŽÀ‘•‚ðŒ™‚ª‚é‹ZpŽÒ‚Ì•û‚à‚¢‚Ü‚·‚ªA‚ ‚«‚ç‚ß‚ÄŽÀ‘•‚µ‚È‚¢‚±‚Æ‚±‚»ŽÀ‹@‚Æˆá‚¤o—ÍŒ‹‰Ê‚É‚È‚è‚»‚±‚ÅI‚í‚è‚Å‚·BŽÀ‘•‚µ‚Ä‚¨‚­‚±‚Æ‚ÅA¡Œã‚Ì”­“WiƒŒƒ“ƒY‚Ì“®‚«AƒAƒiƒƒOƒV[ƒN‚ÌŽžŠÔ‚ð‘S‚ÄŠmŽÀ‚É—\‘zj‚ÌŽèŠ|‚©‚è‚É‚È‚è‚Ü‚·B
+		//         ¡‰ñ1ƒtƒŒ[ƒ€‚à‘åØ‚ÉŽžŠÔ‚ðŠ|‚¯‚Ä’²®‚µ‚½‚Ì‚ÅA¥”ñu•—‚Ì“`àƒUƒiƒhƒDvƒvƒŒƒC‚µ‚Ä‚Ý‚Ä‰º‚³‚¢B–¼ì‚Å‚·Bv3.07
+
+		else //ã‹LˆÈŠO‚Ìê–Ê
+			_CDAccessCount = 1; //ƒEƒFƒCƒg‚ðÅ¬‚É‚µ‚ÄˆÀ’è«‚ðŠm•ÛB˜Íi“‡‚Ì‘ˆ‚¢j‚ðƒNƒŠƒA‚µ‚½ê–ÊOKB‚PÍ‚ðƒNƒŠƒA‚µ‚½ê–Êi—[“ú‚Å‘D‚Ìã‚Å‚Ì‰ï˜bjOKB‚RÍ‚ðƒNƒŠƒA‚µ‚½ê–ÊiƒAƒ‹ƒSƒXjOKB‚VÍ‚ðƒNƒŠƒA‚µ‚½ê–Êiƒhƒ‰ƒSƒ“ƒXƒŒƒCƒ„[jOK
+
+		bForceWait = TRUE; //‚±‚±‚¾‚¯CDƒAƒNƒZƒX‚ðŽÀ‹@•À‚Ý‚Ì‘¬“x‚É
+	}
 //KitaoƒeƒXƒg—p
-//PRINTF("ReadSectorAddr = %X  ,  ReadByteCount = %X", (int)_ReadSectorAddr, _ReadByteCount);
+//PRINTF("ReadSectorAddr = %X ,  ReadByteCount = %X ,  CDAccessCount = %d", (int)_ReadSectorAddr, _ReadByteCount, (Sint32)(_CDAccessCount*10000.0/7159090.0 + 0.999));
 /*
 //if (WINMAIN_GetBreakTrap())
 {
@@ -3529,7 +3681,7 @@ execute_seek_sector()
 	n = _ReadByteCount / 2048;
 	if (n > 32)
 		n = 32;
-	t1 = timeGetTime();
+	t1 = APP_QPCtimeGetTime1000();
 	//v1.00Bƒgƒ‰ƒbƒNƒf[ƒ^‚ðƒCƒ“ƒXƒg[ƒ‹‚µ‚Ä‚ ‚éê‡AƒCƒ“ƒXƒg[ƒ‹‚µ‚½ƒtƒ@ƒCƒ‹‚©‚ç“Ç‚Ýž‚Ý‚ðs‚¤B
 	//       ƒVƒƒ[ƒƒbƒNƒz[ƒ€ƒY‚P‚Æ‚Q‚É‚ÄA‚©‚È‚è‘¬‚¢ŠÂ‹«‚Å‚È‚¢‚Æ‚¤‚Ü‚­“®‚©‚È‚¢‚±‚Æ‚ð‰ðÁB
 	//       ƒC[ƒX‚S‚àƒCƒ“ƒXƒg[ƒ‹(‚à‚µ‚­‚Í‰¼‘zƒhƒ‰ƒCƒu)‚·‚é‚±‚Æ‚ÅAADPCM‚ÌÄ¶‚ªˆÀ’è‚·‚éB
@@ -3552,15 +3704,15 @@ execute_seek_sector()
 		_CDAccessCount = 0;
 	else
 	{
-		if ((_bFastCD)&&((!_bFastSeek || _bSeekSleep))) //FastCD‚ªFALSE‚Ì‚Æ‚«‚É‚±‚ÌƒEƒFƒCƒg‚ð“ü‚ê‚Ä‚µ‚Ü‚¤‚Æ’x‚·‚¬‚Ä•s‹ï‡‚ªo‚éBv2.84XV
+		if ((_bFastCD)&&((!_bFastSeek || _bSeekSleep))) //FastCD‚ªFALSE‚Ì‚Æ‚«‚É‚±‚ÌƒEƒFƒCƒg‚ð“ü‚ê‚Ä‚µ‚Ü‚¤‚Æ’x‚·‚¬‚Ä•s‹ï‡‚ªo‚éB‚Ü‚½AƒZƒNƒ^[“Çž‚ÝŽž‚ÉCPU‚ÌƒEƒFƒCƒg‚à“¯Žž‚É•K—vBv2.84XV
 		{
 			//‘å‚«‚È“Ç‚Ýž‚Ý‚Ìê‡AƒXƒgƒŠ[ƒ€Ä¶‚Ìê‡‚ª‚Ù‚Æ‚ñ‚Ç‚È‚Ì‚ÅAŽÀ‹@‚Ìƒ^ƒCƒ~ƒ“ƒO‚É‹ß‚Ã‚¯‚Ä‰¹‚¸‚ê‚ð–hŽ~‚·‚éB
 			//‚±‚±‚ÅSleep‚·‚é‚±‚Æ‚É‚æ‚Á‚ÄƒI[ƒfƒBƒIƒXƒŒƒbƒh‚¾‚¯‚ª“®‚«AADPCM‚ÌÄ¶ƒ^ƒCƒ~ƒ“ƒO‚ð‘‚ß‚é‚±‚Æ‚ª‚Å‚«‚éB
 			if (_ReadByteCount >= 0x8000)
 			{
-				t2 = 23 - (timeGetTime() - t1); //23msB‰F’ˆíŠÍƒ„ƒ}ƒg‚ÆƒC[ƒX‚S‚Å‡‚í‚¹‚½B‘å‚«‚¢‚Æ‰¹Š„‚ê‚ª‹N‚±‚éB24‚¾‚Æ‰F’ˆíŠÍƒ„ƒ}ƒg‚ÅADPCM‚ª“rØ‚ê‚é‚±‚Æ‚ª‚ ‚Á‚½Bv2.46XV
-				if ((t2>=1)&&(t2<=23)) //ƒ^ƒCƒ}[ƒJƒEƒ“ƒ^‚ÌƒI[ƒo[ƒtƒ[‚àl‚¦‚ÄA‚±‚Ì”ÍˆÍ‚Ì‚Æ‚«‚¾‚¯Sleep‚ð‚¨‚±‚È‚¤B
-					Sleep(t2);
+				t2 = 33333 - (APP_QPCtimeGetTime1000() - t1); //33.333msB‰F’ˆíŠÍƒ„ƒ}ƒg‚ÆƒC[ƒX‚S‚Å‡‚í‚¹‚½B34‚¾‚Æ‰F’ˆíŠÍƒ„ƒ}ƒg‚Å‰¹Ø‚ê‹N‚±‚é‚±‚Æ‚ ‚èB31‚¾‚Æ‰F’ˆíŠÍƒ„ƒ}ƒg‚ÅADPCM‚ª’x‚ê‚é‚±‚Æ‚ª‚ ‚Á‚½B3.07XV
+				if ((t2>=1)&&(t2<=33333)) //ƒ^ƒCƒ}[ƒJƒEƒ“ƒ^‚ÌƒI[ƒo[ƒtƒ[‚àl‚¦‚ÄA‚±‚Ì”ÍˆÍ‚Ì‚Æ‚«‚¾‚¯Sleep‚ð‚¨‚±‚È‚¤B
+					APP_QPCSleep1000(t2); //v3.07XVB‘Ò‚¿ŽžŠÔ‚Ì¸“x‰ü‘P
 			}
 		}
 	}
@@ -4150,9 +4302,9 @@ if ((physAddr & 0xF) != 0xC)
 				//PRINTF("Test%X P[0]=%02X, P[2]=%02X, P[3]=%02X, CCA=%d, CReceiv=%d, CDone=%d, DBusy=%d", CPU_GetPC(),_Port[0],_Port[2],_Port[3],_CheckCountAfterRead,_bCommandReceived,_bCommandDone,_bDriveBusy); //KitaoƒeƒXƒg—p
 				if (_ReadByteCount > 0)
 				{
-					//Kitao’Ç‰ÁBƒŠ[ƒhŽž‚ÌCPUƒEƒFƒCƒgB‹â‰Í•wŒx“`àƒTƒtƒ@ƒCƒA‚ÌƒXƒe[ƒWŠJŽnŽž‚É•K—vB^‰…—ìí‹L‚Ìƒ^ƒCƒgƒ‹‰æ–Ê‚ª—‚ê‚È‚¢‚½‚ß‚É•K—vB
-					if ((_bReadWait)||(_bAccessWait)||(_bSeekSleep)||(!_bFastCD)||(!_bFastSeek))
-						gCPU_ClockCount -= DATA_READ_WAIT; //-23B^‰…—ìí‹LOK(19,23)BŽÀ‹@‚Å‚Í46ƒTƒCƒNƒ‹‘OŒãŠ|‚©‚é‚ÆŽv‚í‚ê‚é‚ªAƒV[ƒNó‹µ‚É‚æ‚èŒë·‚ª‚ ‚é‚Ì‚ÅA’Êí‚Í­‚È–Ú‚ÌƒEƒFƒCƒg‚É‚µ‚Ä‚¨‚­B
+					//Kitao’Ç‰ÁBƒŠ[ƒhŽž‚ÌCPUƒEƒFƒCƒgB‹â‰Í•wŒx“`àƒTƒtƒ@ƒCƒA‚ÌƒXƒe[ƒWŠJŽnŽž‚É•K—vB
+					if ((_bReadWait)||(_bAccessWait)||(!_bFastCD)) //v3.07‚©‚çFastSeekƒIƒtŽž‚ÆSeekSleepŽž‚É‚Í‚±‚±‚Å‚ÍƒEƒFƒCƒg‚ð“ü‚ê‚È‚¢‚æ‚¤‚É‚µ‚½
+						gCPU_ClockCount -= DATA_READ_WAIT; //-23Bƒuƒ‰ƒ“ƒfƒBƒbƒVƒ…OKBŽÀ‹@‚Å‚Í46ƒTƒCƒNƒ‹‘OŒãŠ|‚©‚é‚ÆŽv‚í‚ê‚é‚ªAƒV[ƒNó‹µ‚É‚æ‚èŒë·‚ª‚ ‚é‚Ì‚ÅA’Êí‚Í­‚È–Ú‚ÌƒEƒFƒCƒg‚É‚µ‚Ä‚¨‚­
 														   //‚Ç‚¤‚µ‚Ä‚àƒEƒFƒCƒg‚ª•K—v‚ÈƒQ[ƒ€‚ÍA_ReadWaitCount‚ð‘‚â‚·‚©A_bAccesWait“™‚ðTRUE‚É‚µ‚Ä‘Îˆ‚µ‚æ‚¤B
 					else if (!_bMaxFastCD) //Å‘åŒÀƒAƒNƒZƒX‚ð‘¬‚ß‚½‚¢Ý’è‚Ìê‡ƒEƒFƒCƒg‚È‚µBv2.83’Ç‰ÁBŒ»Ý–¢Žg—p
 						gCPU_ClockCount--; //-1BƒfƒtƒHƒ‹ƒgÝ’è‚Å‚ÌƒEƒFƒCƒgBB-1ˆÈã‚Å“VŠO–‚‹«II“dŒ¹“Š“üŒãƒfƒ‚‚ÌŒ¦Ð‰îI—¹Žž‚Ì‰º•Ó—‚ê‚ª‰ðÁB-1ˆÈã‚Åƒhƒ‰ƒSƒ“ƒXƒŒƒCƒ„[‰p—Y“`à‚Ì"CONTINE"‘I‘ðŒãA^‚ÁˆÃ‰æ–Ê‚ÅŽ~‚Ü‚é‚±‚Æ‚ª‚ ‚é‚±‚Æ‚ð‰ñ”ðBi‘å‚«‚¢‚ÆƒXƒvƒŠƒKƒ“‚ÆƒXƒvƒŠƒKƒ“mkII‚Ì‹N“®Žžƒ[ƒJ[ƒƒS‹H‚É—‚êjBv2.00,v2.40,v2.43,v2.83
@@ -4204,9 +4356,9 @@ if ((physAddr & 0xF) != 0xC)
 				//PRINTF("Read ReadByteCount=%d, P[3]=%02X, CCA=%d, CReceiv=%d, CDone=%d, DBusy=%d",_ReadByteCount ,_CheckCountAfterRead,_bCommandReceived,_bCommandDone,(int)_bDriveBusy); //KitaoƒeƒXƒg—p
 				if (_ReadByteCount > 0)
 				{
-					//Kitao’Ç‰ÁBƒŠ[ƒhŽž‚ÌCPUƒEƒFƒCƒgB‹â‰Í•wŒx“`àƒTƒtƒ@ƒCƒA‚ÌƒXƒe[ƒWŠJŽnŽž‚É•K—vB^‰…—ìí‹L‚Ìƒ^ƒCƒgƒ‹‰æ–Ê‚ª—‚ê‚È‚¢‚½‚ß‚É•K—vB
-					if ((_bReadWait)||(_bAccessWait)||(_bSeekSleep)||(!_bFastCD)||(!_bFastSeek))
-						gCPU_ClockCount -= DATA_READ_WAIT; //-23B^‰…—ìí‹LOK(19,23)BŽÀ‹@‚Å‚Í46ƒTƒCƒNƒ‹‘OŒãŠ|‚©‚é‚ÆŽv‚í‚ê‚é‚ªAƒV[ƒNó‹µ‚É‚æ‚èŒë·‚ª‚ ‚é‚Ì‚ÅA’Êí‚Í­‚È–Ú‚ÌƒEƒFƒCƒg‚É‚µ‚Ä‚¨‚­B
+					//Kitao’Ç‰ÁBƒŠ[ƒhŽž‚ÌCPUƒEƒFƒCƒgB‹â‰Í•wŒx“`àƒTƒtƒ@ƒCƒA‚ÌƒXƒe[ƒWŠJŽnŽž‚É•K—vB
+					if ((_bReadWait)||(_bAccessWait)||(!_bFastCD)) //v3.07‚©‚çFastSeekƒIƒtŽž‚ÆSeekSleepŽž‚É‚Í‚±‚±‚Å‚ÍƒEƒFƒCƒg‚ð“ü‚ê‚È‚¢‚æ‚¤‚É‚µ‚½
+						gCPU_ClockCount -= DATA_READ_WAIT; //-23Bƒuƒ‰ƒ“ƒfƒBƒbƒVƒ…OKBŽÀ‹@‚Å‚Í46ƒTƒCƒNƒ‹‘OŒãŠ|‚©‚é‚ÆŽv‚í‚ê‚é‚ªAƒV[ƒNó‹µ‚É‚æ‚èŒë·‚ª‚ ‚é‚Ì‚ÅA’Êí‚Í­‚È–Ú‚ÌƒEƒFƒCƒg‚É‚µ‚Ä‚¨‚­
 														   //‚Ç‚¤‚µ‚Ä‚àƒEƒFƒCƒg‚ª•K—v‚ÈƒQ[ƒ€‚ÍA_ReadWaitCount‚ð‘‚â‚·‚©A_bAccesWait“™‚ðTRUE‚É‚µ‚Ä‘Îˆ‚µ‚æ‚¤B
 					else if (!_bMaxFastCD) //Å‘åŒÀƒAƒNƒZƒX‚ð‘¬‚ß‚½‚¢Ý’è‚Ìê‡ƒEƒFƒCƒg‚È‚µBv2.83’Ç‰Á
 						gCPU_ClockCount--; //-1BƒfƒtƒHƒ‹ƒgÝ’è‚Å‚ÌƒEƒFƒCƒgBB-1ˆÈã‚Å“VŠO–‚‹«II“dŒ¹“Š“üŒãƒfƒ‚‚ÌŒ¦Ð‰îI—¹Žž‚Ì‰º•Ó—‚ê‚ª‰ðÁB-1ˆÈã‚Åƒhƒ‰ƒSƒ“ƒXƒŒƒCƒ„[‰p—Y“`à‚Ì"CONTINE"‘I‘ðŒãA^‚ÁˆÃ‰æ–Ê‚ÅŽ~‚Ü‚é‚±‚Æ‚ª‚ ‚é‚±‚Æ‚ð‰ñ”ðBi‘å‚«‚¢‚ÆƒXƒvƒŠƒKƒ“‚ÆƒXƒvƒŠƒKƒ“mkII‚Ì‹N“®Žžƒ[ƒJ[ƒƒS‹H‚É—‚êjBv2.00,v2.40,v2.43,v2.83

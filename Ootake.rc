@@ -69,13 +69,13 @@ BEGIN
 BLOCK "040904b0"
 BEGIN
 VALUE "CompanyName", "João Guilherme <joaogojunior@gmail.com>"
-VALUE "FileDescription", "Takwara-PCE Libretro Core (based on Ootake 3.06)"
-VALUE "FileVersion", "1.0.0.0"
+VALUE "FileDescription", "Takwara-PCE Libretro Core (based on Ootake 3.07)"
+VALUE "FileVersion", "1.0.1"
 VALUE "InternalName", "takwara_libretro.dll"
-VALUE "LegalCopyright", "Copyright (C) 2026 João Guilherme (Based on Ootake 3.06 by Kitao Nakamura)"
+VALUE "LegalCopyright", "Copyright (C) 2026 João Guilherme (Based on Ootake 3.07 by Kitao Nakamura)"
 VALUE "OriginalFilename", "takwara_libretro.dll"
-VALUE "ProductName", "Takwara-PCE (based on Ootake 3.06)"
-VALUE "ProductVersion", "1.0.0.0"
+VALUE "ProductName", "Takwara-PCE (based on Ootake 3.07)"
+VALUE "ProductVersion", "1.0.1"
 END
 END
 BLOCK "VarFileInfo"
@@ -85,7 +85,7 @@ END
 END
 #else
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 3,0,6,0
+ FILEVERSION 3,0,7,0
  PRODUCTVERSION 1,0,0,0
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
@@ -103,7 +103,7 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "Kitao Nakamura"
             VALUE "FileDescription", "PCE/TG16 Emulator Ootake"
-            VALUE "FileVersion", "3.0.6.0"
+            VALUE "FileVersion", "3.0.7.0"
             VALUE "InternalName", "Ootake.exe"
             VALUE "LegalCopyright", "Copyright (C) 2006-2026"
             VALUE "OriginalFilename", "Ootake.exe"

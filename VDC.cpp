@@ -531,6 +531,11 @@ setTvStartPos()
 				if (_TvMax > _ScreenW[0] - _TvStartPos)
 					_TvMax = _ScreenW[0] - _TvStartPos; //天地を食らう（ScreenW=368。できるだけオーバースキャンさせたい）もOK。オーバースキャン表示でも、345ドット目からはワークエリアになっていることが頻繁なのでプレイを阻害しないことを優先としてBGはマスクしておく。v2.92追加
 														//ときメモでTvMax=348（左右2ドットは常に黒帯表示設定）になる。オーバースキャン表示を非設定時に不要部分を表示しないために必要。v2.92追加。
+			if ((HDS == 5) && (_ScreenW[0] == 352)) //あすか120%のスタート画面放置で始まるキャラ紹介画面。v3.07
+			{
+				_TvStartPos = 0;
+				_TvMax = 336; //右端のごみをマスク
+			}
 		}
 	}
 
@@ -1577,17 +1582,30 @@ drawBgLine(
 		}
 	}
 
-	//v2.92追加。横350モード時でTvMaxが348の時は、右側8ドットを非表示領域として黒帯で埋める。ときメモなど。v2.94更新
-	if (_TvMax == 348)
+	//横350モード時でTvMaxが336の時は、右側16ドットを非表示領域として黒帯で埋める。あすか120%。v3.07更新
+	if (_TvMax == 336)
 	{
-		_BgPutBuf[_VN][x] = 1;  _pScreenBuf[x] = ovs; //_BgPutBufを立たせることでBG優先時のスプライトクリア処理を省略。v2.92
-		_BgPutBuf[_VN][++x] = 1;  _pScreenBuf[x] = ovs;
-		_BgPutBuf[_VN][++x] = 1;  _pScreenBuf[x] = ovs;
-		_BgPutBuf[_VN][++x] = 1;  _pScreenBuf[x] = ovs;
-		_BgPutBuf[_VN][++x] = 1;  _pScreenBuf[x] = ovs;
-		_BgPutBuf[_VN][++x] = 1;  _pScreenBuf[x] = ovs;
-		_BgPutBuf[_VN][++x] = 1;  _pScreenBuf[x] = ovs;
-		_BgPutBuf[_VN][++x] = 1;  _pScreenBuf[x] = ovs;
+		_BgPutBuf[_VN][x] = 1;  _pScreenBuf[x] = 0; //_BgPutBufを立たせることでBG優先時のスプライトクリア処理を省略。v2.92
+		_BgPutBuf[_VN][++x] = 1;  _pScreenBuf[x] = 0;
+		_BgPutBuf[_VN][++x] = 1;  _pScreenBuf[x] = 0;
+		_BgPutBuf[_VN][++x] = 1;  _pScreenBuf[x] = 0;
+		_BgPutBuf[_VN][++x] = 1;  _pScreenBuf[x] = 0;
+		_BgPutBuf[_VN][++x] = 1;  _pScreenBuf[x] = 0;
+		_BgPutBuf[_VN][++x] = 1;  _pScreenBuf[x] = 0;
+		_BgPutBuf[_VN][++x] = 1;  _pScreenBuf[x] = 0;
+		//8ドットぶん完了。残りはTVMax=348と共用処理。
+	}
+	//v2.92追加。横350モード時でTvMaxが348の時は、右側8ドットを非表示領域として黒帯で埋める。ときメモなど。v2.94更新
+	if ((_TvMax == 348)||(_TvMax == 336))
+	{
+		_BgPutBuf[_VN][x] = 1;  _pScreenBuf[x] = 0; //_BgPutBufを立たせることでBG優先時のスプライトクリア処理を省略。v2.92
+		_BgPutBuf[_VN][++x] = 1;  _pScreenBuf[x] = 0;
+		_BgPutBuf[_VN][++x] = 1;  _pScreenBuf[x] = 0;
+		_BgPutBuf[_VN][++x] = 1;  _pScreenBuf[x] = 0;
+		_BgPutBuf[_VN][++x] = 1;  _pScreenBuf[x] = 0;
+		_BgPutBuf[_VN][++x] = 1;  _pScreenBuf[x] = 0;
+		_BgPutBuf[_VN][++x] = 1;  _pScreenBuf[x] = 0;
+		_BgPutBuf[_VN][++x] = 1;  _pScreenBuf[x] = 0;
 	}
 
 	//HDWの値が小さすぎる場合、右側を黒帯で埋める。ファイナルブラスターで必要。v2.14

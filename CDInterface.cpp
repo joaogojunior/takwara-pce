@@ -13,7 +13,7 @@ Ootake
 ・リードエラー(データトラックを音楽再生しようとした場合など)時の処理を実機の動
   作に近づけた。v2.11
 
-Copyright(C)2006-2024 Kitao Nakamura.
+Copyright(C)2006-2026 Kitao Nakamura.
 	改造版・後継版を公開なさるときは必ずソースコードを添付してください。
 	その際に事後でかまいませんので、ひとことお知らせいただけると幸いです。
 	商的な利用は禁じます。
@@ -241,7 +241,7 @@ waitDeviceBusy()
 	i = 0;
 	while (_bDeviceBusy && i<40000)
 	{
-		Sleep(1); //※40秒経過判定のためSleep(0)は駄目。v2.05
+		APP_QPCSleep(1); //v3.07更新。タイミング重視のため高精度タイマーを使用
 		i++;
 	}
 }
@@ -1612,6 +1612,10 @@ CDIF_Init(
 		return -1;
 	}
 
+	if (APP_GetNumberOfProcessors() >= 4) //シングルコアの古いPCでは優先度を高くすると固まるので4コア以上のみで
+		SetThreadPriority(_hThread, THREAD_PRIORITY_ABOVE_NORMAL); //v3.07。スレッドの優先順位を高くしてアクセス速度の安定性を向上
+		//SetThreadPriority(_hThread, THREAD_PRIORITY_HIGHEST); //v3.07。スレッドの優先順位を高くしてアクセス速度の安定性を向上
+
 	return _nCdromDevice; //v2.33からCD-ROMドライブの総数を返すようにした。１台も利用できるCD-ROMドライブが無い場合でも初期化が無事完了したら0を返す。
 }
 
@@ -1974,7 +1978,7 @@ CDIF_ReadCddaSector2(
 	i = 0;
 	while (_bDeviceBusy && i<40000)
 	{
-		Sleep(1); //※40秒経過判定のためSleep(0)は駄目。v2.05
+		APP_QPCSleep(1); //v3.07更新。タイミング重視のため高精度タイマーを使用
 		i++;
 	}
 	_bDeviceBusy = TRUE;
@@ -2007,7 +2011,7 @@ CDIF_ReadCddaSector2HDD(
 	i = 0;
 	while (_bDeviceBusy && i<40000)
 	{
-		Sleep(1); //※40秒経過判定のためSleep(0)は駄目。v2.05
+		APP_QPCSleep(1); //v3.07更新。タイミング重視のため高精度タイマーを使用
 		i++;
 	}
 	_bDeviceBusy = TRUE;
