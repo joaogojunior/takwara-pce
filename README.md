@@ -4,22 +4,59 @@
 [![Platform](https://shields.io)](https://github.com)
 [![Core](https://shields.io)](https://github.com)
 
-**Takwara-PCE** is a modern 64-bit fork and **Libretro / RetroArch core** of the classic high-accuracy emulator **Ootake** (PC Engine / TurboGrafx-16 / SuperGrafx / PC Engine CD-ROM²), originally created by Kitao Nakamura, featuring native support for `.chd` compression, `.zip` archives, and x64 architecture.
+**Takwara-PCE** is a modern 64-bit fork and **Libretro / RetroArch core** of the classic high-accuracy emulator **Ootake** (PC Engine / TurboGrafx-16 / SuperGrafx / PC Engine CD-ROM²), originally created by Kitao Nakamura, featuring native `.chd` compression, `.zip` archives support, and x64 architecture.
 
-## Key Features and Improvements
-* **Architecture:** Native 64-bit (x64) and 32-bit (Win32) support compared to legacy 32-bit Win32.
-* **Libretro Core:** Includes `takwara_pce_libretro.dll` for RetroArch integration.
-* **Compatibility:** Direct loading of compressed `.chd` images via `libchdr`, `.zip` ROMs via `miniz`, and full CLI/drag-and-drop support.
+> **About the Name:** *Takwara* comes from Tupi-Guarani (referring to native Brazilian bamboo, *taquara*), honoring the meaning of the original Japanese name *Ootake* ("Great Bamboo") while reflecting the Brazilian authorship of this fork.
 
-## Installation and Usage
-* **RetroArch:** Place `takwara_pce_libretro.dll` in your `cores/` directory, add System Card BIOS files to `system/`, and load your `.pce`, `.sgx`, `.cue`, `.chd`, or `.zip` files.
-* **Standalone (Windows):** Run via GUI, drag-and-drop, or command line:
-  ```bash
-  Takwara-PCE.exe "path\(\to\game.\)chd"
-  ```
+---
 
-## System Card BIOS Requirements
-Required BIOS files for CD-ROM² titles (`syscard3.pce`, `SYSCARD1.pce`, and `SYSCARD2.pce`) should be placed in the root folder or RetroArch `system/` directory. For full technical details on building from source, supported consoles, and licensing under the GNU General Public License v2.0 (GPLv2), please refer to the source repository.
+## Key Features & Enhancements
+
+| Feature | Legacy Ootake (Win32) | Takwara-PCE (Modernized) |
+| :--- | :---: | :---: |
+| **Architecture** | 32-bit (x86) only | **Native 64-bit (x64) and 32-bit (Win32)** |
+| **Libretro / RetroArch Core** | ❌ No | **✅ Yes (`takwara_pce_libretro.dll`)** |
+| **Compressed Disc Images (`.chd`)** | ❌ No (Requires virtual drive) | **✅ Direct loading via `libchdr`** |
+| **Multi-track Redump (`.cue`/`.bin`)** | ⚠️ Limited | **✅ Full native parsing + `.iso`/`.wav`** |
+| **Compressed ROMs (`.zip`)** | ⚠️ External DLL dependency | **✅ Built-in extraction via `miniz`** |
+| **Command Line & Frontends** | ⚠️ Basic | **✅ Full CLI arguments & drag-and-drop** |
+
+---
+
+## Installation & Usage
+
+### 1. RetroArch / Libretro Core Setup
+Place `takwara_pce_libretro.dll` into your RetroArch `cores/` directory, add System Card BIOS files to `system/`, and load your `.pce`, `.sgx`, `.cue`, `.chd`, or `.zip` files from the [Releases](https://github.com) page.
+
+### 2. Standalone Windows Emulator Setup
+Run via GUI, drag-and-drop, or command line using the build from [Releases](https://github.com):
+
+```bash
+Takwara-PCE.exe "path\(\to\game.\)chd"
+```
+
+---
+
+## System Card BIOS Requirements (PC Engine CD)
+
+Required BIOS files for CD-ROM² titles (`syscard3.pce`, `SYSCARD1.pce`, and `SYSCARD2.pce`) should be placed in the root folder or RetroArch `system/` directory.
+
+---
+
+## Supported Formats & Systems
+
+* **Consoles:** NEC PC Engine, TurboGrafx-16, PC Engine SuperGrafx, PC Engine CD-ROM², Super CD-ROM², Arcade CD-ROM².
+* **File Extensions:** `.pce`, `.sgx`, `.chd`, `.cue` (`.bin` / `.iso` / `.wav`), `.zip`.
+
+---
+
+## Building from Source (Windows) & Credits
+
+Clone the repository (`git clone https://github.com`), open `Ootake.sln` in **Visual Studio 2022** (with Desktop development with C++ workload), configure `libchdr` and `miniz` dependencies, and select either `Release` (`Takwara-PCE.exe`) or `libretro` (`takwara_pce_libretro.dll`) build configurations.
+
+* **Original Ootake Emulator:** Copyright (C) Kitao Nakamura ([Official Website](http://ouma.jp))
+* **Takwara-PCE Fork, x64 Port & Libretro Core:** Copyright (C) 2026 João Guilherme
+* **Third-Party Libraries:** [`libchdr`](https://github.com) (BSD-3-Clause) and [`miniz`](https://github.com) (MIT). Licensed under the **GNU General Public License v2.0 (GPLv2)**.
 
 -- EM PORTUGUES --
 # Takwara-PCE
