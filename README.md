@@ -4,6 +4,30 @@
 [![Platform](https://shields.io)](https://github.com)
 [![Core](https://shields.io)](https://github.com)
 
+**Takwara-PCE** is a modern 64-bit fork and **Libretro / RetroArch core** of the classic high-accuracy emulator **Ootake** (PC Engine / TurboGrafx-16 / SuperGrafx / PC Engine CD-ROM²), originally created by Kitao Nakamura, featuring native support for `.chd` compression, `.zip` archives, and x64 architecture.
+
+## Key Features and Improvements
+* **Architecture:** Native 64-bit (x64) and 32-bit (Win32) support compared to legacy 32-bit Win32.
+* **Libretro Core:** Includes `takwara_pce_libretro.dll` for RetroArch integration.
+* **Compatibility:** Direct loading of compressed `.chd` images via `libchdr`, `.zip` ROMs via `miniz`, and full CLI/drag-and-drop support.
+
+## Installation and Usage
+* **RetroArch:** Place `takwara_pce_libretro.dll` in your `cores/` directory, add System Card BIOS files to `system/`, and load your `.pce`, `.sgx`, `.cue`, `.chd`, or `.zip` files.
+* **Standalone (Windows):** Run via GUI, drag-and-drop, or command line:
+  ```bash
+  Takwara-PCE.exe "path\(\to\game.\)chd"
+  ```
+
+## System Card BIOS Requirements
+Required BIOS files for CD-ROM² titles (`syscard3.pce`, `SYSCARD1.pce`, and `SYSCARD2.pce`) should be placed in the root folder or RetroArch `system/` directory. For full technical details on building from source, supported consoles, and licensing under the GNU General Public License v2.0 (GPLv2), please refer to the source repository.
+
+-- EM PORTUGUES --
+# Takwara-PCE
+
+[![License: GPL v2](https://shields.io)](https://gnu.org)
+[![Platform](https://shields.io)](https://github.com)
+[![Core](https://shields.io)](https://github.com)
+
 **Takwara-PCE** é um fork moderno de 64-bit e **core Libretro / RetroArch** do clássico emulador de alta precisão **Ootake** (PC Engine / TurboGrafx-16 / SuperGrafx / PC Engine CD-ROM²), criado originalmente por Kitao Nakamura.
 
 Trazendo a emulação precisa de Ootake para sistemas modernos, o Takwara-PCE elimina limitações legadas introduzindo suporte nativo a **compressão `.chd`**, carregamento integrado de **arquivos `.zip`**, **arquitetura x64** e integração completa com **frontends Libretro**.
