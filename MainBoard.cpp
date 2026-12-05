@@ -4043,6 +4043,15 @@ Uint8* MAINBOARD_GetBackupRam()
 }
 #endif
 
+Sint32
+MAINBOARD_GetLineTvWidth(
+	Sint32	line)
+{
+	if (line < 0 || line >= 272)
+		return 256;
+	return (Sint32)_TvW[line];
+}
+
 
 #undef SAVE_V
 #undef LOAD_V

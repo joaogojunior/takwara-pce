@@ -523,21 +523,24 @@ setTvStartPos()
 		_TvMax = _ScreenW[0];
 	if (_TvWidth == 350)
 	{
-		//横350モード時には、右側オーバースキャン領域にゴミが表示されやすいので、ソース不足が予想される画面設定の時は右端４ドットぶんをマスクして表示するようにした。v2.92
-		if ((!_bPerformSpriteLimit) && //スプライト欠けを再現しない場合のみ。スプライト欠けをオン設定にすると実機同様にマスクせず、ゴミも表示される。v2.99更新
-			(MAINBOARD_GetShowOverscanLeft() == 0)) //左右のオーバースキャン領域を表示しない時のみ。オーバースキャン領域も表示の設定にすると実機同様にマスクせず、ゴミも表示される。v2.99更新
+		if (MAINBOARD_GetShowOverscanLeft() == 0)
 		{
-			if (_TvMax >= 350) //これがないとドラゴンナイト＆グラフィティで右端が乱れる
-				if (_TvMax > _ScreenW[0] - _TvStartPos)
-					_TvMax = _ScreenW[0] - _TvStartPos; //天地を食らう（ScreenW=368。できるだけオーバースキャンさせたい）もOK。オーバースキャン表示でも、345ドット目からはワークエリアになっていることが頻繁なのでプレイを阻害しないことを優先としてBGはマスクしておく。v2.92追加
-														//ときメモでTvMax=348（左右2ドットは常に黒帯表示設定）になる。オーバースキャン表示を非設定時に不要部分を表示しないために必要。v2.92追加。
-			if ((HDS == 5) && (_ScreenW[0] == 352)) //あすか120%のスタート画面放置で始まるキャラ紹介画面。v3.07
+			if (!_bPerformSpriteLimit)
+			{
+				if (_TvMax >= 350)
+					if (_TvMax > _ScreenW[0] - _TvStartPos)
+						_TvMax = _ScreenW[0] - _TvStartPos;
+			}
+
+			// Desacoplado de !_bPerformSpriteLimit: mascara a borda direita do Asuka 120% em qualquer modo
+			if ((HDS == 5) && (_ScreenW[0] == 352))
 			{
 				_TvStartPos = 0;
-				_TvMax = 336; //右端のごみをマスク
+				_TvMax = 336;
 			}
 		}
 	}
+
 
 	//範囲外をチェックして最終的に整える
 	if (_TvStartPos < 0) //VCEのドットクロックより先にScreenWidthが変更された場合に起こり得る。TVスポーツバスケで確認。イースI&IIでオーバースキャン表示時なども。

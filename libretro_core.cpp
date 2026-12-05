@@ -1,8 +1,13 @@
 #ifdef LIBRETRO
 
+
 #define _CRT_SECURE_NO_DEPRECATE
-#include <windows.h>
 #include <stdio.h>
+#include <windows.h>
+#include "Config.h"
+#include "CDROM.h"
+extern void LIBRETRO_SetSaveDir(const char* dir);
+
 #include <string.h>
 #include "TypeDefs.h"
 #include "libretro.h"
@@ -17,6 +22,7 @@ extern BOOL    MAINBOARD_SaveState(FILE* fp);
 extern BOOL    MAINBOARD_LoadState(FILE* fp);
 extern Uint32* MAINBOARD_GetScreenBuf();
 extern Sint32  MAINBOARD_GetTvWidth();
+extern Sint32 MAINBOARD_GetLineTvWidth(Sint32 line);
 extern Uint8* MAINBOARD_GetBackupRam();
 extern void    APU_LibretroMixAudio(Sint16* pOutStereoBuf, Sint32 nSamples);
 extern void    LIBRETRO_SetSystemDir(const char* dir);
@@ -44,8 +50,9 @@ static retro_input_poll_t          input_poll_cb = NULL;
 static retro_input_state_t         input_state_cb = NULL;
 
 static Sint16   s_AudioFrameBuf[1024 * 2];
-static Uint32   s_VideoFrameBuf[512 * 240];
-static double   s_SampleAccum = 0.0;
+#define OOTAKE_MAX_WIDTH   544
+#define OOTAKE_MAX_HEIGHT  240
+static Uint32 s_VideoFrameBuf[OOTAKE_MAX_WIDTH * OOTAKE_MAX_HEIGHT]; static double   s_SampleAccum = 0.0;
 static size_t   s_SerializeSize = 0;
 static unsigned s_FrameCounter = 0;
 
@@ -85,8 +92,33 @@ static void update_core_variables(bool firstTime)
 	var.key = "ootake_sprite_limit";
 	if (environ_cb && environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value)
 	{
-		s_SpriteLimit = (strcmp(var.value, "enabled") == 0);
-		VDC_SetAutoPerformSpriteLimit(s_SpriteLimit ? TRUE : FALSE);
+		if (strcmp(var.value, "enabled") == 0)
+		{
+			s_SpriteLimit = true;
+			VDC_SetAutoPerformSpriteLimit(TRUE);
+		}
+		else if (strcmp(var.value, "disabled") == 0)
+		{
+			s_SpriteLimit = false;
+			VDC_SetAutoPerformSpriteLimit(FALSE);
+		}
+		// Em "auto", preserva o ajuste especifico por jogo aplicado pelo CDROM.cpp / MainBoard.cpp
+	}
+
+	var.key = "ootake_fast_cd";
+	if (environ_cb && environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value)
+	{
+		BOOL bFastCD = (strcmp(var.value, "enabled") == 0) ? TRUE : FALSE;
+		CDROM_SetFastCD(bFastCD);
+		CONFIG_Set("[APP DEVICE] FastCD", &bFastCD, sizeof(bFastCD));
+	}
+
+	var.key = "ootake_fast_seek";
+	if (environ_cb && environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value)
+	{
+		BOOL bFastSeek = (strcmp(var.value, "enabled") == 0) ? TRUE : FALSE;
+		CDROM_SetFastSeek(bFastSeek);
+		CONFIG_Set("[APP DEVICE] FastSeek", &bFastSeek, sizeof(bFastSeek));
 	}
 
 	var.key = "ootake_turbo_speed";
@@ -101,6 +133,7 @@ static void update_core_variables(bool firstTime)
 	}
 }
 
+
 void retro_set_environment(retro_environment_t cb)
 {
 	environ_cb = cb;
@@ -108,11 +141,14 @@ void retro_set_environment(retro_environment_t cb)
 	// Registra as opcoes no Quick Menu -> Options do RetroArch
 	static const struct retro_variable vars[] = {
 		{ "ootake_pad_mode", "Controller Pad Mode; auto|6button|2button" },
-		{ "ootake_sprite_limit", "Sprite Limit (No Flickering when Disabled); disabled|enabled" },
-		{ "ootake_turbo_speed", "Turbo Fire Speed (X/Y in 2-Button Mode); high|medium|low" },
-		{ NULL, NULL }
+		{ "ootake_sprite_limit", "Sprite Limit (16 per scanline); auto|enabled|disabled" },
+		{ "ootake_fast_cd", "CD-ROM Fast Read (FastCD); enabled|disabled" },
+		{ "ootake_fast_seek", "CD-ROM Fast Seek; enabled|disabled" },
+		{ "ootake_turbo_speed", "Turbo Button Speed; high|medium|low" },
+		{ NULL, NULL },
 	};
 	cb(RETRO_ENVIRONMENT_SET_VARIABLES, (void*)vars);
+
 
 	// Registra os tipos de controle selecionaveis em Quick Menu -> Controls -> Port Device Type
 	static const struct retro_controller_description pce_controllers[] = {
@@ -155,7 +191,7 @@ void retro_get_system_av_info(struct retro_system_av_info* info)
 	info->timing.sample_rate = 44100.0;
 	info->geometry.base_width = 256;
 	info->geometry.base_height = 224;
-	info->geometry.max_width = 512;
+	info->geometry.max_width = 544;
 	info->geometry.max_height = 240;
 	info->geometry.aspect_ratio = 4.0f / 3.0f;
 }
@@ -166,6 +202,12 @@ void retro_init(void)
 	if (environ_cb && environ_cb(RETRO_ENVIRONMENT_GET_SYSTEM_DIRECTORY, &sysDir) && sysDir)
 	{
 		LIBRETRO_SetSystemDir(sysDir);
+	}
+
+	const char* saveDir = NULL;
+	if (environ_cb && environ_cb(RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY, &saveDir) && saveDir)
+	{
+		LIBRETRO_SetSaveDir(saveDir);
 	}
 
 	// Preenche _GammaTBL expandindo cada canal de 3 bits (0..7) para 8 bits (0..255)
@@ -341,22 +383,42 @@ void retro_run(void)
 	MAINBOARD_AdvanceFrame();
 
 	Uint32* pScreen = MAINBOARD_GetScreenBuf();
-	Sint32  width = MAINBOARD_GetTvWidth();
-	if (width <= 0 || width > 512) width = 256;
-
 	if (pScreen && video_cb)
 	{
+		Sint32 maxWidth = 256;
 		for (int y = 0; y < 224; y++)
 		{
+			Sint32 lw = MAINBOARD_GetLineTvWidth(16 + y);
+			if (lw > 512) lw = 512;
+			if (lw > maxWidth)
+				maxWidth = lw;
+		}
+
+		for (int y = 0; y < 224; y++)
+		{
+			Sint32 lw = MAINBOARD_GetLineTvWidth(16 + y);
+			if (lw <= 0) lw = 256;
+			if (lw > 512) lw = 512;
+
 			Uint32* pSrcRow = pScreen + ((16 + y) * 512);
 			Uint32* pDstRow = s_VideoFrameBuf + (y * 512);
-			for (int x = 0; x < width; x++)
+
+			if (lw == maxWidth)
 			{
-				pDstRow[x] = _GammaTBL[pSrcRow[x] & 0x070707];
+				for (int x = 0; x < maxWidth; x++)
+					pDstRow[x] = _GammaTBL[pSrcRow[x] & 0x070707];
+			}
+			else
+			{
+				for (int x = 0; x < maxWidth; x++)
+				{
+					int srcX = (x * lw) / maxWidth;
+					pDstRow[x] = _GammaTBL[pSrcRow[srcX] & 0x070707];
+				}
 			}
 		}
 
-		video_cb(s_VideoFrameBuf, width, 224, 512 * sizeof(Uint32));
+		video_cb(s_VideoFrameBuf, (unsigned)maxWidth, 224, 512 * sizeof(Uint32));
 	}
 
 	if (audio_batch_cb)
@@ -370,6 +432,7 @@ void retro_run(void)
 		audio_batch_cb(s_AudioFrameBuf, nSamples);
 	}
 }
+
 
 // ============================================================================
 // Save States, Load States e Rewind

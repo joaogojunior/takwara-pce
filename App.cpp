@@ -480,18 +480,30 @@ static char		_RecentRomTmp[MAX_PATH + 1]; //v2.48追加
 
 #ifdef LIBRETRO
 char g_LibretroSystemDir[MAX_PATH + 1] = "";
+char g_LibretroSaveDir[MAX_PATH + 1] = "";
+
 void LIBRETRO_SetSystemDir(const char* dir)
 {
-	if (dir) {
+	if (dir && dir[0] != '\0')
+	{
 		strcpy(g_LibretroSystemDir, dir);
 		size_t len = strlen(g_LibretroSystemDir);
 		if (len > 0 && g_LibretroSystemDir[len - 1] != '\\' && g_LibretroSystemDir[len - 1] != '/')
 			strcat(g_LibretroSystemDir, "\\");
 	}
 }
+
+void LIBRETRO_SetSaveDir(const char* dir)
+{
+	if (dir && dir[0] != '\0')
+	{
+		strcpy(g_LibretroSaveDir, dir);
+		size_t len = strlen(g_LibretroSaveDir);
+		if (len > 0 && g_LibretroSaveDir[len - 1] != '\\' && g_LibretroSaveDir[len - 1] != '/')
+			strcat(g_LibretroSaveDir, "\\");
+	}
+}
 #endif
-
-
 
 //Kitao追加。英数大文字を小文字に変換する関数。
 static char*
@@ -939,6 +951,9 @@ checkStateTime(
 static void
 updateMenu()
 {
+#ifdef LIBRETRO
+	return;
+#endif
 	int		a;
 	char	buf[MAX_PATH + 1];
 	char	buf2[MAX_PATH + 1 + 9];
@@ -3352,6 +3367,9 @@ set_openFilePathName(
 static void
 SaveDialogFolder()
 {
+#ifdef LIBRETRO
+	return;
+#endif
 	char	fileName[MAX_PATH + 1];
 	char	buf[MAX_PATH + 2];
 	char	kaigyou[2] = { 0x0A, 0x00 };
@@ -3698,6 +3716,9 @@ FolderDialog(
 static void
 AddRecentRom()
 {
+#ifdef LIBRETRO
+	return;
+#endif
 	int		i, j;
 	char	fileName[MAX_PATH + 1];
 	char	gameFilePathName[MAX_PATH + 1 + 2];
@@ -6327,10 +6348,15 @@ APP_Init(
 		*(strrchr(_AppPath, '\\') + 1) = '\0';
 	*_AppPath = toupper(*_AppPath); //ドライブ名を確実に大文字にする。v2.24追加
 	//Kitao追加。ZIPファイル解凍時のテンポラリファイル名を設定
+#ifdef LIBRETRO
+	GetTempPathA(MAX_PATH, _ZipTempFilePathName);
+	strcat(_ZipTempFilePathName, "ootake_temp.pce");
+#else
 	strcpy(_ZipTempFilePathName, _AppPath);
 	strcat(_ZipTempFilePathName, "temp");
 	CreateDirectory(_ZipTempFilePathName, NULL);//tempディレクトリがない場合作る
 	strcat(_ZipTempFilePathName, "\\TEMP.pce");
+#endif
 
 	//Kitao追加。シングルコアの古いPC対策。v3.07
 	GetSystemInfo(&si);
@@ -7079,6 +7105,13 @@ APP_Init(
 	_bUseVideoSpeedUpButton = TRUE;
 	MAINBOARD_SetFastForwarding(_FastForwarding, _bSoundAjust, TRUE);
 
+#ifdef LIBRETRO
+	const char* raSaveBase = (g_LibretroSaveDir[0] != '\0') ? g_LibretroSaveDir : _AppPath;
+	strcpy(_SaveStatePath, raSaveBase);
+	strcpy(_CDInstallPath, raSaveBase);
+	for (i = 1; i <= 20; i++)
+		strcpy(_RecentRom[i], " ");
+#else
 	//ステートセーブを保存するディレクトリを作成
 	strcpy(_SaveStatePath, _AppPath);
 	strcat(_SaveStatePath, "save");
@@ -7092,6 +7125,7 @@ APP_Init(
 	//ダイアログ用のフォルダー設定ファイルがあれば読み込む
 	strcpy(fileName, _AppPath);
 	strcat(fileName, "Folder.dat");
+
 	if ((fp = fopen(fileName, "r")) != NULL) //フォルダー設定ファイルがあったら
 	{
 		if (fgets(_CurrentOpenPath, MAX_PATH + 1, fp))
@@ -7162,6 +7196,7 @@ APP_Init(
 		}
 		fclose(fp);
 	}
+#endif
 
 	//APUを初期化する。オーディオスレッドが動き出す。Startupフォーム表示前のここで初期化(オーディオスレッドを実行)しておかないと、フォルダ選択ダイアログでルート(pidlRoot)を設定して実行した際にマルチスレッドのCOM絡みかが原因？でWin8以降で落ちる。v2.82
 	if (_bWindows8) //WinXPの場合ここで初期化してしまうと動作激重になるので注意。v2.99
@@ -7223,9 +7258,7 @@ APP_Init(
 
 			AddRecentRom();
 			//updateMenu(); //メニュー表示を更新
-#ifndef LIBRETRO
 			updateMenu();
-#endif
 		}
 		else if (_CDorHu == 3)
 		{//Hu-Card
@@ -7241,9 +7274,7 @@ APP_Init(
 			//正常に開けた場合、ROMイメージ履歴に追加。
 			AddRecentRom();
 			//updateMenu(); //メニュー表示を更新
-#ifndef LIBRETRO
 			updateMenu();
-#endif
 		}
 		else //(_CDorHu == 4)
 		{//リプレイHu-CardまたはCUE
@@ -7290,9 +7321,7 @@ APP_Init(
 			//正常に開けた場合、ROMイメージ履歴に追加。
 			AddRecentRom(); //履歴がなかった場合用。履歴があった場合は何もせずに戻ってくる。
 			//updateMenu(); //メニュー表示を更新
-#ifndef LIBRETRO
 			updateMenu();
-#endif
 		}
 	}
 	else if (argc == 2)
@@ -7322,9 +7351,7 @@ APP_Init(
 				//	AddRecentRom();
 				AddRecentRom();
 				//updateMenu(); //メニュー表示を更新
-#ifndef LIBRETRO
 				updateMenu();
-#endif
 			}
 			else
 			{
@@ -7337,9 +7364,7 @@ APP_Init(
 				//正常に開けた場合、ROMイメージ履歴に追加。
 				AddRecentRom();
 				//updateMenu(); //メニュー表示を更新
-#ifndef LIBRETRO
 				updateMenu();
-#endif
 			}
 		}
 	}
@@ -7439,9 +7464,7 @@ APP_Init(
 	//Kitao追加。レジュームファイルがあればレジュームする。※スクリーン初期化後におこなわないと固まる
 	load_resume(); //レジュームファイルがなく、オートレジュームがオンの場合、レジュームがオンにされる。
 	//updateMenu(); //レジュームでロードされた設定を反映させるため、メニュー表示を更新。
-#ifndef LIBRETRO
 	updateMenu();
-#endif
 
 	//イベント処理系を初期化 
 	APPEVENT_Init();
@@ -16849,6 +16872,25 @@ APP_ChangeToOtherSysCard2()
 	FILE* fp;
 
 	_OtherSysCard = 2;
+
+#ifdef LIBRETRO
+	char targetPath[MAX_PATH + 1];
+	sprintf(targetPath, "%sgecard.pce", g_LibretroSystemDir);
+	fp = fopen(targetPath, "rb");
+	if (fp == NULL)
+	{
+		sprintf(targetPath, "%sgames_express.pce", g_LibretroSystemDir);
+		fp = fopen(targetPath, "rb");
+	}
+	if (fp != NULL)
+	{
+		fclose(fp);
+		strcpy(_OpenFilePathName, targetPath);
+		strcpy(_GameFilePathName, targetPath);
+		return _OpenFilePathName;
+	}
+	return NULL;
+#else
 	set_openFilePathName(_OtherSysCardPath2, _OpenFilePathName, _GameFilePathName); //zipファイルだった場合にも対応
 	if ((fp = fopen(_OpenFilePathName, "r")) != NULL) //システムカードのイメージファイルが存在すれば
 		fclose(fp);
@@ -16863,7 +16905,9 @@ APP_ChangeToOtherSysCard2()
 			return NULL; //失敗した場合。強制終了
 	}
 	return _OpenFilePathName; //成功
+#endif
 }
+
 
 //Kitao追加。Old SystemCardの設定をクリア。MainBoard.cppから使用。v2.83
 void

@@ -437,5 +437,9 @@ MAINBOARD_GetVSyncHz();
 Sint32
 MAINBOARD_GetSysCardVer();
 
+Sint32
+MAINBOARD_GetLineTvWidth(
+	Sint32	line);
+
 
 #endif /* MAIN_BOARD_H */

@@ -53,15 +53,14 @@ CONFIG_Init()
 }
 
 
-/*-----------------------------------------------------------------------------
-	[Load]
-		ファイルから設定項目を読み込みます。
------------------------------------------------------------------------------*/
 BOOL
 CONFIG_Load(
-	const char*		pPathName)
+	const char* pPathName)
 {
-	FILE*		in;
+#ifdef LIBRETRO
+	return FALSE; // Faz APP_Init popular todos os valores padrao em memoria via CONFIG_Set, sem ler Ootake.dat
+#endif
+	FILE* in;
 	Sint32		nItem;
 
 	if ((in = fopen(pPathName, "rb")) == NULL)	return FALSE;
@@ -81,15 +80,14 @@ CONFIG_Load(
 }
 
 
-/*-----------------------------------------------------------------------------
-	[Save]
-		ファイルに設定項目を書き込みます。
------------------------------------------------------------------------------*/
 BOOL
 CONFIG_Save(
-	const char*		pPathName)
+	const char* pPathName)
 {
-	FILE*		out;
+#ifdef LIBRETRO
+	return TRUE; // Nao grava Ootake.dat na pasta do RetroArch
+#endif
+	FILE* out;
 	if ((out = fopen(pPathName, "wb")) == NULL)	return FALSE;
 
 	if (fwrite(&_nItem, sizeof(_nItem), 1, out) != 1)
@@ -108,7 +106,6 @@ CONFIG_Save(
 
 	return TRUE;
 }
-
 
 /*-----------------------------------------------------------------------------
 	[Deinit]
