@@ -1,3 +1,17 @@
+## Visual Showcase & Accuracy Comparison
+
+![Takwara-PCE Ootake Asuka 120% Maxima Title Screen](screenshots/Asuka%20120%25%20Maxima%20-%20Burning%20Fest.%20Maxima%20(JP)-takwara%20(ootake)%20title.png)
+*Takwara-PCE (Ootake v3.07 core) running Asuka 120% Maxima - Burning Fest. Maxima (JP) in RetroArch*
+
+### Character Select Screen Comparison (Right-Edge Masking Accuracy)
+
+Comparing rendering accuracy across Libretro PC Engine cores (highlighting Ootake v3.07 right-edge masking fixes):
+
+| **Takwara-PCE (Ootake)** | **Beetle PCE (Mednafen)** | **Geargrafx** |
+| :---: | :---: | :---: |
+| ![Takwara-PCE Ootake Asuka 120% Maxima](screenshots/Asuka%20120%25%20Maxima%20-%20Burning%20Fest.%20Maxima%20(JP)-takwara%20(ootake).png) | ![Beetle PCE Mednafen Asuka 120% Maxima](screenshots/Asuka%20120%25%20Maxima%20-%20Burning%20Fest.%20Maxima%20(JP)-%20beetlepce%20(mednafen).png) | ![Geargrafx Asuka 120% Maxima](screenshots/Asuka%20120%25%20Maxima%20-%20Burning%20Fest.%20Maxima%20(JP)-%20geargrafx.png) |
+| *✅ Accurate right-edge masking* | *Reference (Beetle PCE)* | *Reference (Geargrafx)* |
+
 # Takwara-PCE
 
 [![License: GPL v2](https://shields.io)](https://gnu.org)
