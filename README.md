@@ -1,6 +1,9 @@
 ## Visual Showcase & Accuracy Comparison
 
-![Takwara-PCE Ootake Asuka 120% Maxima Title Screen](screenshots/Asuka%20120%25%20Maxima%20-%20Burning%20Fest.%20Maxima%20(JP)-takwara%20(ootake)%20title.png)
+| **Takwara-PCE (Ootake)** — Title Screen | **Takwara-PCE (Ootake)** — Intro / Gameplay |
+| :---: | :---: |
+| ![Takwara-PCE Ootake Asuka 120% Maxima Title Screen](screenshots/Asuka%20120%25%20Maxima%20-%20Burning%20Fest.%20Maxima%20(JP)-takwara%20(ootake)%20title.png) | ![Takwara-PCE Ootake Asuka 120% Maxima Title Screen 2](screenshots/Asuka%20120%25%20Maxima%20-%20Burning%20Fest.%20Maxima%20(JP)-takwara%20(ootake)%20title2.png) |
+
 *Takwara-PCE (Ootake v3.07 core) running Asuka 120% Maxima - Burning Fest. Maxima (JP) in RetroArch*
 
 ### Character Select Screen Comparison (Right-Edge Masking Accuracy)
